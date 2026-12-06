@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Launch one foreground research server inside the experiment's memlock-enabled unit.
+set -euo pipefail
+: "${ACCEL_SERVER:?Set ACCEL_SERVER to the staged llama-server executable}"
+: "${QWEN_MODEL:?Set QWEN_MODEL to the first UD-Q4_K_XL shard}"
+all='blk\.[0-9]+\.(attn_qkv_gate|ssm_out|attn_q|attn_k|attn_v|attn_output)\.weight'
+inputs='blk\.[0-9]+\.(attn_qkv_gate|attn_q|attn_k|attn_v)\.weight'
+outputs='blk\.[0-9]+\.(ssm_out|attn_output)\.weight'
+args=()
+export LLAMA_UNIFIED_CPU_DECODE=0
+case "${1:-}" in
+  cpu)        device=none ;;
+  npu-prefill) device=HTP0; args=(-ot "$all=HTP0"); export LLAMA_UNIFIED_CPU_DECODE=1 ;;
+  npu-dense)  device=HTP0; args=(-ot "$all=HTP0") ;;
+  npu-input)  device=HTP0; args=(-ot "$inputs=HTP0") ;;
+  gpu-dense)  device=Vulkan0; args=(-ot "$all=Vulkan0") ;;
+  gpu-output) device=Vulkan0; args=(-ot "$outputs=Vulkan0") ;;
+  combined)   device=HTP0,Vulkan0; args=(-ot "$inputs=HTP0,$outputs=Vulkan0") ;;
+  *) echo "Choose cpu, npu-prefill, npu-dense, npu-input, gpu-dense, gpu-output, or combined." >&2; exit 2 ;;
+esac
+exec uclampset -m 0 -M 560 taskset -c 6-17 "$ACCEL_SERVER" \
+  -m "$QWEN_MODEL" --alias qwen4-cpu --host 127.0.0.1 --port 8080 \
+  -t 12 -tb 12 --cpu-range 6-17 --cpu-strict 1 \
+  --cpu-range-batch 6-17 --cpu-strict-batch 1 \
+  --no-repack -np 1 -c 8192 --load-mode mmap+mlock --lazy-mode off \
+  --device "$device" -ngl 0 -lv "${ACCEL_LOG_LEVEL:-4}" "${args[@]}"

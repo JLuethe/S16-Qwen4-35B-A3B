@@ -1,0 +1,7 @@
+Single instrumented Qwen request, HTP0 inputs and Vulkan0 outputs.
+0.04.729.628 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.04.839.134 D ggml-hex: HTP0 profile-op MUL_MAT|blk.0.attn_qkv_gate.weight x hc_mixed-0 -> linear_attn_qkvz-0|2048:12288 x 2048:13 -> 12288:13|q8_0 x f32 -> f32|34:2176 x 4:8192 -> 4:49152|hmx-w8a8 nhvx 8 vtcm 7438336|usec 535 cycles 1131155 start 223431972 mhz 2114.3
+0.05.489.634 D ggml-hex: HTP0 profile-op MUL_MAT|blk.0.attn_qkv_gate.weight x hc_mixed-0 -> linear_attn_qkvz-0|2048:12288 x 2048:4 -> 12288:4|q8_0 x f32 -> f32|34:2176 x 4:8192 -> 4:49152|hvx-tiled nhvx 8 vtcm 5046272|usec 417 cycles 881803 start 464987742 mhz 2114.6
+0.05.871.146 I slot print_timing: id  0 | task 0 | prompt eval time =     866.93 ms /    39 tokens (   22.23 ms per token,    44.99 tokens per second)
+0.05.871.147 I slot print_timing: id  0 | task 0 |        eval time =     274.57 ms /     4 tokens (   91.52 ms per token,    10.93 tokens per second)
+0.05.871.148 I slot print_timing: id  0 | task 0 |       total time =    1141.50 ms /    43 tokens

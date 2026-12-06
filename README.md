@@ -4,6 +4,8 @@ This guide runs Qwen4-35B-A3B on the CPU of an ASUS Zenbook **A16 UX3607OA**, us
 
 On this A16 a fresh natural-language chat generated **31.5 tokens/s**. Repeating a previously seen code edit reached **60.5 tokens/s** with the daily settings. A 15-minute continuous run on Power Saver completed **222 requests** and peaked at **74.1°C**. [Full measurements](RESULTS.md)
 
+On the same laptop, a separate research build uses the Hexagon NPU to read the prompt and the CPU to write the reply. A 6,997-token document reached its first answer token in **46.5 seconds**, compared with **62.8 seconds** on the daily CPU setup. The hybrid build generated ordinary chat at **30.5 tokens/s**. [Accelerator measurements and setup](accelerators/RESULTS.md)
+
 ## Use the installed model
 
 Open **Local Qwen Chat** from the application launcher, or visit [local chat](http://127.0.0.1:8080/) while the service is running. The launcher starts the service on demand after a reboot. A system authentication prompt can appear when starting it. The first model load takes additional time. Closing the browser leaves the model available to other local apps.
@@ -52,6 +54,7 @@ The daily settings give the model workers a scheduler utilization cap and pin ea
 The driver's advertised core clock is a ceiling. Profile, temperature and workload affect delivered performance. The following documents contain the actual results, comparison workloads and upstream references.
 
 - [Benchmark results and hardware](RESULTS.md)
+- [Hexagon NPU and Adreno GPU measurements](accelerators/RESULTS.md) · [Device setup](accelerators/BRINGUP.md) · [Research plan](ACCELERATOR-PLAN.md)
 - [Original experimental plan and published Snapdragon comparisons](PLAN.md)
 - [Pinned quantized model](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c) and [pinned runtime](https://github.com/ggml-org/llama.cpp/tree/59b716523f1ba73be12a9f0f51eb4c072b7fa523)
 

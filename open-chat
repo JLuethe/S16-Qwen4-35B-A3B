@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+url=http://127.0.0.1:8080
+fail() {
+  command -v notify-send >/dev/null && notify-send "Local Qwen chat" "$1"
+  printf '%s\n' "$1" >&2
+  exit 1
+}
+if ! systemctl is-active --quiet qwen4-cpu; then
+  systemctl start qwen4-cpu || fail "Could not start qwen4-cpu. See journalctl -u qwen4-cpu."
+fi
+for ((attempt=0; attempt<150; attempt++)); do
+  if curl -fsS --max-time 2 "$url/health" >/dev/null 2>&1; then
+    exec xdg-open "$url/"
+  fi
+  sleep 1
+done
+fail "The model is still unavailable. See journalctl -u qwen4-cpu."

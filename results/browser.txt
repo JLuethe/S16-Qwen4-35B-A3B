@@ -1,0 +1,16 @@
+Title: Llama Chat
+Page: No conversations yet
+
+Hello there
+
+Type a message or upload files to get started
+
+Open command picker
+Open prompt picker
+Open file mention picker
+Type a message...
+
+Add files or prompts
+qwen4-cpu
+Send
+Chat answer visible: 378. External requests blocked: []

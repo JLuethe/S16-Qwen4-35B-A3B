@@ -1,0 +1,11 @@
+{
+  "selected": "10-ngram",
+  "context": 8192,
+  "extra": [
+    "--spec-type",
+    "ngram-mod",
+    "--spec-ngram-mod-n-max",
+    "8"
+  ],
+  "original_profile": "performance"
+}

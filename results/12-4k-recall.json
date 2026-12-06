@@ -1,0 +1,12 @@
+{
+  "actual_input_tokens_before_template": 3585,
+  "seconds": 29.64696374199957,
+  "reply": "CEDAR-491",
+  "contains_expected": true,
+  "memory": {
+    "table_rss_kib": 11250256,
+    "table_locked_kib": 11250256,
+    "vm_locked_kib": 35379264,
+    "allowed": "6-17"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "healthy": true,
+  "same_pid_over_idle_check": true,
+  "idle_interval_s": 12.000382832999094,
+  "idle_cgroup_cpu_s": 0.000388,
+  "model_alias": "qwen4-cpu",
+  "slots": 1,
+  "context_tokens": 8192,
+  "cpu_profile_after_tests": "performance",
+  "service_process_swap_kib": 0,
+  "effective_memlock_limit_bytes": 42949672960,
+  "local_bind_seen": true
+}

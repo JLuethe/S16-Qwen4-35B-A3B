@@ -1,0 +1,17 @@
+{
+  "label": "strict-560",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 6,
+    "prompt_ms": 103.082,
+    "prompt_per_token_ms": 17.180333333333333,
+    "prompt_per_second": 58.20608835684213,
+    "predicted_n": 16,
+    "predicted_ms": 460.458,
+    "predicted_per_token_ms": 30.697200000000002,
+    "predicted_per_second": 32.576261027064355
+  },
+  "seconds": 0.5655579909998778,
+  "peak_c": 58.1,
+  "median_ghz": 4.4544
+}

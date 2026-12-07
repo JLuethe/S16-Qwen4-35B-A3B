@@ -4,6 +4,8 @@
 
 This guide runs Qwen4-35B-A3B on the CPU of an ASUS Zenbook **A16 UX3607OA**, using the Unsloth UD-Q4_K_XL quantization. The two model shards total 33.75 GiB. The second shard holds the 10.73 GiB lookup table. The service locks the weights in physical memory and serves one 8,192-token chat at a time on loopback. Inference works offline after setup.
 
+![Qwen4 on the Zenbook writes a four-line boot message spelling Q-W-E-N. The CPU generated the reply at 32.33 tokens/s.](screenshots/qwen4-boot-message.png)
+
 ![Local Qwen4 chat showing Python code and its Moon Cheese Heist boarding pass for flight QWEN-4, gate 378, seat 7A.](screenshots/qwen4-moon-boarding-pass.png)
 
 On this A16 a fresh natural-language chat generated **31.5 tokens/s**. Repeating a previously seen code edit reached **60.5 tokens/s** with the daily settings. A 15-minute continuous run on Power Saver completed **222 requests** and peaked at **74.1°C**. [Full measurements](RESULTS.md)

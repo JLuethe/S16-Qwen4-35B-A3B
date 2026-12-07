@@ -1,6 +1,6 @@
 # Set up local Qwen4 on a 48 GB Zenbook A16
 
-Start with the **tuned CPU profile** for chat and coding. It averaged **32.4 generated tokens/s** on ordinary replies. If you mostly read long documents, complete the CPU setup once and then follow step 7. The experimental NPU profile shortened the wait for the first answer on a fresh 6,997-token document from **62.8 to 46.5 seconds**. Both use the same Qwen4-35B-A3B model, Unsloth `UD-Q4_K_XL` quantization and 8,192-token context.
+This guide installs the tuned CPU profile with `UD-Q4_K_XL`, our fastest tested configuration for repeated code edits. Step 7 uses the same model files for the original Hexagon NPU profile. If your priority is everyday chat, CPU `UD-IQ4_XS` led in the later comparison. For the fastest first answer on a new long document, the later wide NPU profile adds K=8 and a 512 MiB cache limit. [Choose a profile by workload](README.md#which-profile-should-i-use)
 
 ### 1. Open the guide on the target laptop
 

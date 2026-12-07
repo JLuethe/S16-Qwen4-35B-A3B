@@ -1,4 +1,4 @@
-# Testing the December 6 Snapdragon research leads
+# Qwen4 on Snapdragon X2: December 6–7 research results
 
 These experiments use Qwen4-35B-A3B, the 48 GB ASUS Zenbook A16 UX3607OA and Omarchy. Grok's three supplied reports proposed widening Hexagon placement, testing an SVE CPU patch and checking newer Adreno firmware and driver software. The results below are local measurements. The [earlier quantization and drafting trials](FOLLOWUP-RESULTS.md) use a separate test matrix.
 
@@ -22,6 +22,8 @@ Use the [NPU handoff launcher](BRINGUP.md) with `LLAMA_UNIFIED_CPU_DECODE=1` and
 wide='blk\.([0-9]|[1-3][0-9])\.(attn_qkv_gate|ssm_out|attn_q|attn_k|attn_v|attn_output|ffn_(gate|up|down)_shexp|hc_(attn|ffn)_(up|down_inject)|ssm_beta_alpha)\.weight|output_hc_(up|down)\.weight'
 # In the npu-prefill launcher:
 args=(-ot "$wide=HTP0")
+# For the recommended long-document profile, also append:
+args+=(--spec-type ngram-mod --spec-ngram-mod-n-max 8 --cache-ram 512)
 ```
 
 Kobo Lab reports 184.38 prompt tokens/s for an asynchronous CPU/NPU path. Its published recipe data still identifies that path as unpublished. Our 183-token/s runs use wider placement with the public handoff patch. A similar rate establishes neither implementation equivalence nor output parity. [Kobo Lab measurement](https://kareemai.com/en/lab/qwen4-35b-a3b.html) · [Public handoff commit](https://github.com/abdelkareemkobo/llama.cpp/commit/86721d24c32a692dd0d7b4f1edb91f9370604180)
@@ -33,6 +35,29 @@ Wide placement answered 12/12 short arithmetic and copy prompts exactly and retr
 Memory pressure matters on the 48 GB machine. With the default 8,192 MiB host prompt-cache budget, Linux reported a minimum of 18 MiB available during the wide no-drafting workload and briefly reported zero available during wide K=8. Both finished their document requests, but both ended with lookup-file pages missing from RAM. The server retained several GiB of prompt states even though the test requests set `cache_prompt=false`. The file residency check and answer accuracy are reported separately. [No-drafting memory samples](research-leads-dec06/npu-wide-docs/samples.jsonl) · [K=8 residency check](research-leads-dec06/npu-wide-docs-k8/verify.json)
 
 The same wide K=8 trial with **`--cache-ram 512`** kept at least 3.80 GiB of system RAM available. The range in free swap over the workload fell from 4,092 to 4.7 MiB. All nine document answers and all 12 short answers were exact. First visible answer on the 7k document took **40.99 s**, fresh-prompt chat ran at **28.61 tokens/s**, and repeated edits at **50.21 tokens/s**. The CPU peaked at 70.2 °C. At exit both independent file-residency checks found all 2,812,564 pages in RAM. The process mapping reported 10.461 GiB locked at that instant, below the 10.70 GiB soak target. This is a single mixed-workload run on AC. [Launch and cache setting](research-leads-dec06/npu-wide-k8-cache512/launch.json) · [Memory samples](research-leads-dec06/npu-wide-k8-cache512/samples.jsonl) · [End verification](research-leads-dec06/npu-wide-k8-cache512/verify.json) · [Streaming timings](research-leads-dec06/npu-wide-k8-cache512/retrieval.jsonl)
+
+### December 7 repeat after reboot
+
+On USB-C power with the same 7.3.6-29 kernel, Mesa 26.3.1, wide Hexagon placement, CPU decode, K=8 and `--cache-ram 512`, Qwen returned the first visible answer on a 6,997-token document in **41.24 s** (three runs, 41.23–41.40 s). The December 6 median was 40.99 s. All nine document answers matched exactly and reported zero cached prompt tokens. All 12 short answers, multi-turn recall and three generated Python cases passed. Ordinary chat reached **28.69 tokens/s** and repeated edits **49.16 tokens/s**. Minimum available system RAM in the mixed workload was **2.10 GiB**, down from 3.80 GiB in the previous session. [Streaming answers](research-leads-dec07/retrieval.jsonl) · [Measured settings and results](research-leads-dec07/summary.json)
+
+The same server then completed **232 alternating 128-token requests in 900.97 s**. Peak CPU temperature was **69.9 °C**, minimum available system RAM was **1.97 GiB**, and the service recorded zero out-of-memory kills. All 15 once-per-minute samples and both endpoint checks found every lookup page resident and 10.729 GiB process-locked. The soak repeatedly uses the same two inputs, so its throughput includes learned n-gram matches. [Request timings](research-leads-dec07/soak.json) · [Lookup residency samples](research-leads-dec07/soak-residency.jsonl)
+
+On this boot the installed Adreno driver processed **59.08 / 59.72 / 59.69 prompt tokens/s** and generated **18.22 / 18.35 / 17.74 tokens/s** with flash attention auto / on / off, respectively. All three used PP214/TG64, passed the checks and recorded GPU engine activity. These are pre-migration baselines. A separate CPU-only smoke test ran `UD-IQ4_XS` as an ordinary user with `--load-mode mmap` and the normal 8 MiB memlock limit. It answered 12/12 short prompts exactly with zero lookup pages locked. Long-run behavior under memory pressure was outside that CPU test. [GPU and CPU checks](research-leads-dec07/summary.json)
+
+## Reusing a document in chat
+
+CPU-only Qwen4-35B-A3B `UD-IQ4_XS` ran with 12 Prime cores, Power Saver on USB-C, utilization capped at 560/1024, K=8 n-gram drafting, one 8,192-token slot, memory-mapped weights without a lock, and `--cache-ram 512`. We timed the first visible answer through the streaming chat API with greedy sampling and thinking disabled. Each comparison started with a fresh inventory document containing different incoming and outbound shipment codes. We asked about the other code in a second turn, or changed the code in the document and asked for its revised value. Each cached request was followed by the identical request with `cache_prompt=false`. The 2k cases each ran three times in rotating order. The 7k case ran once.
+
+| Document and request | First visible answer with caching | With caching off | Prompt tokens reused / evaluated with caching |
+|---|---:|---:|---:|
+| 2k, second question in the same chat | 0.40 s | 18.49 s | 2,083 / 24 |
+| 2k, edit near the beginning | 18.02 s | 18.17 s | 13 / 2,065 |
+| 2k, edit near the end | 4.69 s | 18.16 s | 1,562 / 516 |
+| 7k, second question in the same chat | 0.41 s | 68.31 s | 7,047 / 24 |
+
+The initial 7k read took 68.41 seconds. All 20 paired follow-up answers matched exactly, including the updated identifiers after edits. The server restored an earlier context checkpoint on edits. Keeping the original document in the conversation and appending a question gave the largest reduction in reading time. [Paired measurements and answers](research-leads-dec07/document-reuse.jsonl)
+
+On a separate server start with the same configuration, we omitted the `cache_prompt` field for the follow-up. Across three trials per condition, the first visible token arrived in 0.38 s when continuing directly and 0.39 s after an unrelated one-question chat on the same server. Both paths reused 2,385 tokens and processed 23 more. All six follow-ups returned the requested code. These measurements cover a single short intervening conversation and a running server. [Chat-switch trials](research-leads-dec07/chat-switch.jsonl) · [Summary](research-leads-dec07/document-reuse-summary.json)
 
 ## GPU and boot evidence
 

@@ -2,7 +2,7 @@
 
 **[Install Qwen4 step by step](START-HERE.md)** · [Compare CPU and NPU profiles](#which-profile-should-i-use)
 
-Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA** with Snapdragon X2 Elite Extreme and Omarchy Linux. Start with the tuned CPU profile for chat and coding. For long documents, the experimental Hexagon NPU profile reads fresh prompts faster and hands the reply back to the CPU. Both use the same Unsloth `UD-Q4_K_XL` files, keep the 10.73 GiB lookup table resident in RAM, and serve one 8,192-token chat at a time.
+Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA** with Snapdragon X2 Elite Extreme and Omarchy Linux. For everyday chat, our fastest tested configuration uses the tuned CPU build and Unsloth’s `UD-IQ4_XS` quantization. The step-by-step installer uses `UD-Q4_K_XL`, which led on repeated code edits and also supports the experimental Hexagon profile for reading new documents. Both quantizations use the same 10.73 GiB lookup-table contents.
 
 ![Qwen4 on the Zenbook writes a four-line boot message spelling Q-W-E-N. The CPU generated the reply at 32.33 tokens/s.](screenshots/qwen4-boot-message.png)
 
@@ -10,17 +10,17 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 
 ## Which profile should I use?
 
-| Median on this A16, plugged in on Power Saver | Daily CPU | Hexagon NPU + CPU |
-|---|---:|---:|
-| First visible answer token, fresh 2,033-token document | 17.79 s | **12.40 s** |
-| First visible answer token, fresh 6,997-token document | 62.78 s | **46.51 s** |
-| Ordinary chat generation | **32.4 tokens/s** | 30.5 tokens/s |
+**For one everyday configuration, choose CPU-only `UD-IQ4_XS` with K=8 n-gram drafting and prompt caching enabled.** It generated ordinary chat at **34.86 tokens/s**, compared with 32.62 on CPU `UD-Q4_K_XL`, and left about 3.1 GiB more system RAM available in the matched tests. Use the tuned llama.cpp CPU build, 12 generation and batch threads pinned to cores 6–17, an 8,192-token context, and one slot. The measurements below used external power, Power Saver, and a process utilization cap of 560/1024 on this 48 GB A16. [IQ4_XS model and launch settings](accelerators/FOLLOWUP-RESULTS.md#reproduction-details)
 
-**For chat and coding**, the patched llama.cpp CPU build uses the twelve fastest cores and n-gram speculation. A previously seen code edit reached 60.5 tokens/s when the predictor could reuse text. The ordinary-chat row above is the median of three uncached replies. [CPU setup](START-HERE.md) · [CPU benchmarks](RESULTS.md)
+| Workload | Best measured configuration | Result on this laptop |
+|---|---|---|
+| Everyday chat and first-time code edits | CPU, `UD-IQ4_XS`, n-gram K=8 | 34.86 tokens/s in chat and 34.69 on the first edit. Median minimum available RAM was 6.24 GiB. |
+| Repeating a similar code edit | CPU, `UD-Q4_K_XL`, n-gram K=8 | 60.42 tokens/s on repeated edits and 31.81 on the first edit. This is the installer's CPU profile. |
+| Reading a new long document | `UD-Q4_K_XL`, wide Hexagon NPU placement for the prompt, CPU generation, K=8, `--cache-ram 512` | First visible answer on a 7k-token input in 40.99 s and 41.24 s in two sessions. Ordinary chat was about 28.7 tokens/s. |
 
-**For long documents**, Hexagon saved about 16 seconds on the longest fresh prompt. The hybrid profile retrieved the correct identifier in all nine document trials and completed 152 requests in 15 minutes. The model shards total 33.75 GiB, and Linux reported only 1.6 GiB available at the end of that run. The tested Adreno GPU placements were slower. [NPU setup](accelerators/BRINGUP.md#install-the-long-document-profile-on-a-fresh-a16) · [Accelerator benchmarks](accelerators/RESULTS.md)
+**For follow-up questions, keep the document in the same chat.** In a separate CPU-only IQ4_XS test using ordinary `mmap` and a 512 MiB prompt-cache budget, a new question about a 7k-token document took **0.41 s** to start answering with caching enabled and **68.31 s** with it disabled (one paired trial). At 2k tokens, the three-trial medians were **0.40 s** and **18.49 s**. Editing near the beginning made the CPU reread almost the whole document. [Document reuse and chat-switch measurements](accelerators/RESEARCH-LEADS.md#reusing-a-document-in-chat)
 
-**December 6 follow-up tests** found that CPU-only `UD-IQ4_XS` with n-gram K=8 generated ordinary chat at **34.86 tokens/s**, with 6.24 GiB of RAM available at the measured low point. For long documents, `UD-Q4_K_XL` with wider Hexagon placement, CPU decode, K=8 and `--cache-ram 512` returned the first visible answer in **40.99 seconds** on a 7,000-token document. That configuration retrieved all nine test identifiers. The AQE boot-firmware and newer-kernel comparisons are still pending. [Quantization and drafting results](accelerators/FOLLOWUP-RESULTS.md) · [NPU settings, GPU drivers and CPU patches](accelerators/RESEARCH-LEADS.md)
+**For sustained NPU use, keep the 512 MiB cache limit.** The wide profile completed 232 requests in 15 minutes, peaked at 69.9 °C and kept the full lookup table locked at every sample. Available system RAM dipped to **1.97 GiB**. Adreno generated about 18 tokens/s on the same boot. The AQE firmware and newer-kernel comparisons remain pending. [Wide NPU flags and placement](accelerators/RESEARCH-LEADS.md#hexagon-q8_0-placement) · [Post-reboot validation](accelerators/RESEARCH-LEADS.md#december-7-repeat-after-reboot) · [CPU quantization and repeated edits](accelerators/FOLLOWUP-RESULTS.md#measurements)
 
 [Exact model files, checksums, runtime settings and benchmark methods](TESTED-CONFIGURATION.md)
 

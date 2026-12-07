@@ -4,7 +4,17 @@ Start with the **tuned CPU profile** for chat and coding. It averaged **32.4 gen
 
 ### 1. Open the guide on the target laptop
 
-These steps assume a **48 GB ASUS Zenbook A16 UX3607OA** running ARM64 Omarchy with systemd. Plug it in. Save `Zenbook-A16-Qwen4-tested-configuration.zip` in Downloads. Open a terminal and enter `bash`. Run the numbered blocks in that Bash shell as your normal desktop user. Run each step only after the previous one succeeds.
+These steps assume a **48 GB ASUS Zenbook A16 UX3607OA** running ARM64 Omarchy with systemd. Plug it in. Open a terminal and enter `bash`. Run the numbered blocks in that Bash shell as your normal desktop user. Run each step only after the previous one succeeds.
+
+**From GitHub**, clone the guide and enter the checkout:
+
+```bash
+mkdir -p "$HOME/Code"
+git clone https://github.com/JLuethe/S16-Qwen4-35B-A3B.git "$HOME/Code/S16-Qwen4-35B-A3B"
+cd "$HOME/Code/S16-Qwen4-35B-A3B"
+```
+
+**From the shared ZIP**, save `Zenbook-A16-Qwen4-tested-configuration.zip` in Downloads and use these commands instead:
 
 ```bash
 mkdir -p "$HOME/Code"

@@ -1,18 +1,26 @@
 # Local Qwen4 on a 48 GB Snapdragon X2 Zenbook
 
-**First installation? [Start here for the step-by-step setup](START-HERE.md).**
+**[Install Qwen4 step by step](START-HERE.md)** · [Compare CPU and NPU profiles](#which-profile-should-i-use)
 
-This guide runs Qwen4-35B-A3B on the CPU of an ASUS Zenbook **A16 UX3607OA**, using the Unsloth UD-Q4_K_XL quantization. The two model shards total 33.75 GiB. The second shard holds the 10.73 GiB lookup table. The service locks the weights in physical memory and serves one 8,192-token chat at a time on loopback. Inference works offline after setup.
+Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA** with Snapdragon X2 Elite Extreme and Omarchy Linux. Start with the tuned CPU profile for chat and coding. For long documents, the experimental Hexagon NPU profile reads fresh prompts faster and hands the reply back to the CPU. Both use the same Unsloth `UD-Q4_K_XL` files, keep the 10.73 GiB lookup table resident in RAM, and serve one 8,192-token chat at a time.
 
 ![Qwen4 on the Zenbook writes a four-line boot message spelling Q-W-E-N. The CPU generated the reply at 32.33 tokens/s.](screenshots/qwen4-boot-message.png)
 
 ![Local Qwen4 chat showing Python code and its Moon Cheese Heist boarding pass for flight QWEN-4, gate 378, seat 7A.](screenshots/qwen4-moon-boarding-pass.png)
 
-On this A16 a fresh natural-language chat generated **31.5 tokens/s**. Repeating a previously seen code edit reached **60.5 tokens/s** with the daily settings. A 15-minute continuous run on Power Saver completed **222 requests** and peaked at **74.1°C**. [Full measurements](RESULTS.md)
+## Which profile should I use?
 
-On the same laptop, a separate research build uses the Hexagon NPU to read the prompt and the CPU to write the reply. A 6,997-token document reached its first answer token in **46.5 seconds**, compared with **62.8 seconds** on the daily CPU setup. The hybrid build generated ordinary chat at **30.5 tokens/s**. [Accelerator measurements and setup](accelerators/RESULTS.md)
+| Median on this A16, plugged in on Power Saver | Daily CPU | Hexagon NPU + CPU |
+|---|---:|---:|
+| First visible answer token, fresh 2,033-token document | 17.79 s | **12.40 s** |
+| First visible answer token, fresh 6,997-token document | 62.78 s | **46.51 s** |
+| Ordinary chat generation | **32.4 tokens/s** | 30.5 tokens/s |
 
-[Shareable configuration with exact model files, hashes, runtime settings and benchmark methods](TESTED-CONFIGURATION.md)
+**For chat and coding**, the patched llama.cpp CPU build uses the twelve fastest cores and n-gram speculation. A previously seen code edit reached 60.5 tokens/s when the predictor could reuse text. The ordinary-chat row above is the median of three uncached replies. [CPU setup](START-HERE.md) · [CPU benchmarks](RESULTS.md)
+
+**For long documents**, Hexagon saved about 16 seconds on the longest fresh prompt. The hybrid profile retrieved the correct identifier in all nine document trials and completed 152 requests in 15 minutes. The model shards total 33.75 GiB, and Linux reported only 1.6 GiB available at the end of that run. The tested Adreno GPU placements were slower. [NPU setup](accelerators/BRINGUP.md#install-the-long-document-profile-on-a-fresh-a16) · [Accelerator benchmarks](accelerators/RESULTS.md)
+
+[Exact model files, checksums, runtime settings and benchmark methods](TESTED-CONFIGURATION.md)
 
 ## Use the installed model
 

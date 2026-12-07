@@ -1,0 +1,22 @@
+{
+  "multi_turn_recall": "FIR-482",
+  "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+  "python_cases_passed": 3,
+  "lookup_before_extended_chat": {
+    "mapping": {
+      "mapped_kib": 11250256,
+      "lock_flagged_kib": 11250256,
+      "rss_kib": 11250256,
+      "locked_kib": 11250256
+    },
+    "residency": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    }
+  },
+  "extended_chat_check": {
+    "finish": "stop",
+    "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Staff member A should work this station all morning, physically sorting returned books into three piles: shelf-ready, needs repair, and holds/reserve. This prevents the returns pile from becoming a bottleneck at the front desk and ensures books don't sit unprocessed while you're busiest.\n\n2. **Run a rapid check-in using a mobile scanner or laptop cart.** Staff member B should circulate through the sorting station with a scanner, marking each item returned in the system. Doing this away from the main desk means the person at the front counter can focus entirely on patrons asking questions, processing sign-ups, or handling holds pickups\u2014no one gets stuck waiting in line because a return needs to be logged.\n\n3. **Shelve high-demand and hold items immediately; batch the rest.** Once books are sorted, Staff member A should rush the holds/reserve pile to the pickup shelf first, then tackle bestsellers and new arrivals. Remaining shelf-ready books can be reshelved in batches during slower moments in the afternoon. This prioritization means patrons who came in specifically for a reserved title get it the same day rather than waiting until Monday.\n\n4. **Rotate breaks and reassign based on real-time pressure.** Whoever is running the front desk should call out when the line exceeds three people, triggering Staff member B to leave the reshelving cart and jump to patron assistance. With only two staff, rigid role assignments break down quickly on a busy Saturday\u2014building in this verbal cue keeps both people flexible without anyone feeling abandoned at their post."
+  }
+}

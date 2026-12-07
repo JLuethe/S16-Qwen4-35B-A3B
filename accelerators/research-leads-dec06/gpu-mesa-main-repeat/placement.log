@@ -1,0 +1,10 @@
+0.01.526.237 I load_tensors:   CPU_Mapped model buffer size = 20860.19 MiB
+0.01.526.238 I load_tensors:   CPU_Mapped model buffer size =   170.00 MiB
+0.01.526.239 I load_tensors:   CPU_Mapped model buffer size =   670.66 MiB
+0.01.526.239 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.01.526.240 I load_tensors:      Vulkan0 model buffer size =  1296.25 MiB
+0.03.185.109 I llama_context: n_batch               = 2048
+0.03.185.109 I llama_context: n_ubatch              = 512
+0.03.185.110 I llama_context: flash_attn            = auto
+0.03.191.961 W resolve_fused_ops: layer 3 is assigned to device CPU but Flash Attention is assigned to device Vulkan0 (usually due to missing support)
+0.03.191.965 W resolve_fused_ops: Flash Attention not supported, set to disabled

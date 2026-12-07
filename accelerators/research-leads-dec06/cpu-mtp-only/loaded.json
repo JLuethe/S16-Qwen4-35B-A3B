@@ -1,0 +1,6 @@
+{
+  "seconds": 9.443595169999753,
+  "libs": [
+    "~/local-ai/qwen4-cpu/llama-tuned/build/bin/libggml-cpu.so.1.1.1"
+  ]
+}

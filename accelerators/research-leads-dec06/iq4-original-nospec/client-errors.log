@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "~/Code/S16-Qwen4-35B-A3B/quality.py", line 49, in <module>
+    main()
+    ~~~~^^
+  File "~/Code/S16-Qwen4-35B-A3B/quality.py", line 38, in main
+    assert isinstance(func, ast.FunctionDef) and func.name == "scale"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

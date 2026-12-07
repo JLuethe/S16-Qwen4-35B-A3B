@@ -1,0 +1,22 @@
+{
+  "multi_turn_recall": "FIR-482",
+  "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+  "python_cases_passed": 3,
+  "lookup_before_extended_chat": {
+    "mapping": {
+      "mapped_kib": 11250256,
+      "lock_flagged_kib": 11250256,
+      "rss_kib": 11250256,
+      "locked_kib": 11250256
+    },
+    "residency": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    }
+  },
+  "extended_chat_check": {
+    "finish": "stop",
+    "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4. **Batch the final reshelving run in the last 30 minutes before closing**\n   About half an hour before you lock up, pause new checkouts and have both staff members do a focused sweep of the returns cart, the holds shelf, and any stray books left on tables by patrons. Doing this as a pair means one person can call out titles or scan barcodes while the other shelves, cutting the time in half and catching misfiled items before they sit overnight. Starting this sweep early enough prevents the end-of-day scramble that causes books to be left on carts or shelved incorrectly, which would cost you time on Monday morning."
+  }
+}

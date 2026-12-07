@@ -1,0 +1,11 @@
+0.00.292.936 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 0, abort
+0.01.216.436 I load_tensors:   CPU_Mapped model buffer size = 20860.19 MiB
+0.01.216.436 I load_tensors:   CPU_Mapped model buffer size =   170.00 MiB
+0.01.216.436 I load_tensors:   CPU_Mapped model buffer size =   670.66 MiB
+0.01.216.437 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.01.216.438 I load_tensors:         HTP0 model buffer size =  1296.25 MiB
+0.02.398.814 I llama_context: n_batch               = 2048
+0.02.398.815 I llama_context: n_ubatch              = 512
+0.02.398.815 I llama_context: flash_attn            = auto
+0.02.556.564 W resolve_fused_ops: layer 3 is assigned to device CPU but Flash Attention is assigned to device HTP0 (usually due to missing support)
+0.02.556.571 W resolve_fused_ops: Flash Attention not supported, set to disabled

@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there from opening, collecting books directly from patrons rather than letting them drop items in a bin. This prevents the pile from becoming unmanageable and lets you immediately spot damaged or misplaced materials before they disappear into a backlog.\n\n2. **Sort returns into three categories as they arrive.** Your second staff member should separate books into \"reshelve immediately,\" \"needs processing\" (damaged, mislabeled, or missing barcodes), and \"hold for later\" (high-demand titles you may need to manage a waitlist for). This triage keeps the reshelving queue moving without letting problem items slip through unnoticed.\n\n3. **Reshelve in waves rather than continuously.** Once the first staff member has cleared the entrance station, assign both people to reshelving for a focused 30-minute block before returning to their posts. Two people working together in shifts clears volume faster than everyone dribbling books back one at a time between other tasks, and it prevents the common error of misfiling that happens when someone rushes a single book between interactions.\n\n4. **Close out with a quick inventory check on overdue high-demand items.** Before the rush peaks, have your second staff member pull a short list of the ten most-requested titles and verify whether any were returned that day. This lets you update your hold queue in real time and call or text waiting patrons, which saves you from awkward conversations on Monday and keeps your circulation data accurate without a Monday scramble.",
+    "end": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 700.163,
+      "prompt_per_token_ms": 11.292951612903225,
+      "prompt_per_second": 88.55080888307438,
+      "predicted_n": 317,
+      "predicted_ms": 9308.129,
+      "predicted_per_token_ms": 29.45610443037975,
+      "predicted_per_second": 33.948820434267724
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there from opening, collecting books directly from patrons rather than letting them drop items in a bin. This prevents the pile from becoming unmanageable and lets you immediately spot damaged or misplaced materials before they disappear into a backlog.\n\n2. **Sort returns into three categories as they arrive.** Your second staff member should separate books into \"reshelve immediately,\" \"needs processing\" (damaged, mislabeled, or missing barcodes), and \"hold for later\" (high-demand titles you may need to manage a waitlist for). This triage keeps the reshelving queue moving without letting problem items slip through unnoticed.\n\n3. **Reshelve in waves rather than continuously.** Once the first staff member has cleared the entrance station, assign both people to reshelving for a focused 30-minute block before returning to their posts. Two people working together in shifts clears volume faster than everyone dribbling books back one at a time between other tasks, and it prevents the common error of misfiling that happens when someone rushes a single book between interactions.\n\n4. **Close out with a quick inventory check on overdue high-demand items.** Before the rush peaks, have your second staff member pull a short list of the ten most-requested titles and verify whether any were returned that day. This lets you update your hold queue in real time and call or text waiting patrons, which saves you from awkward conversations on Monday and keeps your circulation data accurate without a Monday scramble.",
+      "end": "stop",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 700.545,
+        "prompt_per_token_ms": 11.299112903225806,
+        "prompt_per_second": 88.50252303563656,
+        "predicted_n": 317,
+        "predicted_ms": 9299.8,
+        "predicted_per_token_ms": 29.429746835443037,
+        "predicted_per_second": 33.97922535968516
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there from opening, collecting books directly from patrons rather than letting them drop items in a bin. This prevents the pile from becoming unmanageable and lets you immediately spot damaged or misplaced materials before they disappear into a backlog.\n\n2. **Sort returns into three categories as they arrive.** Your second staff member should separate books into \"reshelve immediately,\" \"needs processing\" (damaged, mislabeled, or missing barcodes), and \"hold for later\" (high-demand titles you may need to manage a waitlist for). This triage keeps the reshelving queue moving without letting problem items slip through unnoticed.\n\n3. **Reshelve in waves rather than continuously.** Once the first staff member has cleared the entrance station, assign both people to reshelving for a focused 30-minute block before returning to their posts. Two people working together in shifts clears volume faster than everyone dribbling books back one at a time between other tasks, and it prevents the common error of misfiling that happens when someone rushes a single book between interactions.\n\n4. **Close out with a quick inventory check on overdue high-demand items.** Before the rush peaks, have your second staff member pull a short list of the ten most-requested titles and verify whether any were returned that day. This lets you update your hold queue in real time and call or text waiting patrons, which saves you from awkward conversations on Monday and keeps your circulation data accurate without a Monday scramble.",
+      "end": "stop",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 700.588,
+        "prompt_per_token_ms": 11.299806451612902,
+        "prompt_per_second": 88.49709101497601,
+        "predicted_n": 317,
+        "predicted_ms": 9316.403,
+        "predicted_per_token_ms": 29.482287974683544,
+        "predicted_per_second": 33.91867011334739
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there from opening, collecting books directly from patrons rather than letting them drop items in a bin. This prevents the pile from becoming unmanageable and lets you immediately spot damaged or misplaced materials before they disappear into a backlog.\n\n2. **Sort returns into three categories as they arrive.** Your second staff member should separate books into \"reshelve immediately,\" \"needs processing\" (damaged, mislabeled, or missing barcodes), and \"hold for later\" (high-demand titles you may need to manage a waitlist for). This triage keeps the reshelving queue moving without letting problem items slip through unnoticed.\n\n3. **Reshelve in waves rather than continuously.** Once the first staff member has cleared the entrance station, assign both people to reshelving for a focused 30-minute block before returning to their posts. Two people working together in shifts clears volume faster than everyone dribbling books back one at a time between other tasks, and it prevents the common error of misfiling that happens when someone rushes a single book between interactions.\n\n4. **Close out with a quick inventory check on overdue high-demand items.** Before the rush peaks, have your second staff member pull a short list of the ten most-requested titles and verify whether any were returned that day. This lets you update your hold queue in real time and call or text waiting patrons, which saves you from awkward conversations on Monday and keeps your circulation data accurate without a Monday scramble.",
+      "end": "stop",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 700.723,
+        "prompt_per_token_ms": 11.30198387096774,
+        "prompt_per_second": 88.48004132874189,
+        "predicted_n": 317,
+        "predicted_ms": 9314.7,
+        "predicted_per_token_ms": 29.47689873417722,
+        "predicted_per_second": 33.924871439767244
+      }
+    }
+  ],
+  "median_generation_tps": 33.924871439767244
+}

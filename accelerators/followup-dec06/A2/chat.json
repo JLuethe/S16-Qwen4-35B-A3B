@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 567.097,
+      "prompt_per_token_ms": 9.146725806451613,
+      "prompt_per_second": 109.3287391751323,
+      "predicted_n": 320,
+      "predicted_ms": 10468.385,
+      "predicted_per_token_ms": 32.8162539184953,
+      "predicted_per_second": 30.472704242344925
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 570.276,
+        "prompt_per_token_ms": 9.197999999999999,
+        "prompt_per_second": 108.71928680147859,
+        "predicted_n": 320,
+        "predicted_ms": 10462.474,
+        "predicted_per_token_ms": 32.797724137931034,
+        "predicted_per_second": 30.489920452848917
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 570.545,
+        "prompt_per_token_ms": 9.202338709677418,
+        "prompt_per_second": 108.66802793819944,
+        "predicted_n": 320,
+        "predicted_ms": 10471.69,
+        "predicted_per_token_ms": 32.8266144200627,
+        "predicted_per_second": 30.463086665094174
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 568.429,
+        "prompt_per_token_ms": 9.168209677419354,
+        "prompt_per_second": 109.07254907824901,
+        "predicted_n": 320,
+        "predicted_ms": 10469.244,
+        "predicted_per_token_ms": 32.818946708463955,
+        "predicted_per_second": 30.470203961241136
+      }
+    }
+  ],
+  "median_generation_tps": 30.470203961241136
+}

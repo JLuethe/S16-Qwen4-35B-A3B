@@ -1,0 +1,21 @@
+{
+  "health": "ok",
+  "reply": "378",
+  "table_resident_GiB": 10.644,
+  "table_locked_GiB": 10.644,
+  "mapping": {
+    "mapped_kib": 11250256,
+    "lock_flagged_kib": 11250256,
+    "rss_kib": 11161004,
+    "locked_kib": 11161004
+  },
+  "file_residency": {
+    "pages": 2790259,
+    "res": 11428900864,
+    "size": 11520258240
+  },
+  "mincore": {
+    "pages": 2790251,
+    "expected_pages": 2812564
+  }
+}

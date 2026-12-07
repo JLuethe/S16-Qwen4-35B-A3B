@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than building a cart to deal with later. On a busy Saturday, books that sit in a pile get pulled off the shelf by borrowers, creating holds problems and frustrated patrons. A dedicated shelver keeps the collection accurate in real time and prevents the backlog that makes a small library feel chaotic.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system, noting any damage, and flagging overdue or lost items. This person also handles the patron interaction that comes with returns \u2014 answering \"where is this book?\" or processing a renewal. Separating this role from shelving means no one is trying to both talk to a patron and walk the aisles at the same time, which is where mistakes and short tempers happen.\n\n3. **Process holds and problem items \u2014 Staff Member B, between rushes.** When the return line pauses, Staff Member B pulls any books that need to go on hold shelves for other patrons and sets aside damaged items for repair. This person already knows the system and the hold queue, so they're the right fit. If the line gets long again, they simply step back to the desk \u2014 the hold work waits without consequence.\n\n4. **Roving problem-solver and break relief \u2014 Staff Member A, periodically.** Every 45\u201360 minutes, Staff Member A steps off the shelves for",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 689.78,
+      "prompt_per_token_ms": 11.125483870967741,
+      "prompt_per_second": 89.88373104468091,
+      "predicted_n": 320,
+      "predicted_ms": 9947.334,
+      "predicted_per_token_ms": 31.182865203761757,
+      "predicted_per_second": 32.06889403733704
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than building a cart to deal with later. On a busy Saturday, books that sit in a pile get pulled off the shelf by borrowers, creating holds problems and frustrated patrons. A dedicated shelver keeps the collection accurate in real time and prevents the backlog that makes a small library feel chaotic.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system, noting any damage, and flagging overdue or lost items. This person also handles the patron interaction that comes with returns \u2014 answering \"where is this book?\" or processing a renewal. Separating this role from shelving means no one is trying to both talk to a patron and walk the aisles at the same time, which is where mistakes and short tempers happen.\n\n3. **Process holds and problem items \u2014 Staff Member B, between rushes.** When the return line pauses, Staff Member B pulls any books that need to go on hold shelves for other patrons and sets aside damaged items for repair. This person already knows the system and the hold queue, so they're the right fit. If the line gets long again, they simply step back to the desk \u2014 the hold work waits without consequence.\n\n4. **Roving problem-solver and break relief \u2014 Staff Member A, periodically.** Every 45\u201360 minutes, Staff Member A steps off the shelves for",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 680.432,
+        "prompt_per_token_ms": 10.974709677419355,
+        "prompt_per_second": 91.11858348813695,
+        "predicted_n": 320,
+        "predicted_ms": 9938.547,
+        "predicted_per_token_ms": 31.155319749216304,
+        "predicted_per_second": 32.097247213299894
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than building a cart to deal with later. On a busy Saturday, books that sit in a pile get pulled off the shelf by borrowers, creating holds problems and frustrated patrons. A dedicated shelver keeps the collection accurate in real time and prevents the backlog that makes a small library feel chaotic.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system, noting any damage, and flagging overdue or lost items. This person also handles the patron interaction that comes with returns \u2014 answering \"where is this book?\" or processing a renewal. Separating this role from shelving means no one is trying to both talk to a patron and walk the aisles at the same time, which is where mistakes and short tempers happen.\n\n3. **Process holds and problem items \u2014 Staff Member B, between rushes.** When the return line pauses, Staff Member B pulls any books that need to go on hold shelves for other patrons and sets aside damaged items for repair. This person already knows the system and the hold queue, so they're the right fit. If the line gets long again, they simply step back to the desk \u2014 the hold work waits without consequence.\n\n4. **Roving problem-solver and break relief \u2014 Staff Member A, periodically.** Every 45\u201360 minutes, Staff Member A steps off the shelves for",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 681.222,
+        "prompt_per_token_ms": 10.987451612903225,
+        "prompt_per_second": 91.01291502623228,
+        "predicted_n": 320,
+        "predicted_ms": 9945.694,
+        "predicted_per_token_ms": 31.177724137931033,
+        "predicted_per_second": 32.074182053057335
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than building a cart to deal with later. On a busy Saturday, books that sit in a pile get pulled off the shelf by borrowers, creating holds problems and frustrated patrons. A dedicated shelver keeps the collection accurate in real time and prevents the backlog that makes a small library feel chaotic.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system, noting any damage, and flagging overdue or lost items. This person also handles the patron interaction that comes with returns \u2014 answering \"where is this book?\" or processing a renewal. Separating this role from shelving means no one is trying to both talk to a patron and walk the aisles at the same time, which is where mistakes and short tempers happen.\n\n3. **Process holds and problem items \u2014 Staff Member B, between rushes.** When the return line pauses, Staff Member B pulls any books that need to go on hold shelves for other patrons and sets aside damaged items for repair. This person already knows the system and the hold queue, so they're the right fit. If the line gets long again, they simply step back to the desk \u2014 the hold work waits without consequence.\n\n4. **Roving problem-solver and break relief \u2014 Staff Member A, periodically.** Every 45\u201360 minutes, Staff Member A steps off the shelves for",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 681.144,
+        "prompt_per_token_ms": 10.986193548387098,
+        "prompt_per_second": 91.02333720916576,
+        "predicted_n": 320,
+        "predicted_ms": 9953.745,
+        "predicted_per_token_ms": 31.202962382445143,
+        "predicted_per_second": 32.048239130096256
+      }
+    }
+  ],
+  "median_generation_tps": 32.074182053057335
+}

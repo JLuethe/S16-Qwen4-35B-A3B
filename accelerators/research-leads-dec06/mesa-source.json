@@ -1,0 +1,18 @@
+{
+  "source_commit": "5c23a0adeddf2638eb8359271d6d881b8f695659",
+  "tree": "fb39c38aa8f6e846de82d448876e26d6e218ca23",
+  "upstream": "https://gitlab.freedesktop.org/mesa/mesa",
+  "fetch_mirror": "https://github.com/intel-lgci-fdo-gitlab-mirror/mesa.mesa",
+  "version": "27.0.0-devel",
+  "source_archive_sha256": "4723947b6e7360dc1a50f56114c82c7edd4d3f970f765d672160db1ed5c7aa3b",
+  "driver": "freedreno",
+  "kmd": "msm",
+  "buildtype": "release",
+  "platforms": [],
+  "gallium_drivers": [],
+  "llvm": false,
+  "glx": false,
+  "egl": false,
+  "gbm": false,
+  "opengl": false
+}

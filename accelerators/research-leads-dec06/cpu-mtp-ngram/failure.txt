@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/suite.py", line 96, in trial
+    def cmd(script,*args,output='client.log'):
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/suite.py", line 95, in cmd
+    trials.dump(o/'loaded.json',dict(seconds=time.monotonic()-start,libs=libs))
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2179, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2076, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/usr/bin/python', PosixPath('~/local-ai/qwen4-cpu/followup-dec06/edit-speed.py'), '~/local-ai/qwen4-cpu/followup-dec06/grok-trials/cpu-mtp-ngram/edits.json']' timed out after 180 seconds

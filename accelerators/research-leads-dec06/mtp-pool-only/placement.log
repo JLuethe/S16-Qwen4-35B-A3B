@@ -1,0 +1,11 @@
+0.55.556.922 I load_tensors:   CPU_Mapped model buffer size = 23563.48 MiB
+0.55.556.935 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+2.02.059.534 I llama_context: n_batch               = 2048
+2.02.059.534 I llama_context: n_ubatch              = 512
+2.02.059.535 I llama_context: flash_attn            = auto
+2.02.090.158 I resolve_fused_ops: Flash Attention enabled
+2.05.303.718 I load_tensors:   CPU_Mapped model buffer size =  1903.40 MiB
+2.05.333.375 I llama_context: n_batch               = 2048
+2.05.333.376 I llama_context: n_ubatch              = 512
+2.05.333.377 I llama_context: flash_attn            = auto
+2.05.336.637 I resolve_fused_ops: Flash Attention enabled

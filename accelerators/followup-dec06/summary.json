@@ -1,0 +1,701 @@
+{
+  "A1": {
+    "load_s": 4.358099586002936,
+    "first_edit": 29.72200099744227,
+    "repeat_edit": 29.698453131514803,
+    "changed_edit": 29.48131001013507,
+    "draft_accepted": [
+      0,
+      0,
+      0
+    ],
+    "draft_proposed": [
+      0,
+      0,
+      0
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 30.224115129813047,
+    "chat": 30.240016623477477,
+    "ttft": {
+      "214": 1.5899479420040734,
+      "2048": 12.33097204099613,
+      "7000": 46.91738118899957
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 29.982153480071386,
+    "prompt_tps": 148.61699386711834,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4. **Batch the final reshelving run in the last 30 minutes before closing**\n   About half an hour before you lock up, pause new checkouts and have both staff members do a focused sweep of the returns cart, the holds shelf, and any stray books left on tables by patrons. Doing this as a pair means one person can call out titles or scan barcodes while the other shelves, cutting the time in half and catching misfiled items before they sit overnight. Starting this sweep early enough prevents the end-of-day scramble that causes books to be left on carts or shelved incorrectly, which would cost you time on Monday morning."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2790067,
+      "res": 11428114432,
+      "size": 11520258240
+    },
+    "available_min_gib": 1.2253189086914062,
+    "peak_server_rss_gib": 35.77457809448242,
+    "peak_c": {
+      "cpu-": 70.2,
+      "nsph": 67.1,
+      "gpu-": 61.2
+    },
+    "swap_change_mib": 781.29296875,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "A2": {
+    "load_s": 4.627975058996526,
+    "first_edit": 30.07450425613437,
+    "repeat_edit": 30.089246600803595,
+    "changed_edit": 30.040343945380503,
+    "draft_accepted": [
+      0,
+      0,
+      0
+    ],
+    "draft_proposed": [
+      0,
+      0,
+      0
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 30.472704242344925,
+    "chat": 30.470203961241136,
+    "ttft": {
+      "214": 1.462661780999042,
+      "2048": 12.160176215998945,
+      "7000": 46.138449332000164
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 30.57732909457131,
+    "prompt_tps": 149.9494095917172,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11250256,
+          "locked_kib": 11250256
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member 1**\n   Have your first staff member work the returns cart the moment it fills up, pulling books directly back onto shelves rather than stacking them in a \"to-shelve\" pile. On a busy Saturday, a growing pile becomes a bottleneck that blocks foot traffic and causes books to be misfiled later when someone shelves them in a rush. One person dedicated to immediate reshelving keeps the floor navigable and ensures every book is back in circulation before the next wave of borrowers arrives.\n\n2. **Check for damage and flag holds \u2014 Staff Member 2**\n   Station your second person at the returns desk to inspect each item for damage, verify that no one's hold request is sitting on that copy, and note anything that needs repair or replacement. If this role is folded into reshelving, damaged books slip through unnoticed and holds get missed, which frustrates patrons who are already waiting. A dedicated checker also frees you to handle the front desk, answer questions, or process new checkouts without dropping anything.\n\n3. **Rotate breaks and coverage every 90 minutes**\n   Build a simple rotation so that each staff member gets a real break every hour and a half while the other covers the floor and desk. Saturday crowds don't thin out on a predictable schedule, and fatigue leads to shelving errors, short tempers, and missed questions from patrons. A visible rotation also means you can step in to cover either position if one of them needs longer or if a sudden rush hits the entrance.\n\n4. **Batch the final reshelving run in the last 30 minutes before closing**\n   About half an hour before you lock up, pause new checkouts and have both staff members do a focused sweep of the returns cart, the holds shelf, and any stray books left on tables by patrons. Doing this as a pair means one person can call out titles or scan barcodes while the other shelves, cutting the time in half and catching misfiled items before they sit overnight. Starting this sweep early enough prevents the end-of-day scramble that causes books to be left on carts or shelved incorrectly, which would cost you time on Monday morning."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 2.049213409423828,
+    "peak_server_rss_gib": 36.006622314453125,
+    "peak_c": {
+      "cpu-": 73.3,
+      "nsph": 70.2,
+      "gpu-": 63.6
+    },
+    "swap_change_mib": 33.91796875,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "B1": {
+    "load_s": 5.284290752999368,
+    "first_edit": 30.043591595459016,
+    "repeat_edit": 60.31463342238053,
+    "changed_edit": 29.909398074541283,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 30.446342425527433,
+    "chat": 30.619945429306032,
+    "ttft": {
+      "214": 1.8500386730011087,
+      "2048": 12.525705037995067,
+      "7000": 46.22209772300266
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 65.48332409983816,
+    "prompt_tps": 148.30502601575083,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11219692,
+          "locked_kib": 11219692
+        },
+        "residency": {
+          "pages": 2809263,
+          "res": 11506741248,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books directly into their correct locations rather than carting them to a holding pile. On a busy Saturday, books that sit in a pile get misfiled or forgotten, and your shelves degrade within hours. Having a dedicated reshelver means returns flow back to patrons' reach continuously instead of accumulating into a backlog that swallows your Sunday.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into your system, noting any damage (torn pages, broken spines, missing discs), and flagging items that need repair or catalog correction. This separation of duties matters because if the same person tries to do both jobs, the desk backs up and the shelves go unattended. The check-in person also catches problems\u2014someone returning a book three weeks overdue, or a damaged item that needs pulling from circulation\u2014before the book disappears onto a shelf unnoticed.\n\n3. **Hold shelf management \u2014 Staff Member B, between check-in lulls.** While the reshelver keeps pace with general returns, the desk person periodically pulls books that have active holds and routes them to the pickup shelf. On a busy Saturday, hold pickups spike because people come in specifically to grab reserved titles. If those books get reshelved with the general returns instead of going to the hold shelf, patrons arrive frustrated and you lose time chasing down misfiled items. The desk person is best positioned for this because they already have each book in hand during check-in and can divert it immediately.\n\n4. **Floor presence and crowd management \u2014 Staff Member A, during slow shelving moments.** When the reshelving pace eases, Staff Member A steps out to the floor to help patrons find items, manage the holds pickup shelf, and keep aisles clear. A busy Saturday tends to produce a specific problem: browsers drift into the stacks and block the reshelver's path, or three people ask questions simultaneously at the desk. Having a second body available to handle patron interactions prevents the reshelver from being pulled away from their task and stops the desk from becoming a bottleneck. This step also serves as your quality-control pass\u2014someone walking the floor notices overdue displays, misplaced books on wrong shelves, or safety hazards like a wobbly cart."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2810170,
+      "res": 11510456320,
+      "size": 11520258240
+    },
+    "available_min_gib": 1.1997871398925781,
+    "peak_server_rss_gib": 36.436763763427734,
+    "peak_c": {
+      "cpu-": 70.2,
+      "nsph": 65.9,
+      "gpu-": 60.8
+    },
+    "swap_change_mib": 900.06640625,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "B2": {
+    "load_s": 5.061478540003009,
+    "first_edit": 30.00802655639465,
+    "repeat_edit": 56.994888411188946,
+    "changed_edit": 29.84387190164212,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 30.472788659460953,
+    "chat": 30.524049123242143,
+    "ttft": {
+      "214": 1.4653935440001078,
+      "2048": 12.305637356999796,
+      "7000": 46.4050404189984
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 61.34509341494502,
+    "prompt_tps": 153.9857484031174,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11235696,
+          "locked_kib": 11235696
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books directly into their correct locations rather than carting them to a holding pile. On a busy Saturday, books that sit in a pile get misfiled or forgotten, and your shelves degrade within hours. Having a dedicated reshelver means returns flow back to patrons' reach continuously instead of accumulating into a backlog that swallows your Sunday.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into your system, noting any damage (torn pages, broken spines, missing discs), and flagging items that need repair or catalog correction. This separation of duties matters because if the same person tries to do both jobs, the desk backs up and the shelves go unattended. The check-in person also catches problems\u2014someone returning a book three weeks overdue, or a damaged item that needs pulling from circulation\u2014before the book disappears onto a shelf unnoticed.\n\n3. **Hold shelf management \u2014 Staff Member B, between check-in lulls.** While the reshelver keeps pace with general returns, the desk person periodically pulls books that have active holds and routes them to the pickup shelf. On a busy Saturday, hold pickups spike because people come in specifically to grab reserved titles. If those books get reshelved with the general returns instead of going to the hold shelf, patrons arrive frustrated and you lose time chasing down misfiled items. The desk person is best positioned for this because they already have each book in hand during check-in and can divert it immediately.\n\n4. **Floor presence and crowd management \u2014 Staff Member A, during slow shelving moments.** When the reshelving pace eases, Staff Member A steps out to the floor to help patrons find items, manage the holds pickup shelf, and keep aisles clear. A busy Saturday tends to produce a specific problem: browsers drift into the stacks and block the reshelver's path, or three people ask questions simultaneously at the desk. Having a second body available to handle patron interactions prevents the reshelver from being pulled away from their task and stops the desk from becoming a bottleneck. This step also serves as your quality-control pass\u2014someone walking the floor notices overdue displays, misplaced books on wrong shelves, or safety hazards like a wobbly cart."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 1.4359855651855469,
+    "peak_server_rss_gib": 36.651397705078125,
+    "peak_c": {
+      "cpu-": 71.8,
+      "nsph": 68.6,
+      "gpu-": 62.4
+    },
+    "swap_change_mib": 59.078125,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "C1": {
+    "load_s": 4.450222158993711,
+    "first_edit": 31.710005755241202,
+    "repeat_edit": 60.27916372390434,
+    "changed_edit": 31.669551422000264,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 32.059776307182105,
+    "chat": 32.38751632828311,
+    "ttft": {
+      "214": 1.8772637710062554,
+      "2048": 16.825897802998952,
+      "7000": 61.8448112699989
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 65.76475009394964,
+    "prompt_tps": 108.65646785240999,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11250256,
+          "locked_kib": 11250256
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign one person exclusively to checking returns back onto shelves as they arrive. On a busy Saturday, books left in a cart for even an hour create a misleading catalog and frustrate patrons looking for titles that are actually right in front of them. Having a dedicated shelver means the collection stays accurate in real time and no one has to context-switch between shelving and other tasks.\n\n2. **Check-in and flag damage \u2014 Staff Member B.** The second person works the returns desk, scanning each item back into the system, noting any damage, and pulling holds for waiting patrons. Separating this role from shelving prevents the common bottleneck where one person is both processing and reshelving, which slows the queue and leads to missed damage that should be reported or repaired.\n\n3. **Route holds and inter-shelf transfers \u2014 Staff Member B (between check-ins).** When a returned item has a hold, Staff Member B sets it aside in a clearly marked \"to-shelf\" spot rather than shelving it immediately. This keeps the hold visible and prevents it from being lost on a cart or misfiled. If the book belongs in a different section, it goes into a transfer bin that Staff Member A sweeps periodically during slower moments.\n\n4. **Manage the patron queue \u2014 You (the manager).** Step away from technical tasks and work the front desk during peak hours. Answering questions, handling checkout issues, and keeping the line moving prevents frustration from building. As the owner you also serve as escalation point \u2014 if a patron dispute arises or a system glitch occurs, you can resolve it without pulling either staff member away from their focused role.\n\nThe core principle: on a busy day, specialization beats versatility. Each person owns one job completely, and you absorb the unpredictable so your team can work at pace without interruption."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 2.7731399536132812,
+    "peak_server_rss_gib": 36.78860092163086,
+    "peak_c": {
+      "cpu-": 74.1,
+      "nsph": 67.1,
+      "gpu-": 64.0
+    },
+    "swap_change_mib": -17.28125,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "C2": {
+    "load_s": 61.16695317999984,
+    "first_edit": 31.900482551315193,
+    "repeat_edit": 60.56724323184903,
+    "changed_edit": 32.128700998671334,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 32.631133169802595,
+    "chat": 32.86016413806502,
+    "ttft": {
+      "214": 1.8742606880041421,
+      "2048": 16.812542580999434,
+      "7000": 61.7595279369998
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 66.01593813363512,
+    "prompt_tps": 108.72182758343892,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 10274448,
+          "locked_kib": 10274448
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign one person exclusively to checking returns back onto shelves as they arrive. On a busy Saturday, books left in a cart for even an hour create a misleading catalog and frustrate patrons looking for titles that are actually right in front of them. Having a dedicated shelver means the collection stays accurate in real time and no one has to context-switch between shelving and other tasks.\n\n2. **Check-in and flag damage \u2014 Staff Member B.** The second person works the returns desk, scanning each item back into the system, noting any damage, and pulling holds for waiting patrons. Separating this role from shelving prevents the common bottleneck where one person is both processing and reshelving, which slows the queue and leads to missed damage that should be reported or repaired.\n\n3. **Route holds and inter-shelf transfers \u2014 Staff Member B (between check-ins).** When a returned item has a hold, Staff Member B sets it aside in a clearly marked \"to-shelf\" spot rather than shelving it immediately. This keeps the hold visible and prevents it from being lost on a cart or misfiled. If the book belongs in a different section, it goes into a transfer bin that Staff Member A sweeps periodically during slower moments.\n\n4. **Manage the patron queue \u2014 You (the manager).** Step away from technical tasks and work the front desk during peak hours. Answering questions, handling checkout issues, and keeping the line moving prevents frustration from building. As the owner you also serve as escalation point \u2014 if a patron dispute arises or a system glitch occurs, you can resolve it without pulling either staff member away from their focused role.\n\nThe core principle: on a busy day, specialization beats versatility. Each person owns one job completely, and you absorb the unpredictable so your team can work at pace without interruption."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 3.4974899291992188,
+    "peak_server_rss_gib": 35.69882583618164,
+    "peak_c": {
+      "cpu-": 74.1,
+      "nsph": 67.4,
+      "gpu-": 64.3
+    },
+    "swap_change_mib": 4.58203125,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "D1": {
+    "load_s": 34.067820832002326,
+    "first_edit": 34.280824737259074,
+    "repeat_edit": 57.13347414260426,
+    "changed_edit": 33.682383609462576,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 34.38353660219089,
+    "chat": 34.39863052474087,
+    "ttft": {
+      "214": 2.0633939809995354,
+      "2048": 19.17313807800383,
+      "7000": 67.9647621710028
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 45.17988046694483,
+    "prompt_tps": 92.88722579278596,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11238848,
+          "locked_kib": 11238848
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Staff member A should work this station all morning, physically sorting returned books into three piles: shelf-ready, needs repair, and holds/reserve. This prevents the returns pile from becoming a bottleneck at the front desk and ensures books don't sit unprocessed while you're busiest.\n\n2. **Run a rapid check-in using a mobile scanner or laptop cart.** Staff member B should circulate through the sorting station with a scanner, marking each item returned in the system. Doing this away from the main desk means the person at the front counter can focus entirely on patrons asking questions, processing sign-ups, or handling holds pickups\u2014no one gets stuck waiting in line because a return needs to be logged.\n\n3. **Shelve high-demand and hold items immediately; batch the rest.** Once books are sorted, Staff member A should rush the holds/reserve pile to the pickup shelf first, then tackle bestsellers and new arrivals. Remaining shelf-ready books can be reshelved in batches during slower moments in the afternoon. This prioritization means patrons who came in specifically for a reserved title get it the same day rather than waiting until Monday.\n\n4. **Rotate breaks and reassign based on real-time pressure.** Whoever is running the front desk should call out when the line exceeds three people, triggering Staff member B to leave the reshelving cart and jump to patron assistance. With only two staff, rigid role assignments break down quickly on a busy Saturday\u2014building in this verbal cue keeps both people flexible without anyone feeling abandoned at their post."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 6.271232604980469,
+    "peak_server_rss_gib": 32.619380950927734,
+    "peak_c": {
+      "cpu-": 73.7,
+      "nsph": 66.7,
+      "gpu-": 64.0
+    },
+    "swap_change_mib": 100.80859375,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "D2": {
+    "load_s": 3.6325781350024045,
+    "first_edit": 35.09656252659877,
+    "repeat_edit": 58.07200929152149,
+    "changed_edit": 35.06421721481886,
+    "draft_accepted": [
+      104,
+      104,
+      104
+    ],
+    "draft_proposed": [
+      104,
+      104,
+      104
+    ],
+    "token_hashes": [
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "d48a6bdf93ccd8ec0f897b18a328707fa154a81fe841e77dafc15b866de20c9f",
+      "40b584a4aba6e9ebe492186716136f282ff5e8d2f6e7e6d9d514781f913893f9"
+    ],
+    "first_chat": 35.39597948275933,
+    "chat": 35.313990639246335,
+    "ttft": {
+      "214": 2.049161862996698,
+      "2048": 18.904206240993517,
+      "7000": 67.86056210200331
+    },
+    "retrieval_exact": true,
+    "cached_tokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed": 45.080275089856435,
+    "prompt_tps": 93.02584379656726,
+    "quality": {
+      "multi_turn_recall": "FIR-482",
+      "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+      "python_cases_passed": 3,
+      "lookup_before_extended_chat": {
+        "mapping": {
+          "mapped_kib": 11250256,
+          "lock_flagged_kib": 11250256,
+          "rss_kib": 11250256,
+          "locked_kib": 11250256
+        },
+        "residency": {
+          "pages": 2812564,
+          "res": 11520262144,
+          "size": 11520258240
+        }
+      },
+      "extended_chat_check": {
+        "finish": "stop",
+        "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Staff member A should work this station all morning, physically sorting returned books into three piles: shelf-ready, needs repair, and holds/reserve. This prevents the returns pile from becoming a bottleneck at the front desk and ensures books don't sit unprocessed while you're busiest.\n\n2. **Run a rapid check-in using a mobile scanner or laptop cart.** Staff member B should circulate through the sorting station with a scanner, marking each item returned in the system. Doing this away from the main desk means the person at the front counter can focus entirely on patrons asking questions, processing sign-ups, or handling holds pickups\u2014no one gets stuck waiting in line because a return needs to be logged.\n\n3. **Shelve high-demand and hold items immediately; batch the rest.** Once books are sorted, Staff member A should rush the holds/reserve pile to the pickup shelf first, then tackle bestsellers and new arrivals. Remaining shelf-ready books can be reshelved in batches during slower moments in the afternoon. This prioritization means patrons who came in specifically for a reserved title get it the same day rather than waiting until Monday.\n\n4. **Rotate breaks and reassign based on real-time pressure.** Whoever is running the front desk should call out when the line exceeds three people, triggering Staff member B to leave the reshelving cart and jump to patron assistance. With only two staff, rigid role assignments break down quickly on a busy Saturday\u2014building in this verbal cue keeps both people flexible without anyone feeling abandoned at their post."
+      }
+    },
+    "arith": "378",
+    "table": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    },
+    "available_min_gib": 6.204921722412109,
+    "peak_server_rss_gib": 32.87224197387695,
+    "peak_c": {
+      "cpu-": 71.8,
+      "nsph": 64.7,
+      "gpu-": 62.0
+    },
+    "swap_change_mib": -25.7578125,
+    "oom_after": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  }
+}

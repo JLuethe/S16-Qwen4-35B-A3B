@@ -1,0 +1,5 @@
+{
+  "multi_turn_recall": "FIR-482",
+  "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+  "python_cases_passed": 3
+}

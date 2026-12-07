@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than batching them into a cart. On a busy Saturday, books left in a pile get pulled by other patrons within minutes, so the faster they go back, the less time you lose chasing misplaced titles later. This person needs to be the one who knows the collection best, because they'll also catch misshelved books while they work.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system and giving a quick glance for damage. Doing this at the point of return means you can flag a broken spine or missing pages immediately, note it in the record, and pull the book from circulation before someone else checks it out and gets stuck with it. It also keeps the desk moving \u2014 no bottleneck of unprocessed returns piling up.\n\n3. **Hold shelf management \u2014 Staff Member B (between rushes).** When the line is short, Staff Member B pulls any holds that have come in overnight or that morning and sets them aside on the hold cart. If you wait until the rush is over, you'll have hundreds of returns to sort through before you can fill a single hold request. Grabbing holds in the gaps keeps patrons happy and prevents the hold shelf from becoming a chaotic mess.\n\n4. **Floor presence and crowd flow \u2014 Staff Member A (when shelving slows).** If the shelves are caught up and the line",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 641.205,
+      "prompt_per_token_ms": 10.342016129032258,
+      "prompt_per_second": 96.69294531390118,
+      "predicted_n": 320,
+      "predicted_ms": 9913.72,
+      "predicted_per_token_ms": 31.077492163009403,
+      "predicted_per_second": 32.17762857938292
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than batching them into a cart. On a busy Saturday, books left in a pile get pulled by other patrons within minutes, so the faster they go back, the less time you lose chasing misplaced titles later. This person needs to be the one who knows the collection best, because they'll also catch misshelved books while they work.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system and giving a quick glance for damage. Doing this at the point of return means you can flag a broken spine or missing pages immediately, note it in the record, and pull the book from circulation before someone else checks it out and gets stuck with it. It also keeps the desk moving \u2014 no bottleneck of unprocessed returns piling up.\n\n3. **Hold shelf management \u2014 Staff Member B (between rushes).** When the line is short, Staff Member B pulls any holds that have come in overnight or that morning and sets them aside on the hold cart. If you wait until the rush is over, you'll have hundreds of returns to sort through before you can fill a single hold request. Grabbing holds in the gaps keeps patrons happy and prevents the hold shelf from becoming a chaotic mess.\n\n4. **Floor presence and crowd flow \u2014 Staff Member A (when shelving slows).** If the shelves are caught up and the line",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 868.379,
+        "prompt_per_token_ms": 14.006112903225807,
+        "prompt_per_second": 71.39739675878849,
+        "predicted_n": 320,
+        "predicted_ms": 9889.264,
+        "predicted_per_token_ms": 31.000827586206896,
+        "predicted_per_second": 32.25720336720711
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than batching them into a cart. On a busy Saturday, books left in a pile get pulled by other patrons within minutes, so the faster they go back, the less time you lose chasing misplaced titles later. This person needs to be the one who knows the collection best, because they'll also catch misshelved books while they work.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system and giving a quick glance for damage. Doing this at the point of return means you can flag a broken spine or missing pages immediately, note it in the record, and pull the book from circulation before someone else checks it out and gets stuck with it. It also keeps the desk moving \u2014 no bottleneck of unprocessed returns piling up.\n\n3. **Hold shelf management \u2014 Staff Member B (between rushes).** When the line is short, Staff Member B pulls any holds that have come in overnight or that morning and sets them aside on the hold cart. If you wait until the rush is over, you'll have hundreds of returns to sort through before you can fill a single hold request. Grabbing holds in the gaps keeps patrons happy and prevents the hold shelf from becoming a chaotic mess.\n\n4. **Floor presence and crowd flow \u2014 Staff Member A (when shelving slows).** If the shelves are caught up and the line",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 641.378,
+        "prompt_per_token_ms": 10.344806451612904,
+        "prompt_per_second": 96.66686415810958,
+        "predicted_n": 320,
+        "predicted_ms": 9872.851,
+        "predicted_per_token_ms": 30.94937617554859,
+        "predicted_per_second": 32.31082895913247
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books as they come in rather than batching them into a cart. On a busy Saturday, books left in a pile get pulled by other patrons within minutes, so the faster they go back, the less time you lose chasing misplaced titles later. This person needs to be the one who knows the collection best, because they'll also catch misshelved books while they work.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into the system and giving a quick glance for damage. Doing this at the point of return means you can flag a broken spine or missing pages immediately, note it in the record, and pull the book from circulation before someone else checks it out and gets stuck with it. It also keeps the desk moving \u2014 no bottleneck of unprocessed returns piling up.\n\n3. **Hold shelf management \u2014 Staff Member B (between rushes).** When the line is short, Staff Member B pulls any holds that have come in overnight or that morning and sets them aside on the hold cart. If you wait until the rush is over, you'll have hundreds of returns to sort through before you can fill a single hold request. Grabbing holds in the gaps keeps patrons happy and prevents the hold shelf from becoming a chaotic mess.\n\n4. **Floor presence and crowd flow \u2014 Staff Member A (when shelving slows).** If the shelves are caught up and the line",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 657.449,
+        "prompt_per_token_ms": 10.604016129032257,
+        "prompt_per_second": 94.30389277343187,
+        "predicted_n": 320,
+        "predicted_ms": 9884.34,
+        "predicted_per_token_ms": 30.98539184952978,
+        "predicted_per_second": 32.273272671721124
+      }
+    }
+  ],
+  "median_generation_tps": 32.273272671721124
+}

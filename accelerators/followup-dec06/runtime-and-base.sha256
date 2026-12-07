@@ -1,0 +1,4 @@
+2b6198c8af80071f6eb4367153389e5112bc9d83e919a78a57a2fd99ac752b40  ../llama-tuned/build/bin/llama-server
+8990176d0926efe35773a4f70bdfd5f6a730345bd8d5ca8dbb73b8485733cf5f  ../accel-research/unified-accel/llama-server
+c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8  ../models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  ../models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf

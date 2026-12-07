@@ -1,0 +1,77 @@
+{
+  "load_s": 61.16695317999984,
+  "profile": "power-saver",
+  "before": {
+    "time": 1796621941.3633692,
+    "temp": {
+      "cpu-": 54.0,
+      "nsph": 53.9,
+      "gpu-": 53.5
+    },
+    "ac": true,
+    "memory_kib": {
+      "MemAvailable": 41231420,
+      "SwapFree": 5201100
+    },
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "args": [
+    "~/local-ai/qwen4-cpu/llama-tuned/build/bin/llama-server",
+    "-m",
+    "~/local-ai/qwen4-cpu/models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-cpu",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "--cpu-range",
+    "6-17",
+    "--cpu-strict",
+    "1",
+    "--cpu-range-batch",
+    "6-17",
+    "--cpu-strict-batch",
+    "1",
+    "--no-repack",
+    "-np",
+    "1",
+    "-c",
+    "8192",
+    "--load-mode",
+    "mmap+mlock",
+    "--lazy-mode",
+    "off",
+    "--device",
+    "none",
+    "-ngl",
+    "0",
+    "-lv",
+    "4",
+    "--spec-type",
+    "ngram-mod",
+    "--spec-ngram-mod-n-max",
+    "8"
+  ],
+  "env": {
+    "ADSP_LIBRARY_PATH": null,
+    "LD_LIBRARY_PATH": "~/local-ai/qwen4-cpu/llama-tuned/build/bin",
+    "TRIAL_DRAFT": "1"
+  },
+  "memlock": [
+    42949672960,
+    42949672960
+  ]
+}

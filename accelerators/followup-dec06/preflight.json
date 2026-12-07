@@ -1,0 +1,8 @@
+{
+  "kernel": "7.3.6-29-omarchy",
+  "hardware": "ASUS UX3607OA Snapdragon X2 Elite Extreme",
+  "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+  "IQ4_XS_first_sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c",
+  "table_shared_inode": true,
+  "table_bytes": 11520258240
+}

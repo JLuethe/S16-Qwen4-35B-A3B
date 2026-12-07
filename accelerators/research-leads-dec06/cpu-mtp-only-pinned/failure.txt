@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/suite.py", line 89, in trial
+    trials.wait_health(proc)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "~/local-ai/qwen4-cpu/followup-dec06/trials.py", line 34, in wait_health
+    if proc.poll() is not None: raise RuntimeError('server exited during load')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: server exited during load

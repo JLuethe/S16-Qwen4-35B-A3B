@@ -1,0 +1,21 @@
+{
+  "health": "ok",
+  "reply": "28\nExplanation:\nTo find 2 times 14, you multiply 2 by 14:\n2 \u00d7 14 = 28\nThe answer is: 28\nAnswer: 28.\n\n**Step-by-step Explanation:**\n1. The problem asks for the product of 2 and 14.\n2. Multiplication can be thought of as repeated addition: 14 + 14.\n3. 14 + 14 = 28.\n4. Therefore, 2 times 14 equals 28.\n\n**Final Answer:** 28\n28\nTo find 2 times 14, you multiply 2 by 14:\n2 \u00d7 14 = 28\nThe answer is: 28\nAnswer: 28.\n\n**Step-by-step Explanation:**\n1. The problem asks for the product of 2 and 14.\n2. Multiplication can be thought of as repeated addition: 14 + 14.\n3. 14 + 14 = 28.\n4. Therefore, 2 times 14 equals 28.",
+  "table_resident_GiB": 10.729,
+  "table_locked_GiB": 10.729,
+  "mapping": {
+    "mapped_kib": 11250256,
+    "lock_flagged_kib": 11250256,
+    "rss_kib": 11250256,
+    "locked_kib": 11250256
+  },
+  "file_residency": {
+    "pages": 2812564,
+    "res": 11520262144,
+    "size": 11520258240
+  },
+  "mincore": {
+    "pages": 2812564,
+    "expected_pages": 2812564
+  }
+}

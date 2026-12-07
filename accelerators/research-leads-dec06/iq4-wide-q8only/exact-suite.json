@@ -1,0 +1,230 @@
+[
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 27 \u00d7 14? Answer with only the integer.",
+    "expected": "378",
+    "reply": "378",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 39,
+      "prompt_ms": 651.261,
+      "prompt_per_token_ms": 16.698999999999998,
+      "prompt_per_second": 59.883825378765195,
+      "predicted_n": 4,
+      "predicted_ms": 91.5,
+      "predicted_per_token_ms": 30.5,
+      "predicted_per_second": 32.78688524590164
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 13 \u00d7 17? Answer with only the integer.",
+    "expected": "221",
+    "reply": "221",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 39,
+      "prompt_ms": 769.215,
+      "prompt_per_token_ms": 19.72346153846154,
+      "prompt_per_second": 50.701039371307104,
+      "predicted_n": 4,
+      "predicted_ms": 91.184,
+      "predicted_per_token_ms": 30.394666666666666,
+      "predicted_per_second": 32.90050886120372
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 42 \u00d7 15? Answer with only the integer.",
+    "expected": "630",
+    "reply": "630",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 39,
+      "prompt_ms": 547.262,
+      "prompt_per_token_ms": 14.032358974358973,
+      "prompt_per_second": 71.26385533802822,
+      "predicted_n": 4,
+      "predicted_ms": 91.247,
+      "predicted_per_token_ms": 30.415666666666667,
+      "predicted_per_second": 32.87779324251756
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 7 \u00d7 81? Answer with only the integer.",
+    "expected": "567",
+    "reply": "567",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 38,
+      "prompt_ms": 537.935,
+      "prompt_per_token_ms": 14.156184210526314,
+      "prompt_per_second": 70.64050489371394,
+      "predicted_n": 4,
+      "predicted_ms": 91.319,
+      "predicted_per_token_ms": 30.439666666666668,
+      "predicted_per_second": 32.851870914048554
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 49 + 68? Answer with only the integer.",
+    "expected": "117",
+    "reply": "117",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 39,
+      "prompt_ms": 547.069,
+      "prompt_per_token_ms": 14.027410256410255,
+      "prompt_per_second": 71.2889964520015,
+      "predicted_n": 4,
+      "predicted_ms": 91.097,
+      "predicted_per_token_ms": 30.365666666666666,
+      "predicted_per_second": 32.9319297013074
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 836 \u2212 479? Answer with only the integer.",
+    "expected": "357",
+    "reply": "357",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 41,
+      "prompt_ms": 522.585,
+      "prompt_per_token_ms": 12.745975609756098,
+      "prompt_per_second": 78.45613632232077,
+      "predicted_n": 4,
+      "predicted_ms": 91.083,
+      "predicted_per_token_ms": 30.361,
+      "predicted_per_second": 32.93699153519317
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 38 \u00d7 0? Answer with only the integer.",
+    "expected": "0",
+    "reply": "0",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 38,
+      "prompt_ms": 537.839,
+      "prompt_per_token_ms": 14.153657894736844,
+      "prompt_per_second": 70.65311366412624,
+      "predicted_n": 2,
+      "predicted_ms": 31.086,
+      "predicted_per_token_ms": 31.086,
+      "predicted_per_second": 32.16882197773918
+    }
+  },
+  {
+    "kind": "arithmetic",
+    "prompt": "What is 144 \u00f7 12? Answer with only the integer.",
+    "expected": "12",
+    "reply": "12",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 41,
+      "prompt_ms": 537.873,
+      "prompt_per_token_ms": 13.118853658536587,
+      "prompt_per_second": 76.22617234923484,
+      "predicted_n": 3,
+      "predicted_ms": 61.006,
+      "predicted_per_token_ms": 30.503,
+      "predicted_per_second": 32.783660623545224
+    }
+  },
+  {
+    "kind": "copy",
+    "prompt": "For tray A the ticket is CEDAR-491. For tray B it is ZINC-972. What is the exact ticket for tray A? Answer with just the ticket.",
+    "expected": "CEDAR-491",
+    "reply": "CEDAR-491",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 63,
+      "prompt_ms": 726.007,
+      "prompt_per_token_ms": 11.523920634920634,
+      "prompt_per_second": 86.7760228207166,
+      "predicted_n": 7,
+      "predicted_ms": 181.167,
+      "predicted_per_token_ms": 30.1945,
+      "predicted_per_second": 33.11861431717697
+    }
+  },
+  {
+    "kind": "copy",
+    "prompt": "For tray A the ticket is FIR-382. For tray B it is ZINC-972. What is the exact ticket for tray A? Answer with just the ticket.",
+    "expected": "FIR-382",
+    "reply": "FIR-382",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 796.055,
+      "prompt_per_token_ms": 12.839596774193547,
+      "prompt_per_second": 77.88406579947366,
+      "predicted_n": 7,
+      "predicted_ms": 180.912,
+      "predicted_per_token_ms": 30.152,
+      "predicted_per_second": 33.165295834438844
+    }
+  },
+  {
+    "kind": "copy",
+    "prompt": "For tray A the ticket is NOVA-806. For tray B it is ZINC-972. What is the exact ticket for tray A? Answer with just the ticket.",
+    "expected": "NOVA-806",
+    "reply": "NOVA-806",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 63,
+      "prompt_ms": 675.642,
+      "prompt_per_token_ms": 10.72447619047619,
+      "prompt_per_second": 93.24464731322207,
+      "predicted_n": 7,
+      "predicted_ms": 181.647,
+      "predicted_per_token_ms": 30.2745,
+      "predicted_per_second": 33.0310987795009
+    }
+  },
+  {
+    "kind": "copy",
+    "prompt": "For tray A the ticket is COPPER-704. For tray B it is ZINC-972. What is the exact ticket for tray A? Answer with just the ticket.",
+    "expected": "COPPER-704",
+    "reply": "COPPER-704",
+    "exact": true,
+    "contains_expected": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 63,
+      "prompt_ms": 674.444,
+      "prompt_per_token_ms": 10.705460317460316,
+      "prompt_per_second": 93.41027572341069,
+      "predicted_n": 8,
+      "predicted_ms": 211.029,
+      "predicted_per_token_ms": 30.147,
+      "predicted_per_second": 33.17079643082231
+    }
+  }
+]

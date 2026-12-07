@@ -1,0 +1,78 @@
+{
+  "args": [
+    "uclampset",
+    "-m",
+    "0",
+    "-M",
+    "560",
+    "taskset",
+    "-c",
+    "6-17",
+    "~/local-ai/qwen4-cpu/accel-research/unified-accel/llama-server",
+    "-m",
+    "~/local-ai/qwen4-cpu/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-cpu",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "--cpu-range",
+    "6-17",
+    "--cpu-strict",
+    "1",
+    "--cpu-range-batch",
+    "6-17",
+    "--cpu-strict-batch",
+    "1",
+    "--no-repack",
+    "-np",
+    "1",
+    "-c",
+    "8192",
+    "--load-mode",
+    "mmap+mlock",
+    "--lazy-mode",
+    "off",
+    "--device",
+    "none",
+    "-ngl",
+    "0",
+    "-lv",
+    "4",
+    "-fa",
+    "auto"
+  ],
+  "environment": {
+    "LLAMA_UNIFIED_CPU_DECODE": "0",
+    "LD_LIBRARY_PATH": "~/local-ai/qwen4-cpu/accel-research/unified-build/bin:~/local-ai/qwen4-cpu/accel-research/fastrpc-src/src/.libs:~/local-ai/qwen4-cpu/accel-research/linux-arm64-snapdragon/llama-b12973/lib",
+    "ADSP_LIBRARY_PATH": "~/local-ai/qwen4-cpu/accel-research/linux-arm64-snapdragon/llama-b12973/lib;~/local-ai/qwen4-cpu/accel-research/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+  },
+  "profile": "power-saver",
+  "before": {
+    "time": 1796626914.3771856,
+    "temp": {
+      "cpu-": 54.3,
+      "nsph": 53.9,
+      "gpu-": 53.9
+    },
+    "ac": true,
+    "memory_kib": {
+      "MemAvailable": 42373960,
+      "SwapFree": 5885284
+    },
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 11"
+    ]
+  }
+}

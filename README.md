@@ -20,6 +20,8 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 
 **For long documents**, Hexagon saved about 16 seconds on the longest fresh prompt. The hybrid profile retrieved the correct identifier in all nine document trials and completed 152 requests in 15 minutes. The model shards total 33.75 GiB, and Linux reported only 1.6 GiB available at the end of that run. The tested Adreno GPU placements were slower. [NPU setup](accelerators/BRINGUP.md#install-the-long-document-profile-on-a-fresh-a16) · [Accelerator benchmarks](accelerators/RESULTS.md)
 
+**December 6 follow-up tests** found that CPU-only `UD-IQ4_XS` with n-gram K=8 generated ordinary chat at **34.86 tokens/s**, with 6.24 GiB of RAM available at the measured low point. For long documents, `UD-Q4_K_XL` with wider Hexagon placement, CPU decode, K=8 and `--cache-ram 512` returned the first visible answer in **40.99 seconds** on a 7,000-token document. That configuration retrieved all nine test identifiers. The AQE boot-firmware and newer-kernel comparisons are still pending. [Quantization and drafting results](accelerators/FOLLOWUP-RESULTS.md) · [NPU settings, GPU drivers and CPU patches](accelerators/RESEARCH-LEADS.md)
+
 [Exact model files, checksums, runtime settings and benchmark methods](TESTED-CONFIGURATION.md)
 
 ## Use the installed model

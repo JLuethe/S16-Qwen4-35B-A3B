@@ -1,0 +1,22 @@
+{
+  "multi_turn_recall": "FIR-482",
+  "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+  "python_cases_passed": 3,
+  "lookup_before_extended_chat": {
+    "mapping": {
+      "mapped_kib": 11250256,
+      "lock_flagged_kib": 11250256,
+      "rss_kib": 10274448,
+      "locked_kib": 10274448
+    },
+    "residency": {
+      "pages": 2812564,
+      "res": 11520262144,
+      "size": 11520258240
+    }
+  },
+  "extended_chat_check": {
+    "finish": "stop",
+    "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign one person exclusively to checking returns back onto shelves as they arrive. On a busy Saturday, books left in a cart for even an hour create a misleading catalog and frustrate patrons looking for titles that are actually right in front of them. Having a dedicated shelver means the collection stays accurate in real time and no one has to context-switch between shelving and other tasks.\n\n2. **Check-in and flag damage \u2014 Staff Member B.** The second person works the returns desk, scanning each item back into the system, noting any damage, and pulling holds for waiting patrons. Separating this role from shelving prevents the common bottleneck where one person is both processing and reshelving, which slows the queue and leads to missed damage that should be reported or repaired.\n\n3. **Route holds and inter-shelf transfers \u2014 Staff Member B (between check-ins).** When a returned item has a hold, Staff Member B sets it aside in a clearly marked \"to-shelf\" spot rather than shelving it immediately. This keeps the hold visible and prevents it from being lost on a cart or misfiled. If the book belongs in a different section, it goes into a transfer bin that Staff Member A sweeps periodically during slower moments.\n\n4. **Manage the patron queue \u2014 You (the manager).** Step away from technical tasks and work the front desk during peak hours. Answering questions, handling checkout issues, and keeping the line moving prevents frustration from building. As the owner you also serve as escalation point \u2014 if a patron dispute arises or a system glitch occurs, you can resolve it without pulling either staff member away from their focused role.\n\nThe core principle: on a busy day, specialization beats versatility. Each person owns one job completely, and you absorb the unpredictable so your team can work at pace without interruption."
+  }
+}

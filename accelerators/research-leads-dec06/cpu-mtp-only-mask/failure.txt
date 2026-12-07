@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/suite.py", line 100, in trial
+    trials.dump(o/'loaded.json',dict(seconds=time.monotonic()-start,libs=libs))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/suite.py", line 99, in cmd
+    if device!='cpu' and target+' model buffer' not in (o/'server.log').read_text(errors='replace'):raise RuntimeError('expected accelerator allocation missing')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2179, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2076, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/usr/bin/python', PosixPath('~/local-ai/qwen4-cpu/followup-dec06/edit-speed.py'), '~/local-ai/qwen4-cpu/followup-dec06/grok-trials/cpu-mtp-only-mask/edits.json']' timed out after 180 seconds

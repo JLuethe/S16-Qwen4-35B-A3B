@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Sort and reshelve \u2014 Staff Member A.** Assign your faster or more experienced staff member to immediately sort returned books by section and reshelve them throughout the day rather than batching everything at closing. On a busy Saturday, books sitting in a return pile become invisible to patrons who might otherwise check them out again, and a massive end-of-day reshelve backlog means you start Monday with a disorganized collection. Keeping them on reshelving in real time also means they naturally notice misplaced items and misshelved books, which quietly maintains your catalog accuracy without a separate inventory task.\n\n2. **Process check-ins and flag issues \u2014 Staff Member B.** Have the second person stationed at the desk to scan or stamp each return, check for damage, note any overdue items, and route holds to the pickup shelf. This person should *not* leave the desk to reshelve, because the check-in station is also your patron-service point on a busy day \u2014 someone will always need a reference question, a card reset, or help finding a title. Separating these roles prevents the bottleneck where both staff disappear into the stacks and the front counter goes unattended.\n\n3. **Run a mid-day sweep of holds and problem items \u2014 Staff Member B, during a lull.** Around the busiest point's natural pause (often early afternoon), have the desk person pull all completed holds off the sorting shelf, prepare them for pickup, and set aside any damaged or disputed returns for a decision later. Doing this mid-day rather than at closing means hold patrons who come in after lunch",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 575.143,
+      "prompt_per_token_ms": 9.2765,
+      "prompt_per_second": 107.7992777448391,
+      "predicted_n": 320,
+      "predicted_ms": 11026.783,
+      "predicted_per_token_ms": 34.56671786833856,
+      "predicted_per_second": 28.929561776993346
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Sort and reshelve \u2014 Staff Member A.** Assign your faster or more experienced staff member to immediately sort returned books by section and reshelve them throughout the day rather than batching everything at closing. On a busy Saturday, books sitting in a return pile become invisible to patrons who might otherwise check them out again, and a massive end-of-day reshelve backlog means you start Monday with a disorganized collection. Keeping them on reshelving in real time also means they naturally notice misplaced items and misshelved books, which quietly maintains your catalog accuracy without a separate inventory task.\n\n2. **Process check-ins and flag issues \u2014 Staff Member B.** Have the second person stationed at the desk to scan or stamp each return, check for damage, note any overdue items, and route holds to the pickup shelf. This person should *not* leave the desk to reshelve, because the check-in station is also your patron-service point on a busy day \u2014 someone will always need a reference question, a card reset, or help finding a title. Separating these roles prevents the bottleneck where both staff disappear into the stacks and the front counter goes unattended.\n\n3. **Run a mid-day sweep of holds and problem items \u2014 Staff Member B, during a lull.** Around the busiest point's natural pause (often early afternoon), have the desk person pull all completed holds off the sorting shelf, prepare them for pickup, and set aside any damaged or disputed returns for a decision later. Doing this mid-day rather than at closing means hold patrons who come in after lunch",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 575.44,
+        "prompt_per_token_ms": 9.281290322580647,
+        "prompt_per_second": 107.74363964965937,
+        "predicted_n": 320,
+        "predicted_ms": 11000.782,
+        "predicted_per_token_ms": 34.48521003134796,
+        "predicted_per_second": 28.997938510189552
+      }
+    },
+    {
+      "reply": "1. **Sort and reshelve \u2014 Staff Member A.** Assign your faster or more experienced staff member to immediately sort returned books by section and reshelve them throughout the day rather than batching everything at closing. On a busy Saturday, books sitting in a return pile become invisible to patrons who might otherwise check them out again, and a massive end-of-day reshelve backlog means you start Monday with a disorganized collection. Keeping them on reshelving in real time also means they naturally notice misplaced items and misshelved books, which quietly maintains your catalog accuracy without a separate inventory task.\n\n2. **Process check-ins and flag issues \u2014 Staff Member B.** Have the second person stationed at the desk to scan or stamp each return, check for damage, note any overdue items, and route holds to the pickup shelf. This person should *not* leave the desk to reshelve, because the check-in station is also your patron-service point on a busy day \u2014 someone will always need a reference question, a card reset, or help finding a title. Separating these roles prevents the bottleneck where both staff disappear into the stacks and the front counter goes unattended.\n\n3. **Run a mid-day sweep of holds and problem items \u2014 Staff Member B, during a lull.** Around the busiest point's natural pause (often early afternoon), have the desk person pull all completed holds off the sorting shelf, prepare them for pickup, and set aside any damaged or disputed returns for a decision later. Doing this mid-day rather than at closing means hold patrons who come in after lunch",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 576.506,
+        "prompt_per_token_ms": 9.298483870967742,
+        "prompt_per_second": 107.54441410843947,
+        "predicted_n": 320,
+        "predicted_ms": 10994.632,
+        "predicted_per_token_ms": 34.46593103448276,
+        "predicted_per_second": 29.01415890954786
+      }
+    },
+    {
+      "reply": "1. **Sort and reshelve \u2014 Staff Member A.** Assign your faster or more experienced staff member to immediately sort returned books by section and reshelve them throughout the day rather than batching everything at closing. On a busy Saturday, books sitting in a return pile become invisible to patrons who might otherwise check them out again, and a massive end-of-day reshelve backlog means you start Monday with a disorganized collection. Keeping them on reshelving in real time also means they naturally notice misplaced items and misshelved books, which quietly maintains your catalog accuracy without a separate inventory task.\n\n2. **Process check-ins and flag issues \u2014 Staff Member B.** Have the second person stationed at the desk to scan or stamp each return, check for damage, note any overdue items, and route holds to the pickup shelf. This person should *not* leave the desk to reshelve, because the check-in station is also your patron-service point on a busy day \u2014 someone will always need a reference question, a card reset, or help finding a title. Separating these roles prevents the bottleneck where both staff disappear into the stacks and the front counter goes unattended.\n\n3. **Run a mid-day sweep of holds and problem items \u2014 Staff Member B, during a lull.** Around the busiest point's natural pause (often early afternoon), have the desk person pull all completed holds off the sorting shelf, prepare them for pickup, and set aside any damaged or disputed returns for a decision later. Doing this mid-day rather than at closing means hold patrons who come in after lunch",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 576.694,
+        "prompt_per_token_ms": 9.301516129032258,
+        "prompt_per_second": 107.50935504791103,
+        "predicted_n": 320,
+        "predicted_ms": 11000.593,
+        "predicted_per_token_ms": 34.484617554858936,
+        "predicted_per_second": 28.998436720638605
+      }
+    }
+  ],
+  "median_generation_tps": 28.998436720638605
+}

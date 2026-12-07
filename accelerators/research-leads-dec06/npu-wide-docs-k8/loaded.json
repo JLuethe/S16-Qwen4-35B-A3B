@@ -1,0 +1,6 @@
+{
+  "seconds": 3.7004323810033384,
+  "libs": [
+    "~/local-ai/qwen4-cpu/accel-research/unified-build/bin/libggml-cpu.so.1.1.1"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there all morning, sorting returns into three piles: reshelve, hold shelf, and damaged/needs-attention. This person should not leave the station. The reason is simple \u2014 if returns pile up unsorted, they become invisible, and a single dedicated person catching them in real time prevents the backlog that overwhelms small libraries on busy days.\n\n2. **Assign your second staff member to reshelving with a cart-based system.** They take one cart at a time, reshelve only what's on that cart, then return for the next load. This prevents the common mistake of carrying books across multiple sections and misshelving them. One full cart at a time keeps accuracy high and gives you a clear sense of progress \u2014 when the cart is empty, that batch is done.\n\n3. **Rotate your front-desk person for breaks every 90 minutes.** Swap them with the reshelving staff member so neither burns out. A tired person misfiles books, misses damaged-item flags, and slows down. With only two staff, sustained quality depends on deliberate rest cycles rather than pushing through.\n\n4. **At the end of each hour, have the returns-station person pull any \"damaged/needs-attention\" items and hand them to the reshelving person to deal with during a lull.** This keeps damaged books from sitting in a pile all day and ensures one person handles the triage decisions (repair, withdraw, re-stamp) without interrupting",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 762.055,
+      "prompt_per_token_ms": 12.291209677419355,
+      "prompt_per_second": 81.35895703066053,
+      "predicted_n": 320,
+      "predicted_ms": 9706.15,
+      "predicted_per_token_ms": 30.42680250783699,
+      "predicted_per_second": 32.86576036842621
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there all morning, sorting returns into three piles: reshelve, hold shelf, and damaged/needs-attention. This person should not leave the station. The reason is simple \u2014 if returns pile up unsorted, they become invisible, and a single dedicated person catching them in real time prevents the backlog that overwhelms small libraries on busy days.\n\n2. **Assign your second staff member to reshelving with a cart-based system.** They take one cart at a time, reshelve only what's on that cart, then return for the next load. This prevents the common mistake of carrying books across multiple sections and misshelving them. One full cart at a time keeps accuracy high and gives you a clear sense of progress \u2014 when the cart is empty, that batch is done.\n\n3. **Rotate your front-desk person for breaks every 90 minutes.** Swap them with the reshelving staff member so neither burns out. A tired person misfiles books, misses damaged-item flags, and slows down. With only two staff, sustained quality depends on deliberate rest cycles rather than pushing through.\n\n4. **At the end of each hour, have the returns-station person pull any \"damaged/needs-attention\" items and hand them to the reshelving person to deal with during a lull.** This keeps damaged books from sitting in a pile all day and ensures one person handles the triage decisions (repair, withdraw, re-stamp) without interrupting",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 809.054,
+        "prompt_per_token_ms": 13.04925806451613,
+        "prompt_per_second": 76.6327093123574,
+        "predicted_n": 320,
+        "predicted_ms": 9694.501,
+        "predicted_per_token_ms": 30.39028526645768,
+        "predicted_per_second": 32.90525216305615
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there all morning, sorting returns into three piles: reshelve, hold shelf, and damaged/needs-attention. This person should not leave the station. The reason is simple \u2014 if returns pile up unsorted, they become invisible, and a single dedicated person catching them in real time prevents the backlog that overwhelms small libraries on busy days.\n\n2. **Assign your second staff member to reshelving with a cart-based system.** They take one cart at a time, reshelve only what's on that cart, then return for the next load. This prevents the common mistake of carrying books across multiple sections and misshelving them. One full cart at a time keeps accuracy high and gives you a clear sense of progress \u2014 when the cart is empty, that batch is done.\n\n3. **Rotate your front-desk person for breaks every 90 minutes.** Swap them with the reshelving staff member so neither burns out. A tired person misfiles books, misses damaged-item flags, and slows down. With only two staff, sustained quality depends on deliberate rest cycles rather than pushing through.\n\n4. **At the end of each hour, have the returns-station person pull any \"damaged/needs-attention\" items and hand them to the reshelving person to deal with during a lull.** This keeps damaged books from sitting in a pile all day and ensures one person handles the triage decisions (repair, withdraw, re-stamp) without interrupting",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 807.435,
+        "prompt_per_token_ms": 13.023145161290321,
+        "prompt_per_second": 76.78636670444061,
+        "predicted_n": 320,
+        "predicted_ms": 9676.584,
+        "predicted_per_token_ms": 30.334119122257057,
+        "predicted_per_second": 32.96617897390236
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns station at the entrance.** Have your first staff member work there all morning, sorting returns into three piles: reshelve, hold shelf, and damaged/needs-attention. This person should not leave the station. The reason is simple \u2014 if returns pile up unsorted, they become invisible, and a single dedicated person catching them in real time prevents the backlog that overwhelms small libraries on busy days.\n\n2. **Assign your second staff member to reshelving with a cart-based system.** They take one cart at a time, reshelve only what's on that cart, then return for the next load. This prevents the common mistake of carrying books across multiple sections and misshelving them. One full cart at a time keeps accuracy high and gives you a clear sense of progress \u2014 when the cart is empty, that batch is done.\n\n3. **Rotate your front-desk person for breaks every 90 minutes.** Swap them with the reshelving staff member so neither burns out. A tired person misfiles books, misses damaged-item flags, and slows down. With only two staff, sustained quality depends on deliberate rest cycles rather than pushing through.\n\n4. **At the end of each hour, have the returns-station person pull any \"damaged/needs-attention\" items and hand them to the reshelving person to deal with during a lull.** This keeps damaged books from sitting in a pile all day and ensures one person handles the triage decisions (repair, withdraw, re-stamp) without interrupting",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 901.431,
+        "prompt_per_token_ms": 14.539209677419356,
+        "prompt_per_second": 68.77952943708392,
+        "predicted_n": 320,
+        "predicted_ms": 9686.322,
+        "predicted_per_token_ms": 30.364645768025078,
+        "predicted_per_second": 32.933036915353426
+      }
+    }
+  ],
+  "median_generation_tps": 32.933036915353426
+}

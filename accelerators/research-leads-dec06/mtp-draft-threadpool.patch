@@ -1,0 +1,20 @@
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -3226,6 +3226,7 @@
+     ~impl() = default;
+ 
+     // note: the order in which model, context, etc. are declared matters because their destructors will be called bottom-to-top
++    common_threadpools threadpools;
+     llama_model_ptr   model;
+     llama_context_ptr context;
+ };
+@@ -3287,6 +3288,9 @@
+         }
+ 
+         pimpl->context.reset(ctx_dft);
++    }
++    if (spec_mtp && pimpl->context) {
++        pimpl->threadpools.init(pimpl->context.get(), params);
+     }
+ }
+ 

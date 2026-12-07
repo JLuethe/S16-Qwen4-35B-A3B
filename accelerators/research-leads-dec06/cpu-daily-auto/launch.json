@@ -1,0 +1,77 @@
+{
+  "args": [
+    "uclampset",
+    "-m",
+    "0",
+    "-M",
+    "560",
+    "taskset",
+    "-c",
+    "6-17",
+    "~/local-ai/qwen4-cpu/llama-tuned/build/bin/llama-server",
+    "-m",
+    "~/local-ai/qwen4-cpu/models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-cpu",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "--cpu-range",
+    "6-17",
+    "--cpu-strict",
+    "1",
+    "--cpu-range-batch",
+    "6-17",
+    "--cpu-strict-batch",
+    "1",
+    "--no-repack",
+    "-np",
+    "1",
+    "-c",
+    "8192",
+    "--load-mode",
+    "mmap+mlock",
+    "--lazy-mode",
+    "off",
+    "--device",
+    "none",
+    "-ngl",
+    "0",
+    "-lv",
+    "4",
+    "-fa",
+    "auto"
+  ],
+  "environment": {
+    "LLAMA_UNIFIED_CPU_DECODE": "0",
+    "LD_LIBRARY_PATH": "~/local-ai/qwen4-cpu/llama-tuned/build/bin"
+  },
+  "profile": "power-saver",
+  "before": {
+    "time": 1796625818.1861207,
+    "temp": {
+      "cpu-": 55.0,
+      "nsph": 54.6,
+      "gpu-": 54.3
+    },
+    "ac": true,
+    "memory_kib": {
+      "MemAvailable": 41683760,
+      "SwapFree": 5681996
+    },
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "seconds": 65.32934826199926,
+  "libs": [
+    "~/local-ai/qwen4-cpu/followup-dec06/grok-trials/sve-control/libggml-cpu.so.1.1.1"
+  ]
+}

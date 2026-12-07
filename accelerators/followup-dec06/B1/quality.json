@@ -1,0 +1,22 @@
+{
+  "multi_turn_recall": "FIR-482",
+  "python_code": "```python\ndef scale(value, factor, offset=0):\n    return value * factor + offset\n```",
+  "python_cases_passed": 3,
+  "lookup_before_extended_chat": {
+    "mapping": {
+      "mapped_kib": 11250256,
+      "lock_flagged_kib": 11250256,
+      "rss_kib": 11219692,
+      "locked_kib": 11219692
+    },
+    "residency": {
+      "pages": 2809263,
+      "res": 11506741248,
+      "size": 11520258240
+    }
+  },
+  "extended_chat_check": {
+    "finish": "stop",
+    "reply": "1. **Sort and shelve \u2014 Staff Member A.** One person stays at the shelves the entire time, reshelving returned books directly into their correct locations rather than carting them to a holding pile. On a busy Saturday, books that sit in a pile get misfiled or forgotten, and your shelves degrade within hours. Having a dedicated reshelver means returns flow back to patrons' reach continuously instead of accumulating into a backlog that swallows your Sunday.\n\n2. **Check-in and condition check \u2014 Staff Member B.** The second person works the returns desk, scanning or stamping each item back into your system, noting any damage (torn pages, broken spines, missing discs), and flagging items that need repair or catalog correction. This separation of duties matters because if the same person tries to do both jobs, the desk backs up and the shelves go unattended. The check-in person also catches problems\u2014someone returning a book three weeks overdue, or a damaged item that needs pulling from circulation\u2014before the book disappears onto a shelf unnoticed.\n\n3. **Hold shelf management \u2014 Staff Member B, between check-in lulls.** While the reshelver keeps pace with general returns, the desk person periodically pulls books that have active holds and routes them to the pickup shelf. On a busy Saturday, hold pickups spike because people come in specifically to grab reserved titles. If those books get reshelved with the general returns instead of going to the hold shelf, patrons arrive frustrated and you lose time chasing down misfiled items. The desk person is best positioned for this because they already have each book in hand during check-in and can divert it immediately.\n\n4. **Floor presence and crowd management \u2014 Staff Member A, during slow shelving moments.** When the reshelving pace eases, Staff Member A steps out to the floor to help patrons find items, manage the holds pickup shelf, and keep aisles clear. A busy Saturday tends to produce a specific problem: browsers drift into the stacks and block the reshelver's path, or three people ask questions simultaneously at the desk. Having a second body available to handle patron interactions prevents the reshelver from being pulled away from their task and stops the desk from becoming a bottleneck. This step also serves as your quality-control pass\u2014someone walking the floor notices overdue displays, misplaced books on wrong shelves, or safety hazards like a wobbly cart."
+  }
+}

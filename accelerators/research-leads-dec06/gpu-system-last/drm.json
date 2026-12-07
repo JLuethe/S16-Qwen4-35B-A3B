@@ -1,0 +1,44 @@
+{
+  "before": [
+    {
+      "drm-driver": "msm",
+      "drm-client-id": "286",
+      "drm-engine-gpu": "0 ns",
+      "drm-cycles-gpu": "0",
+      "drm-maxfreq-gpu": "1850000000 Hz",
+      "drm-total-memory": "0",
+      "drm-shared-memory": "0"
+    },
+    {
+      "drm-driver": "msm",
+      "drm-client-id": "287",
+      "drm-engine-gpu": "63570640 ns",
+      "drm-cycles-gpu": "81604608",
+      "drm-maxfreq-gpu": "1850000000 Hz",
+      "drm-total-memory": "1738068 KiB",
+      "drm-shared-memory": "0",
+      "drm-resident-memory": "1738068 KiB"
+    }
+  ],
+  "after": [
+    {
+      "drm-driver": "msm",
+      "drm-client-id": "286",
+      "drm-engine-gpu": "0 ns",
+      "drm-cycles-gpu": "0",
+      "drm-maxfreq-gpu": "1850000000 Hz",
+      "drm-total-memory": "0",
+      "drm-shared-memory": "0"
+    },
+    {
+      "drm-driver": "msm",
+      "drm-client-id": "287",
+      "drm-engine-gpu": "17763446231 ns",
+      "drm-cycles-gpu": "26891538432",
+      "drm-maxfreq-gpu": "1850000000 Hz",
+      "drm-total-memory": "1755704 KiB",
+      "drm-shared-memory": "0",
+      "drm-resident-memory": "1755704 KiB"
+    }
+  ]
+}

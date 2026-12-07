@@ -1,0 +1,79 @@
+{
+  "load_s": 5.284290752999368,
+  "profile": "power-saver",
+  "before": {
+    "time": 1796619804.5207732,
+    "temp": {
+      "cpu-": 54.4,
+      "nsph": 54.6,
+      "gpu-": 54.3
+    },
+    "ac": true,
+    "memory_kib": {
+      "MemAvailable": 40638736,
+      "SwapFree": 6079280
+    },
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ]
+  },
+  "args": [
+    "~/local-ai/qwen4-cpu/accel-research/unified-accel/llama-server",
+    "-m",
+    "~/local-ai/qwen4-cpu/models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-cpu",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "--cpu-range",
+    "6-17",
+    "--cpu-strict",
+    "1",
+    "--cpu-range-batch",
+    "6-17",
+    "--cpu-strict-batch",
+    "1",
+    "--no-repack",
+    "-np",
+    "1",
+    "-c",
+    "8192",
+    "--load-mode",
+    "mmap+mlock",
+    "--lazy-mode",
+    "off",
+    "--device",
+    "HTP0",
+    "-ngl",
+    "0",
+    "-lv",
+    "4",
+    "-ot",
+    "blk\\.[0-9]+\\.(attn_qkv_gate|ssm_out|attn_q|attn_k|attn_v|attn_output)\\.weight=HTP0",
+    "--spec-type",
+    "ngram-mod",
+    "--spec-ngram-mod-n-max",
+    "8"
+  ],
+  "env": {
+    "ADSP_LIBRARY_PATH": "~/local-ai/qwen4-cpu/accel-research/linux-arm64-snapdragon/llama-b12973/lib;~/local-ai/qwen4-cpu/accel-research/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP",
+    "LD_LIBRARY_PATH": "~/local-ai/qwen4-cpu/accel-research/unified-build/bin:~/local-ai/qwen4-cpu/accel-research/fastrpc-src/src/.libs:~/local-ai/qwen4-cpu/accel-research/linux-arm64-snapdragon/llama-b12973/lib",
+    "TRIAL_DRAFT": "1"
+  },
+  "memlock": [
+    42949672960,
+    42949672960
+  ]
+}

@@ -60,3 +60,59 @@ Use the standalone measurements to identify an expensive operation still on the 
 | Decision | Prefer lower long-document latency while keeping normal chat speed and correctness comparable. As an initial research target, look for at least 15% lower median time to first token and no more than 5% slower fresh generation, with differences exceeding run-to-run variation. Report smaller gains separately. |
 
 Store raw timings, build and model hashes, device placement, permission changes, launch commands and failure logs alongside each trial. After each run, shut the experimental process down cleanly and check that its allocations were released. If CPU chat is wanted again, stop the research listener and run `sudo systemctl start qwen4-cpu`.
+
+## Follow-up experiments on the Zenbook A16
+
+These are proposed trials. The existing [CPU measurements](RESULTS.md) and [Hexagon measurements](accelerators/RESULTS.md) supply historical reference points. Run fresh controls on the day of testing.
+
+| Run | Server | Qwen4-35B-A3B weights | N-gram drafting | Paired comparison |
+|---|---|---|---|---|
+| A | Patched Hexagon prefill + CPU decode | Unsloth UD-Q4_K_XL | Off | Reference for B |
+| B | Same as A | UD-Q4_K_XL | K=8 | Does drafting speed up repeated edits while preserving fresh-document latency? |
+| C | Tuned daily CPU binary | UD-Q4_K_XL | K=8 | Reference for D and daily-use comparison for B |
+| D | Same as C | Unsloth UD-IQ4_XS | K=8 | Does the smaller model improve ordinary chat speed or free measurable RAM at acceptable quality? |
+
+### 1. Prepare the trials
+
+- Use AC power, Power Saver, cores 6–17, 12 generation and 12 batch threads with strict affinity, utilization clamp 560, one slot, 8,192-token context, eager mmap + mlock and `--no-repack`. Run one temporary server at a time with the existing memlock allowance. Record binary hashes, model hashes, exact arguments and idle temperatures.
+- Use the [placement launcher and transient unit](accelerators/BRINGUP.md) for A and B. In a trial copy of the launcher, keep the existing `npu-prefill` placement and `LLAMA_UNIFIED_CPU_DECODE=1`. Append `--spec-type ngram-mod --spec-ngram-mod-n-max 8` only for B. The tracked launcher currently ignores extra positional arguments. Confirm Hexagon placement at startup and use a separate untimed trace to check which device handles draft verification.
+- For C and D, use the same tuned CPU launcher and [daily flags](settings.example) with a trial-only model path override. The current daily launcher hard-codes the first Q4 shard. Keep the installed service settings intact.
+- For D, fetch the first IQ4_XS shard into its own model directory and verify SHA-256 `513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c`. Verify the existing Q4 second shard against `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`. The publisher lists that same digest for the IQ4_XS second shard. On the same filesystem, hard-link it under the published IQ4_XS second-shard filename. Pass the first IQ4_XS shard to the server. This requires 19.11 GiB of additional weights. [Pinned IQ4_XS manifest](https://huggingface.co/api/models/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS)
+- Parameterize the table filename used by the trial copies of `verify.py` and its imported memory checks in `soak.py`. Confirm the mapped shard's path, actual size, resident page count and eager lock for each server.
+
+### 2. Measure all four configurations
+
+Run A then B, and C then D. Repeat each pair in reverse order from comparable idle temperatures. In each block, create a new output directory and set `OUT` to its path. Record the time to load separately. Poll `/health` for readiness. Use the edit test as the first inference after restart so earlier requests cannot train its n-gram history.
+
+```bash
+python edit-speed.py "$OUT/edits.json"
+python chat-speed.py "$OUT/chat.json"
+python accelerators/time-first-token.py 214 2048 7000 > "$OUT/retrieval.jsonl"
+python benchmark.py "$OUT/throughput.json" --repeats 3
+python quality.py > "$OUT/quality.json"
+```
+
+- Report the first, repeated and changed edit speeds separately, with proposed and accepted draft-token counts. Compare greedy token hashes for A versus B. Investigate any difference before calling the speedup equivalent.
+- For ordinary chat, report the first uncached request and the median of the next three. For documents, report median seconds to first visible answer token, actual input length and total time. Check zero cached tokens and an exact identifier for every retrieval. The script's built-in pass condition accepts a substring, so also check the saved answers.
+- Capture server RSS, locked memory, minimum system MemAvailable, swap change, temperatures and cgroup OOM events at matching stages. IQ4_XS is about 3.91 GiB smaller on disk across both shards. Measure the actual RAM difference under load.
+- For C versus D, evaluate arithmetic, multi-turn recall, all three generated-Python cases and long-document retrieval. Compare ordinary chat outputs against the same prompt requirements for four practical steps, staff assignments and reasons. Different quants can produce different valid wording. Record failures and representative answers.
+
+### 3. Decide and confirm
+
+Use these proposed thresholds before looking at results. Report medians and ranges by block. Repeat close or inconsistent comparisons.
+
+| Candidate | Proposed threshold |
+|---|---|
+| B for long documents and edits | At least 15% faster repeated edits than A, with draft tokens accepted. Keep 7k-token first-answer latency and fresh chat generation within 5% of A. Confirm that B still starts the 7k answer at least 15% sooner than daily CPU C. Report any first-edit or changed-edit penalty. |
+| D for everyday CPU chat | At least 10% faster median ordinary-chat generation than C, or at least 2 GiB more minimum available RAM with chat speed within 5% of C. Identify a memory-only gain explicitly. Require the same correctness checks to pass. |
+
+Run each qualifying candidate through the existing 15-minute `soak.py` workload with its trial unit and matching table filename. Recheck quality, lookup residency, swap, temperatures and OOM events. Use the cutoff in the preceding section. Save raw JSON, logs and exact launch commands alongside a summary of passing and failed trials. Stop the trial unit and leave Qwen off at the end.
+
+## Additional December 6 research leads
+
+Use Qwen4-35B-A3B UD-Q4_K_XL for these comparisons, with speculation off except for the explicitly labeled MTP edit trials. Preserve the 214-input/64-output uncached completion, one warmup followed by three timed requests and the individual greedy token IDs. Record device allocation, actual batch and microbatch, flash-attention settings, driver overrides, correctness and temperatures. Compare each treatment against a same-session control.
+
+1. **Hexagon placement and polling.** Repeat the public CPU handoff with the original projection pattern, then with all Q8_0 projection families from blocks 0–39 plus the two output hyper-connection weights. Measure the variant that leaves out the 80 down-inject weights. Compare default versus full polling with the original and wide patterns. Read actual HTP0 allocation from the loader. The GGUF contains 1,296.25 MiB in the narrow set, 1,601.98 MiB without down-inject and 1,774.64 MiB in the full set. Count tensors separately from executed operations. The published 184.38 tok/s uses a separate async implementation; placement experiments cannot establish the cause of any residual difference. [Kobo Lab](https://kareemai.com/en/lab/qwen4-35b-a3b.html)
+2. **CPU SVE.** Build matched SVE-enabled backends from the pinned release plus the three daily CPU patches. Apply only PR #33924 to the treatment and verify the loaded library path. Test the 214/64 completion and 320-token library-staff chat with flash attention on and auto. The ordinary daily build omits SVE in its compilation flags. Separately repeat depth-two MTP cold and repeated edits with and without K=8. The original Kobo cold-edit prompt remains unavailable. [PR #33924](https://github.com/ggml-org/llama.cpp/pull/33924)
+3. **Adreno software baselines.** On the running kernel, compare GPU dense placement with flash attention auto, on and off. Isolate the integer-dot-product switch, record the process environment and check DRM engine counters. Try a private Mesa main Turnip ICD with the same server, model and kernel, surrounded by system-ICD controls. Keep the desktop on its packaged driver. [Adreno 6xx-specific upstream change](https://github.com/ggml-org/llama.cpp/pull/33922)
+4. **Boot comparisons.** First record a GPU baseline on 7.3.6-29 and inventory the running boot image. Measure the AQE-only migration followed by a second boot on the same kernel, then measure an officially available newer kernel with AQE present in both boots. Keep Mesa and the benchmark executable fixed. Record the booted image firmware manifest, kernel release, GPU allocation, driver initialization messages and per-run throughput. A reboot requires a saved desktop session. [AQE migration](https://github.com/omacom/omarchy/pull/21429) · [7.3.6-38 GPU changes](https://github.com/omacom/omarchy-pkgs/pull/4536)

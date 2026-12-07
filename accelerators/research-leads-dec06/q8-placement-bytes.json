@@ -1,0 +1,18 @@
+{
+  "original": {
+    "Q8_0_tensors": 100,
+    "packed_bytes": 1359216640
+  },
+  "wide": {
+    "Q8_0_tensors": 412,
+    "packed_bytes": 1860845568
+  },
+  "no_down": {
+    "Q8_0_tensors": 332,
+    "packed_bytes": 1679802368
+  },
+  "all": {
+    "Q8_0_tensors": 412,
+    "packed_bytes": 1860845568
+  }
+}

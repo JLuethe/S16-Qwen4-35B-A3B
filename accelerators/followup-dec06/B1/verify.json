@@ -1,0 +1,17 @@
+{
+  "health": "ok",
+  "reply": "378",
+  "table_resident_GiB": 10.701,
+  "table_locked_GiB": 10.701,
+  "mapping": {
+    "mapped_kib": 11250256,
+    "lock_flagged_kib": 11250256,
+    "rss_kib": 11220716,
+    "locked_kib": 11220716
+  },
+  "file_residency": {
+    "pages": 2810170,
+    "res": 11510456320,
+    "size": 11520258240
+  }
+}

@@ -2,6 +2,8 @@
 
 We tested the two accelerators on a 48 GB ASUS Zenbook A16 UX3607OA running Omarchy. The model, quantization and 10.73 GiB lookup file were identical across placements. We verified file residency and the eager lock against the inference process. Each timed server used AC power, the Power Saver profile, cores 6–17 with 12 threads, an 8,192-token context, one slot and no speculative decoding. Measurements are from this laptop.
 
+Later tests on this machine covered a smaller quantization, n-gram drafting, wider Hexagon placement, the SVE CPU patch and Vulkan drivers. [Quantization and drafting results](FOLLOWUP-RESULTS.md) · [CPU, NPU and GPU follow-up measurements](RESEARCH-LEADS.md)
+
 ## NPU prompt processing with CPU token generation
 
 We built Kobo Lab's public CPU handoff patch on top of the tuned CPU kernels. The same patched executable ran with the handoff disabled and enabled. In each case the 1,296.25 MiB of dense projection weights were placed on Hexagon. The handoff raised generation from **19.8 to 30.5 tokens/s** while prompt processing held at **156.5–156.9 tokens/s**. Both produced exactly the tuned CPU's 64-token sequence on the fixed benchmark and passed arithmetic, multi-turn retrieval and three generated-code cases.

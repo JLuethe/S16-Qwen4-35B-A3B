@@ -1,0 +1,66 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Have your first staff member work there all morning, physically sorting returned books into three piles: shelved-ready, needs repair/processing, and holds/reserve pickups. This prevents the return pile from becoming a chaotic mountain that overwhelms visitors and blocks traffic flow. One person at a fixed station is faster than two people vaguely helping, because it eliminates confusion about who is doing what.\n\n2. **Assign your second staff member to the holds and reserve shelf.** As soon as a returned book is identified as a hold pickup, that person pulls it from the sorting station, stamps or tags it for the patron waiting at the desk, and places it in the pickup bin. Keeping this role separate from general returns means patrons collecting reserved books get served quickly without crowding the returns counter, and the holds don't sit unclaimed until closing.\n\n3. **Shelve returned books in batches during natural lull moments.** The first staff member shelves in groups of 20\u201330 rather than one-by-one, using a cart to move them through the stacks. Batching is more efficient because it reduces the mental context-switching between walking, reshelving, and sorting. If the floor gets busy with browsers, they pause shelving and switch back to sorting\u2014this keeps the returns pile from growing unmanageable.\n\n4. **Run a 15-minute end-of-day sweep together.** At a slow point (often mid-afternoon), both staff members walk the floor together to fix misshelved books,",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 761.299,
+      "prompt_per_token_ms": 12.279016129032257,
+      "prompt_per_second": 81.43974969098869,
+      "predicted_n": 320,
+      "predicted_ms": 9033.798,
+      "predicted_per_token_ms": 28.31911598746082,
+      "predicted_per_second": 35.31183672692261
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Have your first staff member work there all morning, physically sorting returned books into three piles: shelved-ready, needs repair/processing, and holds/reserve pickups. This prevents the return pile from becoming a chaotic mountain that overwhelms visitors and blocks traffic flow. One person at a fixed station is faster than two people vaguely helping, because it eliminates confusion about who is doing what.\n\n2. **Assign your second staff member to the holds and reserve shelf.** As soon as a returned book is identified as a hold pickup, that person pulls it from the sorting station, stamps or tags it for the patron waiting at the desk, and places it in the pickup bin. Keeping this role separate from general returns means patrons collecting reserved books get served quickly without crowding the returns counter, and the holds don't sit unclaimed until closing.\n\n3. **Shelve returned books in batches during natural lull moments.** The first staff member shelves in groups of 20\u201330 rather than one-by-one, using a cart to move them through the stacks. Batching is more efficient because it reduces the mental context-switching between walking, reshelving, and sorting. If the floor gets busy with browsers, they pause shelving and switch back to sorting\u2014this keeps the returns pile from growing unmanageable.\n\n4. **Run a 15-minute end-of-day sweep together.** At a slow point (often mid-afternoon), both staff members walk the floor together to fix misshelved books,",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 755.469,
+        "prompt_per_token_ms": 12.184983870967743,
+        "prompt_per_second": 82.06822516873623,
+        "predicted_n": 320,
+        "predicted_ms": 9223.582,
+        "predicted_per_token_ms": 28.914050156739812,
+        "predicted_per_second": 34.585261994743476
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Have your first staff member work there all morning, physically sorting returned books into three piles: shelved-ready, needs repair/processing, and holds/reserve pickups. This prevents the return pile from becoming a chaotic mountain that overwhelms visitors and blocks traffic flow. One person at a fixed station is faster than two people vaguely helping, because it eliminates confusion about who is doing what.\n\n2. **Assign your second staff member to the holds and reserve shelf.** As soon as a returned book is identified as a hold pickup, that person pulls it from the sorting station, stamps or tags it for the patron waiting at the desk, and places it in the pickup bin. Keeping this role separate from general returns means patrons collecting reserved books get served quickly without crowding the returns counter, and the holds don't sit unclaimed until closing.\n\n3. **Shelve returned books in batches during natural lull moments.** The first staff member shelves in groups of 20\u201330 rather than one-by-one, using a cart to move them through the stacks. Batching is more efficient because it reduces the mental context-switching between walking, reshelving, and sorting. If the floor gets busy with browsers, they pause shelving and switch back to sorting\u2014this keeps the returns pile from growing unmanageable.\n\n4. **Run a 15-minute end-of-day sweep together.** At a slow point (often mid-afternoon), both staff members walk the floor together to fix misshelved books,",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 725.742,
+        "prompt_per_token_ms": 11.705516129032258,
+        "prompt_per_second": 85.42980838920718,
+        "predicted_n": 320,
+        "predicted_ms": 9045.403,
+        "predicted_per_token_ms": 28.355495297805643,
+        "predicted_per_second": 35.26653262436179
+      }
+    },
+    {
+      "reply": "1. **Set up a dedicated returns sorting station at the entrance.** Have your first staff member work there all morning, physically sorting returned books into three piles: shelved-ready, needs repair/processing, and holds/reserve pickups. This prevents the return pile from becoming a chaotic mountain that overwhelms visitors and blocks traffic flow. One person at a fixed station is faster than two people vaguely helping, because it eliminates confusion about who is doing what.\n\n2. **Assign your second staff member to the holds and reserve shelf.** As soon as a returned book is identified as a hold pickup, that person pulls it from the sorting station, stamps or tags it for the patron waiting at the desk, and places it in the pickup bin. Keeping this role separate from general returns means patrons collecting reserved books get served quickly without crowding the returns counter, and the holds don't sit unclaimed until closing.\n\n3. **Shelve returned books in batches during natural lull moments.** The first staff member shelves in groups of 20\u201330 rather than one-by-one, using a cart to move them through the stacks. Batching is more efficient because it reduces the mental context-switching between walking, reshelving, and sorting. If the floor gets busy with browsers, they pause shelving and switch back to sorting\u2014this keeps the returns pile from growing unmanageable.\n\n4. **Run a 15-minute end-of-day sweep together.** At a slow point (often mid-afternoon), both staff members walk the floor together to fix misshelved books,",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 718.071,
+        "prompt_per_token_ms": 11.581790322580646,
+        "prompt_per_second": 86.34243688994542,
+        "predicted_n": 320,
+        "predicted_ms": 9097.9,
+        "predicted_per_token_ms": 28.520062695924764,
+        "predicted_per_second": 35.06303652491234
+      }
+    }
+  ],
+  "median_generation_tps": 35.06303652491234
+}

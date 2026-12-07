@@ -1,0 +1,74 @@
+{
+  "prompt": "I run a small library with two staff members. Give me four practical steps for handling book returns during a busy Saturday. For each step explain who does it and why. Use a numbered list.",
+  "first": {
+    "reply": "1. **Sort and shelve \u2014 Staff Member A**\n   Have your first staff member work the returns cart directly from the front desk, sorting books by call number and reshelving as they go. This person should stay on this task without interruption because reshelving is the bottleneck on a busy Saturday \u2014 if returned books pile up unshelved, your catalog shows items as \"checked out\" that are actually sitting in a bin, frustrating patrons who can't find what they need. Keeping one person dedicated to this flow also prevents the confusion of two people crossing paths in the stacks with overlapping sections.\n\n2. **Check in and inspect \u2014 Staff Member B**\n   The second staff member stays at the circulation desk, scanning each returned item back into the system and doing a quick condition check for damage, missing pages, or wet covers. This separation matters because the check-in process updates your records in real time (so the shelving person knows a book is legitimately available) and because catching damage at the point of return \u2014 rather than weeks later \u2014 lets you pull a compromised copy before a patron does. If a book needs repair, this person tags it and sets it aside, keeping the workflow moving.\n\n3. **Handle the holds and rush queue \u2014 Staff Member B (between check-ins)**\n   Once the check-in line thins out, the desk person pulls any hold requests attached to returned items and bags them for pickup rather than letting them go back onto the general shelf. On a busy Saturday, holds accumulate fast, and if a reserved book gets reshelved",
+    "end": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 62,
+      "prompt_ms": 716.698,
+      "prompt_per_token_ms": 11.559645161290323,
+      "prompt_per_second": 86.50784570349018,
+      "predicted_n": 320,
+      "predicted_ms": 14952.613,
+      "predicted_per_token_ms": 46.87339498432602,
+      "predicted_per_second": 21.33406381881214,
+      "draft_n": 331,
+      "draft_n_accepted": 153
+    }
+  },
+  "measured": [
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign one person exclusively to processing returns: checking each book in, flagging damage, and reshelving immediately. Keeping this role separate prevents the most common bottleneck on a busy day, which is books piling up in an unsorted cart because everyone assumes someone else is handling them. A dedicated person also catches overdue or damaged items consistently, since the task isn't split across two attention spans.\n\n2. **Man the front desk and handle holds \u2014 Staff Member B.** The second person stays at the service point to process checkouts, answer questions, pull holds for pickup, and deal with any issues (lost cards, fee disputes, room bookings). If this role drifts to shelving, the desk goes unattended and the line grows, which frustrates patrons and creates security gaps.\n\n3. **Rotate breaks on a timer, not on lulls \u2014 Both of you.** Agree in advance to take breaks in 30-minute shifts so one person is always on the floor. On a packed Saturday, \"waiting for it to calm down\" never arrives. A simple timer or phone alarm keeps the rotation fair and ensures neither person burns out making decisions about who covers when.\n\n4. **Set a hard cutoff for returns processing \u2014 Staff Member A, with a handoff rule.** Decide before opening that returns sorting stops at a set time (say, 30 minutes before close) and any unprocessed books go into a \"to-shelve\" cart for the next morning rather than being rushed. This prevents the end",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 765.261,
+        "prompt_per_token_ms": 12.34291935483871,
+        "prompt_per_second": 81.01811016110842,
+        "predicted_n": 320,
+        "predicted_ms": 15688.812,
+        "predicted_per_token_ms": 49.18122884012539,
+        "predicted_per_second": 20.332960838589944,
+        "draft_n": 348,
+        "draft_n_accepted": 150
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign your faster or more experienced staff member to work the returns desk, checking each book in and immediately reshelving it. On a busy Saturday, books that sit in a cart become invisible \u2014 patrons can't request what they can't find, and a misplaced book is effectively lost. Reshelving on the spot keeps your collection accurate and your circulation numbers clean.\n\n2. **Process holds and flag issues \u2014 Staff Member B.** Have the second person work through the hold shelf, pulling items for patrons who reserved them, and inspecting returned books for damage, missing pages, or overdue marks. Separating this role from shelving prevents the two most error-prone tasks from colliding: when one person tries to do both at once, damaged books slip back onto shelves and holds pile up unclaimed.\n\n3. **Run a mobile reshelving sweep every 45\u201360 minutes \u2014 Staff Member A (with help from B during lulls).** Rather than waiting until closing, periodically walk the shelves and straighten, fill gaps, and pull any misfiled books. A busy Saturday generates a lot of \"shelf drift\" \u2014 books pushed too far back, items shelved near the wrong section. A quick sweep keeps the browsing experience tidy without pulling anyone off their primary task for long.\n\n4. **Manage the patron queue \u2014 Staff Member B, switching to the front desk when the hold rush eases.** On a Saturday, returns volume peaks in waves. When the line at the desk grows, whoever isn",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 715.091,
+        "prompt_per_token_ms": 11.533725806451613,
+        "prompt_per_second": 86.7022518812291,
+        "predicted_n": 320,
+        "predicted_ms": 14963.245,
+        "predicted_per_token_ms": 46.906724137931036,
+        "predicted_per_second": 21.31890509043994,
+        "draft_n": 336,
+        "draft_n_accepted": 155
+      }
+    },
+    {
+      "reply": "1. **Sort and shelve \u2014 Staff Member A.** Assign one person exclusively to checking returns back onto shelves as they arrive. On a busy Saturday, books left in a cart for even an hour become invisible to patrons and create false \"missing\" records. Having a single dedicated shelver keeps the collection browsable in real time and prevents the common small-library problem of a book sitting on a cart for three days while everyone assumes someone else handled it.\n\n2. **Process returns at the desk \u2014 Staff Member B.** The second person stays at the front desk to scan or stamp each item back in, check for damage, flag holds for the next patron, and note anything unusual (a water stain, a broken spine). This separation matters because if the same person tries to do both jobs, the desk becomes a bottleneck or the shelves become chaotic \u2014 you lose one or the other. The desk processor also catches problems early enough to address them before the next borrower receives a damaged book.\n\n3. **Rotate breaks every 90 minutes \u2014 Both staff, swapping roles.** A busy Saturday can stretch four to six hours of continuous foot traffic. Switching the shelver and the desk processor mid-morning keeps both people from fatiguing in their respective roles (shelving is physical, desk work is mentally repetitive with patron interaction). The swap also means both staff members understand both tasks, which is essential for a two-person team when one calls in sick or needs to step away unexpectedly.\n\n4. **Run a quick reshelving audit at a set low-traffic moment \u2014 Staff",
+      "end": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 719.136,
+        "prompt_per_token_ms": 11.598967741935484,
+        "prompt_per_second": 86.21456859342322,
+        "predicted_n": 320,
+        "predicted_ms": 15026.328,
+        "predicted_per_token_ms": 47.10447648902821,
+        "predicted_per_second": 21.22940481533479,
+        "draft_n": 343,
+        "draft_n_accepted": 154
+      }
+    }
+  ],
+  "median_generation_tps": 21.22940481533479
+}

@@ -1,5 +1,7 @@
 # Running Qwen4-35B-A3B on a 48 GB ASUS Zenbook A16
 
+For a first installation from the shared ZIP, follow the [numbered setup guide](START-HERE.md).
+
 Measured December 6, 2026, on one ASUS Zenbook A16 UX3607OA running Omarchy Linux. For interactive chat and code edits, the tuned CPU service generated ordinary replies at **32.4 tokens/s**. For fresh documents, the experimental Hexagon prompt-processing build reduced the wait for the first visible answer token on 6,997 input tokens from **62.78 s to 46.51 s**, then wrote ordinary replies at **30.5 tokens/s**. Both profiles used the same text model and the same two files. A cached follow-up took less than half a second on either setup.
 
 ## Model files and checksums

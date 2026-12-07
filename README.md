@@ -1,5 +1,7 @@
 # Local Qwen4 on a 48 GB Snapdragon X2 Zenbook
 
+**First installation? [Start here for the step-by-step setup](START-HERE.md).**
+
 This guide runs Qwen4-35B-A3B on the CPU of an ASUS Zenbook **A16 UX3607OA**, using the Unsloth UD-Q4_K_XL quantization. The two model shards total 33.75 GiB. The second shard holds the 10.73 GiB lookup table. The service locks the weights in physical memory and serves one 8,192-token chat at a time on loopback. Inference works offline after setup.
 
 On this A16 a fresh natural-language chat generated **31.5 tokens/s**. Repeating a previously seen code edit reached **60.5 tokens/s** with the daily settings. A 15-minute continuous run on Power Saver completed **222 requests** and peaked at **74.1°C**. [Full measurements](RESULTS.md)
@@ -30,28 +32,9 @@ systemctl status qwen4-cpu --no-pager
 journalctl -u qwen4-cpu -b -n 40 --no-pager
 ```
 
-## Reproduce on another A16
+## Setup on another 48 GB Zenbook A16
 
-Use a plugged-in 48 GB A16 running 64-bit ARM Linux with systemd. Allow about 45 GiB of free disk and roughly 40 GiB available memory before loading. The model leaves limited room for memory-intensive desktop applications. Check CPU numbering on your own machine before using the supplied affinity mask. Cores 6–17 are the twelve fastest cores on the test unit. The explicit ARM build requires BF16, i8mm and dot-product instructions on the selected cores.
-
-Run the commands from this repository as your normal desktop user. On an Arch-based system the build prerequisites are `base-devel cmake ninja git curl python util-linux`. The examples also use `jq` and the desktop launcher uses `xdg-utils`. Compilation fetches pinned llama.cpp source and its build dependencies. The weight downloader resumes interrupted transfers and checks SHA-256 before renaming each file.
-
-```bash
-free -h
-df -h "$HOME"
-lscpu -e=CPU,ONLINE,MAXMHZ
-./prepare.sh weights
-./prepare.sh tuned
-./install-service.sh
-./install-launcher.sh
-for i in {1..90}; do curl -fsS http://127.0.0.1:8080/health 2>/dev/null && break; sleep 2; done
-python verify.py
-python quality.py
-```
-
-The defaults place models, sources, binaries and service settings under `~/local-ai/qwen4-cpu`. To use another directory, export `AI_ROOT` before running the scripts. The service runs as the installing user, with a 40 GiB memlock ceiling. The launcher and service use the same loopback port. `settings.example` contains the measured daily configuration. The installer preserves an existing `settings` file. To apply settings edits, restart the service with `sudo systemctl restart qwen4-cpu`.
-
-The daily settings give the model workers a scheduler utilization cap and pin each worker to a fast core. This reduced measured peak temperature from 96°C to 70°C in the short comparison on AC. The cap applies to the server. Select the desktop Power Saver profile for extended generation. The report compares the two profiles under continuous load. Keep the CPU ranges in `EXTRA` consistent with `CORES` when adapting the configuration.
+Start with the [numbered installation guide](START-HERE.md). It covers the download, build, first answer, memory check and desktop launcher. The [NPU instructions](accelerators/BRINGUP.md#install-the-long-document-profile-on-a-fresh-a16) use the same model files after the CPU setup succeeds.
 
 The driver's advertised core clock is a ceiling. Profile, temperature and workload affect delivered performance. The following documents contain the actual results, comparison workloads and upstream references.
 

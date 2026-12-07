@@ -59,6 +59,18 @@ The initial 7k read took 68.41 seconds. All 20 paired follow-up answers matched 
 
 On a separate server start with the same configuration, we omitted the `cache_prompt` field for the follow-up. Across three trials per condition, the first visible token arrived in 0.38 s when continuing directly and 0.39 s after an unrelated one-question chat on the same server. Both paths reused 2,385 tokens and processed 23 more. All six follow-ups returned the requested code. These measurements cover a single short intervening conversation and a running server. [Chat-switch trials](research-leads-dec07/chat-switch.jsonl) · [Summary](research-leads-dec07/document-reuse-summary.json)
 
+### Switching among three long chats
+
+On the same CPU-only IQ4_XS configuration with ordinary mmap, we varied only the host prompt-cache budget. Each fresh server processed the same three inventories, each about 2,300 prompt tokens with distinct shipment and inspection codes. The request order was **A, B, return to A, C, return to B, return to A**. Each return appended a new question to that document’s own chat history. Requests left prompt caching at its default. The budget order in MiB was 512, 1,536, 1,536, 512, 1,024, 1,024. Times below are pooled medians over six first reads or six returns per budget.
+
+| Host prompt cache | First visible token on first read | First visible token on return | Returns reusing over 2,000 tokens | Median peak anonymous server RAM |
+|---:|---:|---:|---:|---:|
+| 512 MiB | 20.32 s | 21.39 s | 0/6 | 1,098 MiB |
+| 1,024 MiB | 20.17 s | 21.28 s | 2/6 | 1,530 MiB |
+| 1,536 MiB | 20.39 s | 0.41 s | 6/6 | 1,881 MiB |
+
+**For CPU chat with several active documents this size, use `--cache-ram 1536`.** At 1,024 MiB the first return to A was fast on both starts, but the next two returns reread their documents. At 1,536 MiB the runtime reported zero oldest-entry evictions and evaluated only 23–24 new tokens per return. All 36 answers matched their document’s expected code. The extra anonymous RAM compared with 512 MiB was about 784 MiB, using the median of the two sampled process peaks per budget. Anonymous RAM excludes file-backed model weights. The wide Hexagon profile has its own tighter memory budget and was tested separately at 512 MiB. [Per-request answers and timings](research-leads-dec07/cache-capacity-requests.jsonl) · [Memory and eviction measurements](research-leads-dec07/cache-capacity-summary.json)
+
 ## GPU and boot evidence
 
 The active boot image contained the gen80100 SQE and GMU firmware but omitted AQE. The AQE file was present on the root filesystem. There were no AQE matches in the current kernel journal. The running kernel and the configured stable repository both reported 7.3.6-29. Mesa and vulkan-freedreno were 1:26.3.1-3. The older GPU log also records flash attention auto, batch 2,048 and microbatch 512. New trials explicitly record driver overrides and per-process DRM engine counters. [Boot preflight](research-leads-dec06/boot-baseline.json) · [AQE migration](https://github.com/omacom/omarchy/pull/21429) · [Newer kernel changes](https://github.com/omacom/omarchy-pkgs/pull/4536)

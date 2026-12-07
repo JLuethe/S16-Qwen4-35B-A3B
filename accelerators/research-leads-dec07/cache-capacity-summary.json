@@ -1,0 +1,261 @@
+{
+  "starts": [
+    {
+      "run": "large-1",
+      "cache_mib": 1536,
+      "fresh_s": [
+        20.467,
+        20.365,
+        20.307
+      ],
+      "return_s": [
+        0.419,
+        0.412,
+        0.404
+      ],
+      "return_cached_tokens": [
+        2346,
+        2346,
+        2375
+      ],
+      "return_evaluated_tokens": [
+        24,
+        24,
+        23
+      ],
+      "correct": 6,
+      "max_stored_mib": 809.515,
+      "max_stored_prompts": 2,
+      "oldest_evictions": 0,
+      "peak_anon_mib": 1786.1,
+      "min_available_gib": 37.386,
+      "peak_cpu_c": 71.8
+    },
+    {
+      "run": "large-2",
+      "cache_mib": 1536,
+      "fresh_s": [
+        20.448,
+        20.328,
+        20.411
+      ],
+      "return_s": [
+        0.411,
+        0.409,
+        0.395
+      ],
+      "return_cached_tokens": [
+        2346,
+        2346,
+        2375
+      ],
+      "return_evaluated_tokens": [
+        24,
+        24,
+        23
+      ],
+      "correct": 6,
+      "max_stored_mib": 809.515,
+      "max_stored_prompts": 2,
+      "oldest_evictions": 0,
+      "peak_anon_mib": 1975.9,
+      "min_available_gib": 37.426,
+      "peak_cpu_c": 72.6
+    },
+    {
+      "run": "mid-1",
+      "cache_mib": 1024,
+      "fresh_s": [
+        20.336,
+        20.152,
+        20.152
+      ],
+      "return_s": [
+        0.409,
+        21.272,
+        22.673
+      ],
+      "return_cached_tokens": [
+        2346,
+        13,
+        13
+      ],
+      "return_evaluated_tokens": [
+        24,
+        2357,
+        2385
+      ],
+      "correct": 6,
+      "max_stored_mib": 809.515,
+      "max_stored_prompts": 2,
+      "oldest_evictions": 2,
+      "peak_anon_mib": 1530.7,
+      "min_available_gib": 38.47,
+      "peak_cpu_c": 71.4
+    },
+    {
+      "run": "mid-2",
+      "cache_mib": 1024,
+      "fresh_s": [
+        20.331,
+        20.155,
+        20.178
+      ],
+      "return_s": [
+        0.406,
+        21.281,
+        22.656
+      ],
+      "return_cached_tokens": [
+        2346,
+        13,
+        13
+      ],
+      "return_evaluated_tokens": [
+        24,
+        2357,
+        2385
+      ],
+      "correct": 6,
+      "max_stored_mib": 809.515,
+      "max_stored_prompts": 2,
+      "oldest_evictions": 2,
+      "peak_anon_mib": 1529.0,
+      "min_available_gib": 38.464,
+      "peak_cpu_c": 70.6
+    },
+    {
+      "run": "small-1",
+      "cache_mib": 512,
+      "fresh_s": [
+        20.42,
+        20.278,
+        20.249
+      ],
+      "return_s": [
+        21.348,
+        21.383,
+        22.828
+      ],
+      "return_cached_tokens": [
+        13,
+        13,
+        13
+      ],
+      "return_evaluated_tokens": [
+        2357,
+        2357,
+        2385
+      ],
+      "correct": 6,
+      "max_stored_mib": 373.565,
+      "max_stored_prompts": 1,
+      "oldest_evictions": 4,
+      "peak_anon_mib": 1096.9,
+      "min_available_gib": 38.367,
+      "peak_cpu_c": 72.6
+    },
+    {
+      "run": "small-2",
+      "cache_mib": 512,
+      "fresh_s": [
+        20.365,
+        20.533,
+        20.208
+      ],
+      "return_s": [
+        21.396,
+        21.287,
+        22.675
+      ],
+      "return_cached_tokens": [
+        13,
+        13,
+        13
+      ],
+      "return_evaluated_tokens": [
+        2357,
+        2357,
+        2385
+      ],
+      "correct": 6,
+      "max_stored_mib": 373.565,
+      "max_stored_prompts": 1,
+      "oldest_evictions": 4,
+      "peak_anon_mib": 1098.0,
+      "min_available_gib": 38.816,
+      "peak_cpu_c": 70.6
+    }
+  ],
+  "by_budget": [
+    {
+      "cache_mib": 512,
+      "starts": 2,
+      "requests_correct": 12,
+      "median_fresh_s": 20.322,
+      "median_return_s": 21.389,
+      "return_range_s": [
+        21.287,
+        22.828
+      ],
+      "full_document_hits": 0,
+      "revisits": 6,
+      "peak_stored_mib": 373.565,
+      "median_peak_anon_mib": 1097.5,
+      "peak_anon_mib_by_start": [
+        1096.9,
+        1098.0
+      ],
+      "oldest_evictions_by_start": [
+        4,
+        4
+      ]
+    },
+    {
+      "cache_mib": 1024,
+      "starts": 2,
+      "requests_correct": 12,
+      "median_fresh_s": 20.166,
+      "median_return_s": 21.276,
+      "return_range_s": [
+        0.406,
+        22.673
+      ],
+      "full_document_hits": 2,
+      "revisits": 6,
+      "peak_stored_mib": 809.515,
+      "median_peak_anon_mib": 1529.8,
+      "peak_anon_mib_by_start": [
+        1530.7,
+        1529.0
+      ],
+      "oldest_evictions_by_start": [
+        2,
+        2
+      ]
+    },
+    {
+      "cache_mib": 1536,
+      "starts": 2,
+      "requests_correct": 12,
+      "median_fresh_s": 20.388,
+      "median_return_s": 0.41,
+      "return_range_s": [
+        0.395,
+        0.419
+      ],
+      "full_document_hits": 6,
+      "revisits": 6,
+      "peak_stored_mib": 809.515,
+      "median_peak_anon_mib": 1881.0,
+      "peak_anon_mib_by_start": [
+        1786.1,
+        1975.9
+      ],
+      "oldest_evictions_by_start": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@ On this A16 a fresh natural-language chat generated **31.5 tokens/s**. Repeating
 
 On the same laptop, a separate research build uses the Hexagon NPU to read the prompt and the CPU to write the reply. A 6,997-token document reached its first answer token in **46.5 seconds**, compared with **62.8 seconds** on the daily CPU setup. The hybrid build generated ordinary chat at **30.5 tokens/s**. [Accelerator measurements and setup](accelerators/RESULTS.md)
 
+[Shareable configuration with exact model files, hashes, runtime settings and benchmark methods](TESTED-CONFIGURATION.md)
+
 ## Use the installed model
 
 Open **Local Qwen Chat** from the application launcher, or visit [local chat](http://127.0.0.1:8080/) while the service is running. The launcher starts the service on demand after a reboot. A system authentication prompt can appear when starting it. The first model load takes additional time. Closing the browser leaves the model available to other local apps.

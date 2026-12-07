@@ -14,9 +14,11 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 
 | Workload | Best measured configuration | Result on this laptop |
 |---|---|---|
-| Everyday chat and first-time code edits | CPU, `UD-IQ4_XS`, n-gram K=8 | 34.86 tokens/s in chat and 34.69 on the first edit. Median minimum available RAM was 6.24 GiB. |
+| Everyday chat | CPU, `UD-IQ4_XS`, n-gram K=8 | 34.86 tokens/s in chat and 34.69 on the first edit. Median minimum available RAM was 6.24 GiB. |
 | Repeating a similar code edit | CPU, `UD-Q4_K_XL`, n-gram K=8 | 60.42 tokens/s on repeated edits and 31.81 on the first edit. This is the installer's CPU profile. |
 | Reading a new long document | `UD-Q4_K_XL`, wide Hexagon NPU placement for the prompt, CPU generation, K=8, `--cache-ram 512` | First visible answer on a 7k-token input in 40.99 s and 41.24 s in two sessions. Ordinary chat was about 28.7 tokens/s. |
+
+**For a first code edit on Q4_K_XL**, the updated external Q8_0 MTP head on llama.cpp b13056 produced the same 128 tokens in **5.67 s**, versus **6.10 s** with K=8. K=8 led on repeated edits at **59.84 tokens/s** versus **37.08** with MTP. These are medians across three server starts. [Q4_K_XL results](accelerators/mtp-dec07/Q4-RESULTS.md) · [IQ4_XS comparison plan](accelerators/mtp-dec07/IQ4-PLAN.md)
 
 **For follow-up questions, keep the document in the same chat.** In a separate CPU-only IQ4_XS test using ordinary `mmap` and a 512 MiB prompt-cache budget, a new question about a 7k-token document took **0.41 s** to start answering with caching enabled and **68.31 s** with it disabled (one paired trial). At 2k tokens, the three-trial medians were **0.40 s** and **18.49 s**. Editing near the beginning made the CPU reread almost the whole document. [Document reuse and chat-switch measurements](accelerators/RESEARCH-LEADS.md#reusing-a-document-in-chat)
 

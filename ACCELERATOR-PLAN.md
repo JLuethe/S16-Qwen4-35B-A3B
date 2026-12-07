@@ -2,6 +2,8 @@
 
 **Question.** On the 48 GB Zenbook A16 UX3607OA, can Hexagon shorten the wait for the first answer token from Qwen4-35B-A3B? Can Adreno improve that further, or offer a better alternative for some workloads? Use the existing UD-Q4_K_XL quantization and keep its 10.73 GiB lookup file resident. Chat downtime is acceptable. Run one full model at a time.
 
+For the December 7 weight refresh, llama.cpp b13056 and speculative decoding experiments, see the [updated CPU, MTP and accelerator test plan](accelerators/DEC07-MTP-PLAN.md).
+
 ## Starting evidence
 
 - The CPU build processes the 214-token benchmark prompt at 108.6 tokens/s. A fresh natural-language answer generated 31.5 tokens/s. A 7,189-token retrieval request took 63.7 seconds end to end. Kobo Lab reports 184.38 input tokens/s with asynchronous Q8_0 projections on Hexagon and 32.06 output tokens/s. Its prompt and build differ from ours. Treat those numbers as reference points. [Local results](RESULTS.md) · [Author's Qwen4 recipe](https://kareemai.com/en/lab/qwen4-35b-a3b.html)

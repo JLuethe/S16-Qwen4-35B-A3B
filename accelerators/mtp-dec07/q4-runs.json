@@ -25,7 +25,13 @@
       "storage_read_bytes": 760143872,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b12973",
@@ -52,7 +58,13 @@
       "storage_read_bytes": 482279424,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b12973",
@@ -79,7 +91,13 @@
       "storage_read_bytes": 0,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b12973",
@@ -106,7 +124,13 @@
       "storage_read_bytes": 0,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b13056",
@@ -133,7 +157,13 @@
       "storage_read_bytes": 316493824,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b13056",
@@ -160,7 +190,13 @@
       "storage_read_bytes": 0,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b13056",
@@ -187,7 +223,13 @@
       "storage_read_bytes": 0,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     },
     {
       "runtime": "b13056",
@@ -214,7 +256,13 @@
       "storage_read_bytes": 0,
       "python_cases_passed": 3,
       "recall_correct": true,
-      "exact_total": 12
+      "exact_total": 12,
+      "fixed_token_sha256_in_order": [
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0",
+        "87629db01424ddbda4a0c088970a82bad68aeb0a975aed1ea1b3aac82badcea0"
+      ]
     }
   ],
   "edits": [

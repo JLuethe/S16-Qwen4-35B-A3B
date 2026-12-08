@@ -1,0 +1,160 @@
+{
+  "cpu": {
+    "weight_upload_us": 31.614,
+    "first_us": 54.061,
+    "warm": {
+      "input_us": {
+        "median": 0.104,
+        "p95": 0.105
+      },
+      "compute_sync_us": {
+        "median": 33.906,
+        "p95": 37.865
+      },
+      "read_us": {
+        "median": 0.208,
+        "p95": 0.261
+      },
+      "total_us": {
+        "median": 34.218,
+        "p95": 38.177
+      }
+    }
+  },
+  "trace": {
+    "weight_upload_us": 128.489,
+    "first_us": 1170.46,
+    "warm": {}
+  },
+  "htp": {
+    "weight_upload_us": 131.718,
+    "first_us": 1088.33,
+    "warm": {
+      "input_us": {
+        "median": 0.156,
+        "p95": 0.157
+      },
+      "compute_sync_us": {
+        "median": 179.6085,
+        "p95": 195.519
+      },
+      "read_us": {
+        "median": 0.469,
+        "p95": 0.573
+      },
+      "total_us": {
+        "median": 180.2335,
+        "p95": 196.092
+      }
+    }
+  },
+  "dsp_us": [
+    34,
+    25,
+    24,
+    24
+  ],
+  "checks": [
+    {
+      "expert": 0,
+      "sign": 1,
+      "cpu_vs_reference": {
+        "relative_rms": 0.0038043956955656683,
+        "max_absolute": 0.00721362978210896,
+        "max_relative_to_peak": 0.00590018507384082
+      },
+      "htp_vs_reference": {
+        "relative_rms": 0.0038635246975026877,
+        "max_absolute": 0.005675919354052844,
+        "max_relative_to_peak": 0.004642458188825441
+      },
+      "htp_vs_cpu": {
+        "relative_rms": 0.0051013032432006165,
+        "max_absolute": 0.012889549136161804,
+        "max_relative_to_peak": 0.010546105952274707
+      }
+    },
+    {
+      "expert": 127,
+      "sign": 1,
+      "cpu_vs_reference": {
+        "relative_rms": 0.003926307229050685,
+        "max_absolute": 0.004397341050397463,
+        "max_relative_to_peak": 0.0030858448421317115
+      },
+      "htp_vs_reference": {
+        "relative_rms": 0.003814528701185135,
+        "max_absolute": 0.00517987087474614,
+        "max_relative_to_peak": 0.0036349870611693583
+      },
+      "htp_vs_cpu": {
+        "relative_rms": 0.0051990689906250085,
+        "max_absolute": 0.006444059312343597,
+        "max_relative_to_peak": 0.004520500505096119
+      }
+    },
+    {
+      "expert": 0,
+      "sign": -1,
+      "cpu_vs_reference": {
+        "relative_rms": 0.0038043956955656683,
+        "max_absolute": 0.00721362978210896,
+        "max_relative_to_peak": 0.00590018507384082
+      },
+      "htp_vs_reference": {
+        "relative_rms": 0.0038635246975026877,
+        "max_absolute": 0.005675919354052844,
+        "max_relative_to_peak": 0.004642458188825441
+      },
+      "htp_vs_cpu": {
+        "relative_rms": 0.0051013032432006165,
+        "max_absolute": 0.012889549136161804,
+        "max_relative_to_peak": 0.010546105952274707
+      }
+    },
+    {
+      "expert": 127,
+      "sign": -1,
+      "cpu_vs_reference": {
+        "relative_rms": 0.003926307229050685,
+        "max_absolute": 0.004397341050397463,
+        "max_relative_to_peak": 0.0030858448421317115
+      },
+      "htp_vs_reference": {
+        "relative_rms": 0.003814528701185135,
+        "max_absolute": 0.00517987087474614,
+        "max_relative_to_peak": 0.0036349870611693583
+      },
+      "htp_vs_cpu": {
+        "relative_rms": 0.0051990689906250085,
+        "max_absolute": 0.006444059312343597,
+        "max_relative_to_peak": 0.004520500505096119
+      }
+    }
+  ],
+  "passed": true,
+  "model": "Qwen4-35B-A3B UD-IQ4_XS",
+  "weight": "blk.0.ffn_down_exps.weight",
+  "weight_type": "Q4_K",
+  "dimensions": [
+    512,
+    2048
+  ],
+  "expert_bank_ids": [
+    0,
+    127
+  ],
+  "active_experts_per_call": 1,
+  "host_threads": 1,
+  "host_allowed_cpus": "0-3",
+  "host_quota": "50%",
+  "warm_samples": 96,
+  "warmup_calls": 8,
+  "upload_bytes": 1179648,
+  "dispatch": [
+    "ggml-hex: HTP0 profile-op MUL_MAT_ID|real_down_experts x input_row x expert_index -> expert_output|512:2048:2:1 x 512:1 x 1:1 -> 2048:1|q4_K x f32 x i32 -> f32|144:288:589824:1179648 x 4:2048 x 4:4 -> 4:8192|hvx-tiled nhvx 8 vtcm 1363968|usec 34 cycles 73943 start 2068298492 mhz 2174.8",
+    "ggml-hex: HTP0 profile-op MUL_MAT_ID|real_down_experts x input_row x expert_index -> expert_output|512:2048:2:1 x 512:1 x 1:1 -> 2048:1|q4_K x f32 x i32 -> f32|144:288:589824:1179648 x 4:2048 x 4:4 -> 4:8192|hvx-tiled nhvx 8 vtcm 1363968|usec 25 cycles 54533 start 2068713924 mhz 2181.3",
+    "ggml-hex: HTP0 profile-op MUL_MAT_ID|real_down_experts x input_row x expert_index -> expert_output|512:2048:2:1 x 512:1 x 1:1 -> 2048:1|q4_K x f32 x i32 -> f32|144:288:589824:1179648 x 4:2048 x 4:4 -> 4:8192|hvx-tiled nhvx 8 vtcm 1363968|usec 24 cycles 53129 start 2069097162 mhz 2213.7",
+    "ggml-hex: HTP0 profile-op MUL_MAT_ID|real_down_experts x input_row x expert_index -> expert_output|512:2048:2:1 x 512:1 x 1:1 -> 2048:1|q4_K x f32 x i32 -> f32|144:288:589824:1179648 x 4:2048 x 4:4 -> 4:8192|hvx-tiled nhvx 8 vtcm 1363968|usec 24 cycles 50790 start 2069485097 mhz 2116.2"
+  ]
+}

@@ -18,6 +18,8 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 | Repeating a similar code edit | CPU, `UD-Q4_K_XL`, n-gram K=8 | 60.42 tokens/s on repeated edits and 31.81 on the first edit. This is the installer's CPU profile. |
 | Reading a new long document | `UD-Q4_K_XL`, wide Hexagon NPU placement for the prompt, CPU generation, K=8, `--cache-ram 512` | First visible answer on a 7k-token input in 40.99 s and 41.24 s in two sessions. Ordinary chat was about 28.7 tokens/s. |
 
+**Single-token expert decoding.** One real Qwen `Q4_K` down projection took **34.22 µs on one CPU thread** and **180.23 µs on Hexagon** from host input to readable output (warm medians, 96 calls each). The v81 DSP traced 24–25 µs inside the warm kernel. The installed backend accepted the down projection and declined the `IQ4_XS` gate and up projections. Keep individual projections on the CPU for now. Batched experts and full-model decode speed remain open questions. [Expert benchmark and DSP trace](accelerators/EXPERT-WORKDAY-RESULTS.md)
+
 **DFlash2 for coding.** In a separate IQ4_XS CPU comparison, K=8 delivered 34.36 tokens/s on fresh chat and 57.24 on repeated edits. DFlash2 depth 3 was the only configuration to pass all three coding tasks. It preserved whitespace trimming on a two-file change in all three rounds. K=8 finished the other two tasks faster. The report also covers the 39.47 GiB Q5 target and fresh versus cached answers on a 32,251-token document. [DFlash2 benchmark results](accelerators/DFLASH2-RESULTS.md)
 
 On everyday **IQ4_XS**, matched b13056 CPU tests across three launches per mode measured **34.57 tokens/s** in fresh chat with K=8 and **19.08** with updated MTP. MTP generated a first edit faster (38.51 versus 34.42 tokens/s), but saved only **0.26 s** end to end on the identical 128-token output. K=8 led on repeated edits at **57.29** versus **38.18 tokens/s**. [IQ4_XS measurements and correctness checks](accelerators/mtp-dec07/IQ4-RESULTS.md)
@@ -62,6 +64,8 @@ The driver's advertised core clock is a ceiling. Profile, temperature and worklo
 
 - [Benchmark results and hardware](RESULTS.md)
 - [Hexagon NPU and Adreno GPU measurements](accelerators/RESULTS.md) · [Device setup](accelerators/BRINGUP.md) · [Research plan](ACCELERATOR-PLAN.md)
+- [Three-turn coding with K=8](accelerators/MULTITURN-PARSER-RESULTS.md) · [Repair retries and repository context selection](accelerators/REPAIR-CONTEXT-RESULTS.md)
+- [CPU matrix and packed-kernel timings](accelerators/MATRIX-DECODE-RESULTS.md) · [Recurrent-state profiling](accelerators/CPU-DECODE-RESULTS.md)
 - [Original experimental plan and published Snapdragon comparisons](PLAN.md)
 - [Pinned quantized model](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c) and [pinned runtime](https://github.com/ggml-org/llama.cpp/tree/59b716523f1ba73be12a9f0f51eb4c072b7fa523)
 
@@ -94,5 +98,5 @@ If a tuned binary reports an illegal instruction on different hardware, build `s
 
 - **Abdelkareem Elkhateb (Kobo, @Elkhatebai)** published Snapdragon X2 benchmarks that guided our experiments and wrote the llama.cpp patch we used to process prompts on Hexagon and generate replies on the CPU. [A16 research thread](https://x.com/Elkhatebai/status/2128539409633120451) · [CPU/NPU handoff patch](https://github.com/abdelkareemkobo/llama.cpp/commit/86721d24c32a692dd0d7b4f1edb91f9370604180)
 - **Nicola Nicodemo (n1c0la84 on GitHub)** wrote the FastRPC Queue Monitor patch we adapted to get the Zenbook’s compute DSP responding to inference requests. [Queue Monitor patch](https://github.com/n1c0la84/book4-edge-linux/blob/878290d9a17dbae0bc755d48a04c6f8c745f7e92/tools/npu/fastrpc-patches/0003-dspqueue-add-Queue-Monitor-support-for-newer-CDSP-fi.patch)
-- **The Qwen team (@Alibaba_Qwen)** released Qwen4-35B-A3B. **Unsloth (@UnslothAI)** published the `UD-Q4_K_XL` GGUF files used in every full-model benchmark here. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Exact Unsloth files](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q4_K_XL)
+- **The Qwen team (@Alibaba_Qwen)** released Qwen4-35B-A3B. **Unsloth (@UnslothAI)** published the GGUF files used in these benchmarks. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Exact Unsloth files](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q4_K_XL)
 - **JR Cook (@jrcookofficial)** shared field notes on Qwen’s tool calling and coding performance in his own laptop setup. His observations were part of our background research. [JR’s first impressions](https://x.com/jrcookofficial/status/2128721380845953316)

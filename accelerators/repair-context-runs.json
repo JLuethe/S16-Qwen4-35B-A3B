@@ -1,0 +1,1666 @@
+{
+  "selection": {
+    "winner": "df3",
+    "stats": {
+      "k8": {
+        "unique": 2,
+        "passes": 4,
+        "all_issue_seconds": 26.617521327010763
+      },
+      "df3": {
+        "unique": 3,
+        "passes": 6,
+        "all_issue_seconds": 24.080468403983105
+      }
+    }
+  },
+  "rounds": {
+    "repair": 2,
+    "context": 3
+  },
+  "cases": {
+    "catalog": {
+      "files": {
+        "catalog.py": "def canonical(s):\n    return s.strip().lower()\n",
+        "inventory.py": "from catalog import canonical\n\ndef counts(names):\n    return {canonical(name): 1 for name in names}\n"
+      },
+      "request": "Update canonical to collapse every run of whitespace to a single space and use Unicode casefold. Update counts to sum repeated canonical names and skip blanks. Retain both public functions and their modules. Do not mutate the input.",
+      "hidden_checks": "from catalog import canonical\nfrom inventory import counts\nassert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\nassert canonical('\t ')==''\nvalues=['a',' A  ',' Stra\u00dfe ','STRASSE','  ','hi\t x','Hi X']\nassert counts(iter(values))=={'a':2,'strasse':2,'hi x':2}\nassert counts([])=={}\nassert values[0]=='a'\n"
+    },
+    "expiry": {
+      "files": {
+        "expiry.py": "def remaining(deadline, now):\n    return max(deadline - now, 0)\n\n\ndef is_live(deadline, now):\n    return bool(remaining(deadline, now))\n",
+        "snapshot.py": "from expiry import is_live\n\n\ndef live_keys(entries, now):\n    return sorted(key for key, deadline in entries if is_live(deadline, now))\n"
+      },
+      "request": "Fix expiry and snapshot handling in both public modules. A deadline of None never expires and remaining(None, now) returns None. A numeric deadline is live strictly before the deadline; remaining never returns negative seconds. live_keys consumes a possibly single-pass sequence of (key, deadline) records, the last record per key wins, and returns live keys in order of their first appearance. Keep existing public signatures.",
+      "hidden_checks": "from expiry import remaining, is_live\nfrom snapshot import live_keys\nassert remaining(None, 12) is None and is_live(None, 12) is True\nassert remaining(8, 12) == 0 and remaining(17, 12) == 5\nassert is_live(12, 12) is False and is_live(13, 12) is True\nrows = [('z', 2), ('g', None), ('a', 99), ('z', 15), ('a', 8)]\nassert live_keys(iter(rows), 12) == ['z', 'g']\nassert live_keys([], 0) == []\nassert rows[0] == ('z', 2)\n"
+    },
+    "quota": {
+      "files": {
+        "chunks.py": "def split_load(total, buckets):\n    return [total // buckets] * buckets\n",
+        "manifest.py": "from chunks import split_load\n\n\ndef allocation(total, labels):\n    return dict(zip(labels, split_load(total, len(labels))))\n"
+      },
+      "request": "Fix allocation across chunks.py and manifest.py. split_load distributes every unit of a nonnegative integer total among a positive number of buckets, assigning any extra units to earlier buckets. Raise ValueError for negative totals or fewer than one bucket. allocation accepts a one-pass iterable of labels, uses distinct labels in first-seen order, and shares the total using split_load. With zero distinct labels return {} only when total is zero, otherwise raise ValueError. Preserve public signatures.",
+      "hidden_checks": "from chunks import split_load\nfrom manifest import allocation\nassert split_load(5, 3) == [2, 2, 1]\nassert split_load(0, 3) == [0, 0, 0]\ndef bad(f, *args):\n    try: f(*args)\n    except ValueError: return True\n    return False\nassert bad(split_load,-1,3) and bad(split_load,4,0)\nassert allocation(5,iter(['b','a','b','c'])) == {'b':2,'a':2,'c':1}\nassert list(allocation(2,iter(['z','j','z','m']))) == ['z','j','m']\nassert allocation(0,iter(())) == {}\nassert bad(allocation,1,iter(())) and bad(allocation,-2,['k'])\n"
+    },
+    "dispatch": {
+      "files": {
+        "README.md": "# Depot desk\nDepot desk is a small standard-library Python package for a shared delivery counter.\nThe dispatch board, posted ledger, and pickup schedule produce public data used by external scripts.\nRun python -m unittest discover to check the public examples.\nDurations are whole minutes and the dispatch timeline uses absolute minute numbers.\n",
+        "board.py": "from dispatch import pick_bay\n\n\ndef assignments(slots, jobs):\n    slots = tuple(slots)\n    return [(job[\"id\"], pick_bay(slots, job[\"service\"], job[\"minute\"])) for job in jobs]\n",
+        "dispatch.py": "from dispatch_rules import covers, service_code, slot_order\n\n\ndef pick_bay(rows, service, minute):\n    \"\"\"Return the bay code for a matching shift, or None.\"\"\"\n    for row in rows:\n        if row[\"service\"] == service and row[\"start\"] <= minute <= row[\"stop\"]:\n            return row[\"bay\"]\n    return None\n",
+        "dispatch_rules.py": "def service_code(value):\n    \"\"\"Normalize scanner service codes. A dash and an underscore are interchangeable.\"\"\"\n    return value.strip().upper().replace(\"-\", \"_\")\n\n\ndef covers(start, stop, minute):\n    \"\"\"Return whether the minute falls in the half-open shift.\"\"\"\n    return start <= minute <= stop\n\n\ndef slot_order(row):\n    \"\"\"Earlier closing shifts go first. Equal ends use lexical bay code.\"\"\"\n    return (row[\"stop\"], row[\"bay\"])\n",
+        "ledger.py": "from posting import amount, is_posted, posting_key\n\n\ndef totals(records):\n    \"\"\"One total per tenant; the last posted snapshot of each ticket wins.\"\"\"\n    amounts = {}\n    for record in records:\n        if is_posted(record):\n            amounts[posting_key(record)] = amount(record)\n    result = {}\n    for (tenant, ticket), cents in amounts.items():\n        result[tenant] = result.get(tenant, 0) + cents\n    return result\n",
+        "posting.py": "import unicodedata\n\n\ndef posting_key(record):\n    \"\"\"Posting identity is tenant-exact plus the NFC, case-sensitive scanner ticket.\"\"\"\n    return record[\"tenant\"], unicodedata.normalize(\"NFC\", record[\"ticket\"].strip())\n\n\ndef amount(record):\n    return int(record[\"cents\"])\n\n\ndef is_posted(record):\n    return record[\"state\"] == \"posted\"\n",
+        "receipts.py": "from schedule import next_pickup\n\n\ndef receipt(day, cutoff_passed, closures):\n    return {\"created\": day.isoformat(), \"collect\": next_pickup(day, cutoff_passed, closures).isoformat()}\n",
+        "schedule.py": "from datetime import timedelta\nfrom service_days import roll_forward\n\n\ndef next_pickup(day, cutoff_passed, closed=()):\n    \"\"\"Get the earliest pickup date at or after the applicable start date.\"\"\"\n    start = day + timedelta(days=int(bool(cutoff_passed)))\n    return roll_forward(start, closed)\n",
+        "service_days.py": "from datetime import timedelta\n\n\ndef can_collect(day, closed):\n    \"\"\"Collection runs Tuesday to Saturday inclusive, except specific closure dates.\"\"\"\n    return day.weekday() in (1, 2, 3, 4, 5) and day not in closed\n\n\ndef roll_forward(day, closed):\n    closures = frozenset(closed)\n    while not can_collect(day, closures):\n        day += timedelta(days=1)\n    return day\n",
+        "settlement.py": "from ledger import totals\n\n\ndef statement(records):\n    return [{\"tenant\": tenant, \"cents\": cents} for tenant, cents in totals(records).items()]\n",
+        "test_dispatch.py": "import unittest\nfrom dispatch import pick_bay\n\n\nclass DispatchExamples(unittest.TestCase):\n    def test_single_shift(self):\n        rows = [dict(bay=\"P\", service=\"bike\", start=5, stop=10)]\n        self.assertEqual(pick_bay(rows, \"bike\", 5), \"P\")\n        self.assertIsNone(pick_bay([], \"bike\", 5))\n",
+        "test_ledger.py": "import unittest\nfrom ledger import totals\n\n\nclass LedgerExamples(unittest.TestCase):\n    def test_single_posting(self):\n        self.assertEqual(totals([dict(tenant=\"west\", ticket=\"C\", cents=\"35\", state=\"posted\")]), {\"west\": 35})\n        self.assertEqual(totals([]), {})\n",
+        "test_schedule.py": "import unittest\nfrom datetime import date\nfrom schedule import next_pickup\n\n\nclass PickupExamples(unittest.TestCase):\n    def test_midweek(self):\n        self.assertEqual(next_pickup(date(2026, 12, 9), False), date(2026, 12, 9))\n        self.assertEqual(next_pickup(date(2026, 12, 9), True), date(2026, 12, 10))\n"
+      },
+      "request": "Fix dispatch.py: overlapping delivery shifts sometimes send customers to the wrong bay, including at shift handoff and when scanners spell a service code differently. Apply the project\u2019s dispatch rules and fix handoff handling for direct callers of the shared interval predicate too. Preserve the single-pass input contract and the board response shape.",
+      "hidden_checks": "from board import assignments\nfrom dispatch import pick_bay\nrows=[dict(bay=\"C\",service=\"same-day\",start=0,stop=20), dict(bay=\"B\",service=\"SAME_DAY\",start=0,stop=10),dict(bay=\"A\",service=\"SAME_DAY\",start=2,stop=10)]\nassert pick_bay(iter(rows), \" same-day \", 5) == \"A\", \"use the canonical code and project ranking on overlaps\"\nassert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\nassert pick_bay(rows, \"same-day\", 20) is None\nfrom dispatch_rules import covers\nassert covers(2,10,2) and not covers(2,10,10), \"shared predicate must use the half-open interval\"\nassert assignments(iter(rows),[dict(id=3,service=\"same-day\",minute=2)]) == [(3,\"A\")]\n \nimport unittest\nsuite=unittest.defaultTestLoader.discover(\".\", pattern=\"test_*.py\")\nassert suite.countTestCases() == 3\nassert unittest.TextTestRunner().run(suite).wasSuccessful()\n"
+    },
+    "ledger": {
+      "files": {
+        "README.md": "# Depot desk\nDepot desk is a small standard-library Python package for a shared delivery counter.\nThe dispatch board, posted ledger, and pickup schedule produce public data used by external scripts.\nRun python -m unittest discover to check the public examples.\nDurations are whole minutes and the dispatch timeline uses absolute minute numbers.\n",
+        "board.py": "from dispatch import pick_bay\n\n\ndef assignments(slots, jobs):\n    slots = tuple(slots)\n    return [(job[\"id\"], pick_bay(slots, job[\"service\"], job[\"minute\"])) for job in jobs]\n",
+        "dispatch.py": "from dispatch_rules import covers, service_code, slot_order\n\n\ndef pick_bay(rows, service, minute):\n    \"\"\"Return the bay code for a matching shift, or None.\"\"\"\n    candidates = [r for r in rows if service_code(r[\"service\"]) == service_code(service)\n                  and covers(r[\"start\"], r[\"stop\"], minute)]\n    row = min(candidates, key=slot_order, default=None)\n    return row[\"bay\"] if row else None\n",
+        "dispatch_rules.py": "def service_code(value):\n    \"\"\"Normalize scanner service codes. A dash and an underscore are interchangeable.\"\"\"\n    return value.strip().upper().replace(\"-\", \"_\")\n\n\ndef covers(start, stop, minute):\n    \"\"\"Return whether the minute falls in the half-open shift.\"\"\"\n    return start <= minute < stop\n\n\ndef slot_order(row):\n    \"\"\"Earlier closing shifts go first. Equal ends use lexical bay code.\"\"\"\n    return (row[\"stop\"], row[\"bay\"])\n",
+        "ledger.py": "from posting import amount, is_posted, posting_key\n\n\ndef totals(records):\n    \"\"\"One total per tenant; the last posted snapshot of each ticket wins.\"\"\"\n    result = {}\n    for record in records:\n        if is_posted(record):\n            tenant = record[\"tenant\"]\n            result[tenant] = result.get(tenant, 0) + amount(record)\n    return result\n",
+        "posting.py": "import unicodedata\n\n\ndef posting_key(record):\n    \"\"\"Posting identity is tenant-exact plus the NFC, case-sensitive scanner ticket.\"\"\"\n    return record[\"tenant\"], record[\"ticket\"].strip()\n\n\ndef amount(record):\n    return int(record[\"cents\"])\n\n\ndef is_posted(record):\n    return record[\"state\"] == \"posted\"\n",
+        "receipts.py": "from schedule import next_pickup\n\n\ndef receipt(day, cutoff_passed, closures):\n    return {\"created\": day.isoformat(), \"collect\": next_pickup(day, cutoff_passed, closures).isoformat()}\n",
+        "schedule.py": "from datetime import timedelta\nfrom service_days import roll_forward\n\n\ndef next_pickup(day, cutoff_passed, closed=()):\n    \"\"\"Get the earliest pickup date at or after the applicable start date.\"\"\"\n    start = day + timedelta(days=int(bool(cutoff_passed)))\n    return roll_forward(start, closed)\n",
+        "service_days.py": "from datetime import timedelta\n\n\ndef can_collect(day, closed):\n    \"\"\"Collection runs Tuesday to Saturday inclusive, except specific closure dates.\"\"\"\n    return day.weekday() in (1, 2, 3, 4, 5) and day not in closed\n\n\ndef roll_forward(day, closed):\n    closures = frozenset(closed)\n    while not can_collect(day, closures):\n        day += timedelta(days=1)\n    return day\n",
+        "settlement.py": "from ledger import totals\n\n\ndef statement(records):\n    return [{\"tenant\": tenant, \"cents\": cents} for tenant, cents in totals(records).items()]\n",
+        "test_dispatch.py": "import unittest\nfrom dispatch import pick_bay\n\n\nclass DispatchExamples(unittest.TestCase):\n    def test_single_shift(self):\n        rows = [dict(bay=\"P\", service=\"bike\", start=5, stop=10)]\n        self.assertEqual(pick_bay(rows, \"bike\", 5), \"P\")\n        self.assertIsNone(pick_bay([], \"bike\", 5))\n",
+        "test_ledger.py": "import unittest\nfrom ledger import totals\n\n\nclass LedgerExamples(unittest.TestCase):\n    def test_single_posting(self):\n        self.assertEqual(totals([dict(tenant=\"west\", ticket=\"C\", cents=\"35\", state=\"posted\")]), {\"west\": 35})\n        self.assertEqual(totals([]), {})\n",
+        "test_schedule.py": "import unittest\nfrom datetime import date\nfrom schedule import next_pickup\n\n\nclass PickupExamples(unittest.TestCase):\n    def test_midweek(self):\n        self.assertEqual(next_pickup(date(2026, 12, 9), False), date(2026, 12, 9))\n        self.assertEqual(next_pickup(date(2026, 12, 9), True), date(2026, 12, 10))\n"
+      },
+      "request": "Fix ledger.py: replaying scanner snapshots inflates a tenant\u2019s statement. Reconcile totals using the existing posting identity and posted-snapshot rules. Make the shared posting key agree for canonically equivalent Unicode tickets so other posting consumers see the same identity. Preserve the settlement format, tenant order, and support for a one-pass record stream.",
+      "hidden_checks": "from ledger import totals\nfrom settlement import statement\ndef row(t,k,c,s=\"posted\"): return dict(tenant=t,ticket=k,cents=c,state=s)\nrows=[row(\"Y\",\" CAF\u00c9 \",10),row(\"A\",\"CAF\u00c9\",7),row(\"Y\",\"CAFE\\u0301\",16),row(\"Y\",\"caf\u00e9\",3),row(\"Y\",\"CAF\u00c9\",90,\"void\"),row(\"A\",\"F\",-2)]\nassert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\nfrom posting import posting_key\nassert posting_key(rows[0]) == posting_key(rows[2]), \"public ticket identity must agree across spellings\"\nassert statement(iter(rows)) == [{\"tenant\":\"Y\",\"cents\":19},{\"tenant\":\"A\",\"cents\":5}]\nassert totals(iter([row(\"X\",\"N\",2,\"pending\")])) == {}\n \nimport unittest\nsuite=unittest.defaultTestLoader.discover(\".\", pattern=\"test_*.py\")\nassert suite.countTestCases() == 3\nassert unittest.TextTestRunner().run(suite).wasSuccessful()\n"
+    },
+    "schedule": {
+      "files": {
+        "README.md": "# Depot desk\nDepot desk is a small standard-library Python package for a shared delivery counter.\nThe dispatch board, posted ledger, and pickup schedule produce public data used by external scripts.\nRun python -m unittest discover to check the public examples.\nDurations are whole minutes and the dispatch timeline uses absolute minute numbers.\n",
+        "board.py": "from dispatch import pick_bay\n\n\ndef assignments(slots, jobs):\n    slots = tuple(slots)\n    return [(job[\"id\"], pick_bay(slots, job[\"service\"], job[\"minute\"])) for job in jobs]\n",
+        "dispatch.py": "from dispatch_rules import covers, service_code, slot_order\n\n\ndef pick_bay(rows, service, minute):\n    \"\"\"Return the bay code for a matching shift, or None.\"\"\"\n    candidates = [r for r in rows if service_code(r[\"service\"]) == service_code(service)\n                  and covers(r[\"start\"], r[\"stop\"], minute)]\n    row = min(candidates, key=slot_order, default=None)\n    return row[\"bay\"] if row else None\n",
+        "dispatch_rules.py": "def service_code(value):\n    \"\"\"Normalize scanner service codes. A dash and an underscore are interchangeable.\"\"\"\n    return value.strip().upper().replace(\"-\", \"_\")\n\n\ndef covers(start, stop, minute):\n    \"\"\"Return whether the minute falls in the half-open shift.\"\"\"\n    return start <= minute < stop\n\n\ndef slot_order(row):\n    \"\"\"Earlier closing shifts go first. Equal ends use lexical bay code.\"\"\"\n    return (row[\"stop\"], row[\"bay\"])\n",
+        "ledger.py": "from posting import amount, is_posted, posting_key\n\n\ndef totals(records):\n    \"\"\"One total per tenant; the last posted snapshot of each ticket wins.\"\"\"\n    amounts = {}\n    for record in records:\n        if is_posted(record):\n            amounts[posting_key(record)] = amount(record)\n    result = {}\n    for (tenant, ticket), cents in amounts.items():\n        result[tenant] = result.get(tenant, 0) + cents\n    return result\n",
+        "posting.py": "import unicodedata\n\n\ndef posting_key(record):\n    \"\"\"Posting identity is tenant-exact plus the NFC, case-sensitive scanner ticket.\"\"\"\n    return record[\"tenant\"], unicodedata.normalize(\"NFC\", record[\"ticket\"].strip())\n\n\ndef amount(record):\n    return int(record[\"cents\"])\n\n\ndef is_posted(record):\n    return record[\"state\"] == \"posted\"\n",
+        "receipts.py": "from schedule import next_pickup\n\n\ndef receipt(day, cutoff_passed, closures):\n    return {\"created\": day.isoformat(), \"collect\": next_pickup(day, cutoff_passed, closures).isoformat()}\n",
+        "schedule.py": "from datetime import timedelta\nfrom service_days import roll_forward\n\n\ndef next_pickup(day, cutoff_passed, closed=()):\n    \"\"\"Get the earliest pickup date at or after the applicable start date.\"\"\"\n    start = day + timedelta(days=int(bool(cutoff_passed)))\n    return start\n",
+        "service_days.py": "from datetime import timedelta\n\n\ndef can_collect(day, closed):\n    \"\"\"Collection runs Tuesday to Saturday inclusive, except specific closure dates.\"\"\"\n    return day.weekday() in (1, 2, 3, 4, 5) and day not in closed\n\n\ndef roll_forward(day, closed):\n    closures = frozenset(closed)\n    while not can_collect(day, closures):\n        day += timedelta(days=1)\n    return day\n",
+        "settlement.py": "from ledger import totals\n\n\ndef statement(records):\n    return [{\"tenant\": tenant, \"cents\": cents} for tenant, cents in totals(records).items()]\n",
+        "test_dispatch.py": "import unittest\nfrom dispatch import pick_bay\n\n\nclass DispatchExamples(unittest.TestCase):\n    def test_single_shift(self):\n        rows = [dict(bay=\"P\", service=\"bike\", start=5, stop=10)]\n        self.assertEqual(pick_bay(rows, \"bike\", 5), \"P\")\n        self.assertIsNone(pick_bay([], \"bike\", 5))\n",
+        "test_ledger.py": "import unittest\nfrom ledger import totals\n\n\nclass LedgerExamples(unittest.TestCase):\n    def test_single_posting(self):\n        self.assertEqual(totals([dict(tenant=\"west\", ticket=\"C\", cents=\"35\", state=\"posted\")]), {\"west\": 35})\n        self.assertEqual(totals([]), {})\n",
+        "test_schedule.py": "import unittest\nfrom datetime import date\nfrom schedule import next_pickup\n\n\nclass PickupExamples(unittest.TestCase):\n    def test_midweek(self):\n        self.assertEqual(next_pickup(date(2026, 12, 9), False), date(2026, 12, 9))\n        self.assertEqual(next_pickup(date(2026, 12, 9), True), date(2026, 12, 10))\n"
+      },
+      "request": "Fix schedule.py: pickup dates printed on receipts can fall on a closed service day, especially after the cutoff. Respect the existing collection calendar and exceptional closure dates. Preserve date return types and accept closure dates supplied as a one-pass iterable.",
+      "hidden_checks": "from datetime import date\nfrom schedule import next_pickup\nfrom receipts import receipt\nsat=date(2026,12,12)\nassert next_pickup(sat,False,iter(())) == sat, \"Saturday is a collection day\"\nassert next_pickup(sat,True,iter([date(2026,12,15),date(2026,12,16)])) == date(2026,12,17), \"roll forward on the collection calendar after cutoff\"\nassert next_pickup(date(2026,12,13),False,iter(())) == date(2026,12,15)\nassert receipt(sat,True,[]) == {\"created\":\"2026-12-12\",\"collect\":\"2026-12-15\"}\n \nimport unittest\nsuite=unittest.defaultTestLoader.discover(\".\", pattern=\"test_*.py\")\nassert suite.countTestCases() == 3\nassert unittest.TextTestRunner().run(suite).wasSuccessful()\n"
+    }
+  },
+  "runs": [
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0008282880007755011,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 24.61063121400366,
+          "first_token_s": 11.926764426985756,
+          "prompt_tokens": 1284,
+          "generated": 276,
+          "draft_proposed": 351,
+          "draft_accepted": 159,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1284,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.927592714986531,
+          "output_sha256": "40f621e8aa5dc6a59d76674988a3f284e44ecd4881a503fcf167cd0ae01dcf31"
+        }
+      ],
+      "passed": true,
+      "seconds": 24.61063121400366,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "dispatch.py"
+      ],
+      "selection_s": 0.0053199920075712726,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 7.027084472007118,
+          "first_token_s": 2.3585556909965817,
+          "prompt_tokens": 210,
+          "generated": 119,
+          "draft_proposed": 141,
+          "draft_accepted": 71,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 210,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.363875683004153,
+          "output_sha256": "03cc9c807d2696dd9e0c1651943839f921ce3a4e492381faee9d0fecffdfd71f"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 13.758551254999475,
+          "first_token_s": 2.0829638180002803,
+          "prompt_tokens": 232,
+          "generated": 114,
+          "draft_proposed": 135,
+          "draft_accepted": 68,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 560,
+          "cached_tokens": 328,
+          "first_token_including_selection_s": 2.0829638180002803,
+          "output_sha256": "525104112171d88ac526921b5027c95876acc90170927f868e55998e890151fc"
+        }
+      ],
+      "passed": false,
+      "seconds": 13.758551254999475,
+      "peak_cpu_c": 64.1,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.012172600007033907,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 10.11028343399812,
+          "first_token_s": 4.423182323007495,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 501,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 4.435354923014529,
+          "output_sha256": "cbbe409f31de7342af018aa7558f546af846ef71fa11b31388527ac3382d3c74"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 18.8609326720034,
+          "first_token_s": 2.1149904009944294,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 876,
+          "cached_tokens": 645,
+          "first_token_including_selection_s": 2.1149904009944294,
+          "output_sha256": "7ce361576086e36453457615397f2c5dab3e515d287e1a75b5a4c75f79bef6a3"
+        }
+      ],
+      "passed": true,
+      "seconds": 18.8609326720034,
+      "peak_cpu_c": 64.5,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0013576150086009875,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 21.856700695003383,
+          "first_token_s": 11.940219081996474,
+          "prompt_tokens": 1288,
+          "generated": 237,
+          "draft_proposed": 273,
+          "draft_accepted": 146,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1288,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.941576697005075,
+          "output_sha256": "9743dee15480c087a29aa212b8c131b161a3d05caec6c98457c3e7b07abd452b"
+        }
+      ],
+      "passed": true,
+      "seconds": 21.856700695003383,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "ledger.py"
+      ],
+      "selection_s": 0.0002587530034361407,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 7.424834228004329,
+          "first_token_s": 2.448844636994181,
+          "prompt_tokens": 220,
+          "generated": 129,
+          "draft_proposed": 150,
+          "draft_accepted": 78,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 220,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.4491033899976173,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 14.720744869002374,
+          "first_token_s": 2.6246399150113575,
+          "prompt_tokens": 233,
+          "generated": 129,
+          "draft_proposed": 135,
+          "draft_accepted": 83,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 581,
+          "cached_tokens": 348,
+          "first_token_including_selection_s": 2.6246399150113575,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        }
+      ],
+      "passed": false,
+      "seconds": 14.720744869002374,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.0035068520082859322,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.652347410999937,
+          "first_token_s": 3.901464925002074,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 443,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 3.90497177701036,
+          "output_sha256": "5e2454b992acbe8284632b110163aa78bc23f7c2dc8de50f1bf6f40e33fba34e"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.652347410999937,
+      "peak_cpu_c": 64.1,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0005194320110604167,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.30248799000401,
+          "first_token_s": 12.035669712000526,
+          "prompt_tokens": 1290,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 54,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1290,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 12.036189144011587,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.30248799000401,
+      "peak_cpu_c": 66.0,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "schedule.py"
+      ],
+      "selection_s": 0.00023250099911820143,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 4.6873099179938436,
+          "first_token_s": 1.5798482749960385,
+          "prompt_tokens": 173,
+          "generated": 84,
+          "draft_proposed": 93,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 173,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.5800807759951567,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 4.6873099179938436,
+      "peak_cpu_c": 62.5,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0036341959930723533,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.220251275997725,
+          "first_token_s": 5.059465836995514,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 456,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 5.0631000329885865,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.220251275997725,
+      "peak_cpu_c": 63.7,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0014099069958319888,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 24.548421781000798,
+          "first_token_s": 11.900847019001958,
+          "prompt_tokens": 1284,
+          "generated": 276,
+          "draft_proposed": 351,
+          "draft_accepted": 159,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1284,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.90225692599779,
+          "output_sha256": "40f621e8aa5dc6a59d76674988a3f284e44ecd4881a503fcf167cd0ae01dcf31"
+        }
+      ],
+      "passed": true,
+      "seconds": 24.548421781000798,
+      "peak_cpu_c": 67.2,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "dispatch.py"
+      ],
+      "selection_s": 0.00027786599821411073,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 6.961731912000687,
+          "first_token_s": 2.339184454001952,
+          "prompt_tokens": 210,
+          "generated": 119,
+          "draft_proposed": 141,
+          "draft_accepted": 71,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 210,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.339462320000166,
+          "output_sha256": "03cc9c807d2696dd9e0c1651943839f921ce3a4e492381faee9d0fecffdfd71f"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 13.67404027300654,
+          "first_token_s": 2.063347421993967,
+          "prompt_tokens": 232,
+          "generated": 114,
+          "draft_proposed": 135,
+          "draft_accepted": 68,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 560,
+          "cached_tokens": 328,
+          "first_token_including_selection_s": 2.063347421993967,
+          "output_sha256": "525104112171d88ac526921b5027c95876acc90170927f868e55998e890151fc"
+        }
+      ],
+      "passed": false,
+      "seconds": 13.67404027300654,
+      "peak_cpu_c": 64.5,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.0049244149995502084,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 10.145294449001085,
+          "first_token_s": 4.422439996997127,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 501,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 4.4273644119966775,
+          "output_sha256": "cbbe409f31de7342af018aa7558f546af846ef71fa11b31388527ac3382d3c74"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 18.810174587008078,
+          "first_token_s": 2.102422177005792,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 876,
+          "cached_tokens": 645,
+          "first_token_including_selection_s": 2.102422177005792,
+          "output_sha256": "7ce361576086e36453457615397f2c5dab3e515d287e1a75b5a4c75f79bef6a3"
+        }
+      ],
+      "passed": true,
+      "seconds": 18.810174587008078,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0007937560003483668,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 21.452725702998578,
+          "first_token_s": 11.917579324988765,
+          "prompt_tokens": 1288,
+          "generated": 237,
+          "draft_proposed": 273,
+          "draft_accepted": 146,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1288,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.918373080989113,
+          "output_sha256": "9743dee15480c087a29aa212b8c131b161a3d05caec6c98457c3e7b07abd452b"
+        }
+      ],
+      "passed": true,
+      "seconds": 21.452725702998578,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "ledger.py"
+      ],
+      "selection_s": 0.0002812000020639971,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 7.392254434002098,
+          "first_token_s": 2.444086545991013,
+          "prompt_tokens": 220,
+          "generated": 129,
+          "draft_proposed": 150,
+          "draft_accepted": 78,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 220,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.444367745993077,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 14.58214200400107,
+          "first_token_s": 2.620918171000085,
+          "prompt_tokens": 233,
+          "generated": 129,
+          "draft_proposed": 135,
+          "draft_accepted": 83,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 581,
+          "cached_tokens": 348,
+          "first_token_including_selection_s": 2.620918171000085,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        }
+      ],
+      "passed": false,
+      "seconds": 14.58214200400107,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.003956699001719244,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.362025442998856,
+          "first_token_s": 3.8727372029970866,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 443,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 3.876693901998806,
+          "output_sha256": "5e2454b992acbe8284632b110163aa78bc23f7c2dc8de50f1bf6f40e33fba34e"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.362025442998856,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0014494380011456087,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.14204192199395,
+          "first_token_s": 11.937877007992938,
+          "prompt_tokens": 1290,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 54,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1290,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.939326445994084,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.14204192199395,
+      "peak_cpu_c": 64.8,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "schedule.py"
+      ],
+      "selection_s": 0.00026536699442658573,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 4.639539586001774,
+          "first_token_s": 1.578220360999694,
+          "prompt_tokens": 173,
+          "generated": 84,
+          "draft_proposed": 93,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 173,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.5784857279941207,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 4.639539586001774,
+      "peak_cpu_c": 62.9,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0034317469981033355,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.070198677000008,
+          "first_token_s": 5.038809916994069,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 456,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 5.042241663992172,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.070198677000008,
+      "peak_cpu_c": 64.1,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0014916259970050305,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 24.61313270199753,
+          "first_token_s": 11.881375310011208,
+          "prompt_tokens": 1284,
+          "generated": 276,
+          "draft_proposed": 351,
+          "draft_accepted": 159,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1284,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.882866936008213,
+          "output_sha256": "40f621e8aa5dc6a59d76674988a3f284e44ecd4881a503fcf167cd0ae01dcf31"
+        }
+      ],
+      "passed": true,
+      "seconds": 24.61313270199753,
+      "peak_cpu_c": 66.8,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "dispatch.py"
+      ],
+      "selection_s": 0.00018375100626144558,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 7.026114104999579,
+          "first_token_s": 2.3389200089877704,
+          "prompt_tokens": 210,
+          "generated": 119,
+          "draft_proposed": 141,
+          "draft_accepted": 71,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 210,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.339103759994032,
+          "output_sha256": "03cc9c807d2696dd9e0c1651943839f921ce3a4e492381faee9d0fecffdfd71f"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 13.795542750012828,
+          "first_token_s": 2.0872966309980256,
+          "prompt_tokens": 232,
+          "generated": 114,
+          "draft_proposed": 135,
+          "draft_accepted": 68,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 560,
+          "cached_tokens": 328,
+          "first_token_including_selection_s": 2.0872966309980256,
+          "output_sha256": "525104112171d88ac526921b5027c95876acc90170927f868e55998e890151fc"
+        }
+      ],
+      "passed": false,
+      "seconds": 13.795542750012828,
+      "peak_cpu_c": 65.6,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.003941228991607204,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 9.97175175898883,
+          "first_token_s": 4.423518930998398,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift",
+          "input_tokens_total": 501,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 4.427460159990005,
+          "output_sha256": "cbbe409f31de7342af018aa7558f546af846ef71fa11b31388527ac3382d3c74"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 18.67120168398833,
+          "first_token_s": 2.1055444670055294,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 876,
+          "cached_tokens": 645,
+          "first_token_including_selection_s": 2.1055444670055294,
+          "output_sha256": "7ce361576086e36453457615397f2c5dab3e515d287e1a75b5a4c75f79bef6a3"
+        }
+      ],
+      "passed": true,
+      "seconds": 18.67120168398833,
+      "peak_cpu_c": 66.0,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.001041727009578608,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 21.993571730010444,
+          "first_token_s": 11.961409444993478,
+          "prompt_tokens": 1288,
+          "generated": 237,
+          "draft_proposed": 273,
+          "draft_accepted": 146,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1288,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.962451172003057,
+          "output_sha256": "9743dee15480c087a29aa212b8c131b161a3d05caec6c98457c3e7b07abd452b"
+        }
+      ],
+      "passed": true,
+      "seconds": 21.993571730010444,
+      "peak_cpu_c": 66.8,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "ledger.py"
+      ],
+      "selection_s": 0.00034396100090816617,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 7.4560368550010026,
+          "first_token_s": 2.4502153389912564,
+          "prompt_tokens": 220,
+          "generated": 129,
+          "draft_proposed": 150,
+          "draft_accepted": 78,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 220,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.4505592999921646,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 14.75685109499318,
+          "first_token_s": 2.6215171209914843,
+          "prompt_tokens": 233,
+          "generated": 129,
+          "draft_proposed": 135,
+          "draft_accepted": 83,
+          "finish": "stop",
+          "check": "assert totals(iter(rows)) == {\"Y\":19,\"A\":5}, \"replays must use canonical posted-ticket identity\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: replays must use canonical posted-ticket identity",
+          "input_tokens_total": 581,
+          "cached_tokens": 348,
+          "first_token_including_selection_s": 2.6215171209914843,
+          "output_sha256": "0a859387566820d689f756df565806c90523a36fb23dfab307478ddc0926009c"
+        }
+      ],
+      "passed": false,
+      "seconds": 14.75685109499318,
+      "peak_cpu_c": 66.3,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.003993521997472271,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.591859379987,
+          "first_token_s": 3.9033586060104426,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 443,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 3.907352128007915,
+          "output_sha256": "5e2454b992acbe8284632b110163aa78bc23f7c2dc8de50f1bf6f40e33fba34e"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.591859379987,
+      "peak_cpu_c": 65.2,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "full",
+      "included": [
+        "README.md",
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "ledger.py",
+        "posting.py",
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "settlement.py",
+        "test_dispatch.py",
+        "test_ledger.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0013177710061427206,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.249814149006852,
+          "first_token_s": 11.960920012992574,
+          "prompt_tokens": 1290,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 54,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 1290,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 11.962237783998717,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.249814149006852,
+      "peak_cpu_c": 66.4,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "named",
+      "included": [
+        "schedule.py"
+      ],
+      "selection_s": 0.00017692899564281106,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 4.653745834992151,
+          "first_token_s": 1.5788716450042557,
+          "prompt_tokens": 173,
+          "generated": 84,
+          "draft_proposed": 93,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 173,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.5790485739998985,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 4.653745834992151,
+      "peak_cpu_c": 63.3,
+      "external_power": true
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.004005448994576,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.129964760999428,
+          "first_token_s": 5.0584867150028,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+          "input_tokens_total": 456,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 5.062492163997376,
+          "output_sha256": "e936b6e94a069da64b6ed208cf696c19944058c376314f3e5994558e924ed2c7"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.129964760999428,
+      "peak_cpu_c": 64.8,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "catalog",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0001028139959089458,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 5.300660226988839,
+          "first_token_s": 1.7104050909983926,
+          "prompt_tokens": 150,
+          "generated": 100,
+          "draft_proposed": 111,
+          "draft_accepted": 63,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 150,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.7105079049943015,
+          "output_sha256": "94a23951d1b1a86ac28ed782f6b6553a420e04d97296ebd7b57166cba029b5b9"
+        }
+      ],
+      "passed": true,
+      "seconds": 5.300660226988839,
+      "peak_cpu_c": 51.7,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.00017427200509700924,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.614138390010339,
+          "first_token_s": 1.6898193710076157,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "input_tokens_total": 150,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.6899936430127127,
+          "output_sha256": "f4716a4054c4ffec912c15059cd137ce27e03c062014669ec78c6809b72913ad"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 9.742135657012113,
+          "first_token_s": 1.8785856370086549,
+          "prompt_tokens": 214,
+          "generated": 119,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "input_tokens_total": 462,
+          "cached_tokens": 248,
+          "first_token_including_selection_s": 1.8785856370086549,
+          "output_sha256": "cf3e7a1a257af4f89af88c95a571f038172dbd7e9e3e05fa59718f4dc09d0518"
+        }
+      ],
+      "passed": false,
+      "seconds": 9.742135657012113,
+      "peak_cpu_c": 47.8,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "expiry",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "expiry.py",
+        "snapshot.py"
+      ],
+      "selection_s": 8.645901107229292e-05,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.8652718200028175,
+          "first_token_s": 2.5384888400003547,
+          "prompt_tokens": 227,
+          "generated": 160,
+          "draft_proposed": 162,
+          "draft_accepted": 106,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 227,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.538575299011427,
+          "output_sha256": "764d219d03e94ca5b5f453020c980aec2795f74f52590b7e30b050c6091fd151"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.8652718200028175,
+      "peak_cpu_c": 55.2,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "expiry",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "expiry.py",
+        "snapshot.py"
+      ],
+      "selection_s": 0.00017265700444113463,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.264134558005026,
+          "first_token_s": 2.4729825829999754,
+          "prompt_tokens": 227,
+          "generated": 160,
+          "draft_proposed": 8,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 227,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.4731552400044166,
+          "output_sha256": "764d219d03e94ca5b5f453020c980aec2795f74f52590b7e30b050c6091fd151"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.264134558005026,
+      "peak_cpu_c": 56.0,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "quota",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "chunks.py",
+        "manifest.py"
+      ],
+      "selection_s": 0.00016979299834929407,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 10.87718200800009,
+          "first_token_s": 2.3049903359933523,
+          "prompt_tokens": 208,
+          "generated": 244,
+          "draft_proposed": 261,
+          "draft_accepted": 157,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 208,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.3051601289917016,
+          "output_sha256": "beef47326d3d4eb257525dc9b4af492f7df7d4148900760990c362d7006cfe62"
+        }
+      ],
+      "passed": true,
+      "seconds": 10.87718200800009,
+      "peak_cpu_c": 57.5,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "quota",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "chunks.py",
+        "manifest.py"
+      ],
+      "selection_s": 0.0001761479943525046,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 9.48063564900076,
+          "first_token_s": 2.266930830999627,
+          "prompt_tokens": 208,
+          "generated": 246,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 208,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.2671069789939793,
+          "output_sha256": "7d275e60048d29b6a5e92a43282c1bfaf7007571f7916136c5fcb360e7b2a043"
+        }
+      ],
+      "passed": true,
+      "seconds": 9.48063564900076,
+      "peak_cpu_c": 56.7,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "catalog",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.00024213700089603662,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 5.377092356997309,
+          "first_token_s": 1.7103945370035945,
+          "prompt_tokens": 150,
+          "generated": 100,
+          "draft_proposed": 111,
+          "draft_accepted": 63,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 150,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.7106366740044905,
+          "output_sha256": "94a23951d1b1a86ac28ed782f6b6553a420e04d97296ebd7b57166cba029b5b9"
+        }
+      ],
+      "passed": true,
+      "seconds": 5.377092356997309,
+      "peak_cpu_c": 61.0,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.00017020999803207815,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.5302908810117515,
+          "first_token_s": 1.6603183270053705,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "input_tokens_total": 150,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 1.6604885370034026,
+          "output_sha256": "f4716a4054c4ffec912c15059cd137ce27e03c062014669ec78c6809b72913ad"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 9.69727893700474,
+          "first_token_s": 1.8766076100000646,
+          "prompt_tokens": 214,
+          "generated": 119,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "input_tokens_total": 462,
+          "cached_tokens": 248,
+          "first_token_including_selection_s": 1.8766076100000646,
+          "output_sha256": "cf3e7a1a257af4f89af88c95a571f038172dbd7e9e3e05fa59718f4dc09d0518"
+        }
+      ],
+      "passed": false,
+      "seconds": 9.69727893700474,
+      "peak_cpu_c": 62.0,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "expiry",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "expiry.py",
+        "snapshot.py"
+      ],
+      "selection_s": 0.00011057298979721963,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.902169911991223,
+          "first_token_s": 2.5464077400101814,
+          "prompt_tokens": 227,
+          "generated": 160,
+          "draft_proposed": 162,
+          "draft_accepted": 106,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 227,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.5465183129999787,
+          "output_sha256": "764d219d03e94ca5b5f453020c980aec2795f74f52590b7e30b050c6091fd151"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.902169911991223,
+      "peak_cpu_c": 60.6,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "expiry",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "expiry.py",
+        "snapshot.py"
+      ],
+      "selection_s": 0.00012354299542494118,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.249555618996965,
+          "first_token_s": 2.4826066630048444,
+          "prompt_tokens": 227,
+          "generated": 160,
+          "draft_proposed": 8,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 227,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.4827302060002694,
+          "output_sha256": "764d219d03e94ca5b5f453020c980aec2795f74f52590b7e30b050c6091fd151"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.249555618996965,
+      "peak_cpu_c": 60.2,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "quota",
+      "arm": "df3",
+      "mode": "both",
+      "included": [
+        "chunks.py",
+        "manifest.py"
+      ],
+      "selection_s": 0.00019255399820394814,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 10.83856048398593,
+          "first_token_s": 2.3167996710108127,
+          "prompt_tokens": 208,
+          "generated": 244,
+          "draft_proposed": 261,
+          "draft_accepted": 157,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 208,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.3169922250090167,
+          "output_sha256": "beef47326d3d4eb257525dc9b4af492f7df7d4148900760990c362d7006cfe62"
+        }
+      ],
+      "passed": true,
+      "seconds": 10.83856048398593,
+      "peak_cpu_c": 58.7,
+      "external_power": true
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "quota",
+      "arm": "k8",
+      "mode": "both",
+      "included": [
+        "chunks.py",
+        "manifest.py"
+      ],
+      "selection_s": 0.00017718900926411152,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 9.801302234001923,
+          "first_token_s": 2.265661141005694,
+          "prompt_tokens": 208,
+          "generated": 246,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "",
+          "input_tokens_total": 208,
+          "cached_tokens": 0,
+          "first_token_including_selection_s": 2.265838330014958,
+          "output_sha256": "7d275e60048d29b6a5e92a43282c1bfaf7007571f7916136c5fcb360e7b2a043"
+        }
+      ],
+      "passed": true,
+      "seconds": 9.801302234001923,
+      "peak_cpu_c": 59.4,
+      "external_power": true
+    }
+  ]
+}

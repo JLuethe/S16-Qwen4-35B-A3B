@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Run within the resource-limited transient unit documented in EXPERT-WORKDAY-PLAN.md.
+set -euo pipefail
+phase=${1:-references}
+lab=${QWEN_LAB:-"$HOME/local-ai/qwen4-cpu"}
+work=${EXPERT_WORK:-"$lab/expert-workday"}
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+mkdir -p -- "$work"
+tmp=$(mktemp -d -- "$work/run.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+case "$phase" in
+    references|emulation)
+        src="$lab/matrix-decode-lab/src/ggml/include"
+        lib="$lab/matrix-decode-lab/control"
+        shards=("$lab"/models/UD-IQ4_XS/*00001-of-00002.gguf)
+        [[ ${#shards[@]} == 1 && -r ${shards[0]} ]]
+        c++ -std=c++17 -O1 -Wall -Wextra -I"$src" "$here/expert-reference.cpp" \
+            -L"$lib" -Wl,-rpath,"$lib" -lggml-cpu -lggml-base -o "$tmp/reference"
+        for layer in 0 20 39; do
+            for expert in 0 127; do
+                if [[ "$phase" == emulation ]]; then
+                    "$tmp/reference" "${shards[0]}" "$layer" "$expert" --emulate > "$tmp/emulation-$layer-$expert.tsv"
+                    continue
+                fi
+                name="reference-$layer-$expert.tsv"
+                "$tmp/reference" "${shards[0]}" "$layer" "$expert" > "$tmp/$name"
+                [[ $(wc -l < "$tmp/$name") == 3073 ]]
+                mv -- "$tmp/$name" "$work/$name"
+                (cd "$work" && sha256sum "$name")
+            done
+        done
+        if [[ "$phase" == emulation ]]; then
+            python "$here/expert-compare.py" "$work" "$tmp" > "$tmp/emulation.json"
+            mv -- "$tmp/emulation.json" "$work/emulation.json"
+            cat "$work/emulation.json"
+        fi
+        ;;
+    capability)
+        if [[ ! -r /dev/fastrpc-cdsp || ! -w /dev/fastrpc-cdsp ]]; then
+            echo 'Deferred: this session needs read/write access to /dev/fastrpc-cdsp.' >&2
+            exit 75
+        fi
+        accel="$lab/accel-research"
+        pkg="$accel/linux-arm64-snapdragon/llama-b12973"
+        rpc="$accel/fastrpc-src/src/.libs"
+        lib="$pkg/lib"
+        export LD_LIBRARY_PATH="$rpc:$lib"
+        export ADSP_LIBRARY_PATH="$lib;$accel/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+        c++ -std=c++17 -O1 -Wall -Wextra -I"$pkg/include" "$here/expert-support.cpp" \
+            -L"$lib" -Wl,-rpath-link,"$lib" -lggml-hexagon -lggml -lggml-base -o "$tmp/support"
+        status=0
+        "$tmp/support" > "$tmp/capability.tsv" 2> "$tmp/driver.log" || status=$?
+        cp -- "$tmp/driver.log" "$work/capability-driver.log"
+        if (( status != 0 )); then cat "$tmp/driver.log" >&2; exit "$status"; fi
+        if ! grep -q 'Hexagon Arch version v81' "$tmp/driver.log"; then
+            cat "$tmp/driver.log" >&2
+            echo 'The v81 device was not confirmed. Treat the result as inconclusive.' >&2
+            exit 1
+        fi
+        [[ $(awk -F '\t' '$1 == "HTP0" && NF == 5 {n++} END {print n+0}' "$tmp/capability.tsv") == 6 ]]
+        mv -- "$tmp/capability.tsv" "$work/capability.tsv"
+        cat "$work/capability.tsv"
+        ;;
+    *) echo 'Expected references, emulation or capability' >&2; exit 2 ;;
+esac

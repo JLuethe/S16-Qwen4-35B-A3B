@@ -1,0 +1,218 @@
+[
+  {
+    "layer": 0,
+    "expert": 0,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.914291196200793e-12,
+      "relative_rms": 1.668505446789848e-12
+    },
+    "quantized": {
+      "max_abs": 1.960262416833558e-07,
+      "relative_rms": 5.533068384609717e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.00814477959635862,
+      "relative_rms": 0.0038091776161976337
+    }
+  },
+  {
+    "layer": 0,
+    "expert": 0,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.894973315572315e-12,
+      "relative_rms": 1.7289815178815513e-12
+    },
+    "quantized": {
+      "max_abs": 1.8215759389761388e-07,
+      "relative_rms": 5.9200626739832386e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.011540675536237832,
+      "relative_rms": 0.004021517671498138
+    }
+  },
+  {
+    "layer": 0,
+    "expert": 127,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.862776847858186e-12,
+      "relative_rms": 1.6671862199448563e-12
+    },
+    "quantized": {
+      "max_abs": 1.472571211635909e-07,
+      "relative_rms": 5.8697486085299224e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.008209957741271534,
+      "relative_rms": 0.00405300303790915
+    }
+  },
+  {
+    "layer": 0,
+    "expert": 127,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.855671420500585e-12,
+      "relative_rms": 1.6156073907661197e-12
+    },
+    "quantized": {
+      "max_abs": 1.1560032042723378e-07,
+      "relative_rms": 5.305381559560345e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.010382519569221538,
+      "relative_rms": 0.00410954011750583
+    }
+  },
+  {
+    "layer": 20,
+    "expert": 0,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.997335878442755e-12,
+      "relative_rms": 1.6457934563845875e-12
+    },
+    "quantized": {
+      "max_abs": 2.1114869630523003e-07,
+      "relative_rms": 6.135817967904728e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.012558399699670979,
+      "relative_rms": 0.004257620368889151
+    }
+  },
+  {
+    "layer": 20,
+    "expert": 0,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.9824588899127775e-12,
+      "relative_rms": 1.707627346353332e-12
+    },
+    "quantized": {
+      "max_abs": 1.938639688781052e-07,
+      "relative_rms": 5.887971264206101e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.00879867654305283,
+      "relative_rms": 0.00383785581000893
+    }
+  },
+  {
+    "layer": 20,
+    "expert": 127,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.959366251000574e-12,
+      "relative_rms": 1.7660535360781607e-12
+    },
+    "quantized": {
+      "max_abs": 1.7808733954183253e-07,
+      "relative_rms": 5.828361027658615e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.011864665895485127,
+      "relative_rms": 0.004152430880125074
+    }
+  },
+  {
+    "layer": 20,
+    "expert": 127,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.880540416252188e-12,
+      "relative_rms": 1.6732574678306148e-12
+    },
+    "quantized": {
+      "max_abs": 2.0948505508044946e-07,
+      "relative_rms": 5.897609893654998e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.009062885772824658,
+      "relative_rms": 0.004292881135187972
+    }
+  },
+  {
+    "layer": 39,
+    "expert": 0,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.959144206395649e-12,
+      "relative_rms": 1.668730134816224e-12
+    },
+    "quantized": {
+      "max_abs": 2.055355867724984e-07,
+      "relative_rms": 5.957157908222293e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.008418866433432481,
+      "relative_rms": 0.004079930490361256
+    }
+  },
+  {
+    "layer": 39,
+    "expert": 0,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.910072348707217e-12,
+      "relative_rms": 1.5243917221657677e-12
+    },
+    "quantized": {
+      "max_abs": 2.2724653891970092e-07,
+      "relative_rms": 5.922869452926554e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.009246981237082704,
+      "relative_rms": 0.004031114053814586
+    }
+  },
+  {
+    "layer": 39,
+    "expert": 127,
+    "projection": "gate",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.963363053889225e-12,
+      "relative_rms": 1.6062073703782143e-12
+    },
+    "quantized": {
+      "max_abs": 1.7616116432250806e-07,
+      "relative_rms": 5.731265586144265e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.008484351448364208,
+      "relative_rms": 0.003789341555735838
+    }
+  },
+  {
+    "layer": 39,
+    "expert": 127,
+    "projection": "up",
+    "rows": 512,
+    "floating": {
+      "max_abs": 4.9189541329042186e-12,
+      "relative_rms": 1.689058716196292e-12
+    },
+    "quantized": {
+      "max_abs": 2.772139082729552e-07,
+      "relative_rms": 5.8918011510337634e-08
+    },
+    "cpu_vs_floating": {
+      "max_abs": 0.008730109782538964,
+      "relative_rms": 0.003907994675260307
+    }
+  }
+]

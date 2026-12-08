@@ -1,0 +1,1537 @@
+{
+  "complete": true,
+  "expected_sessions": 36,
+  "fixtures": {
+    "sysex": {
+      "before": "53c5eaab5764cf1a2053542b57c04fe854b47fdd",
+      "fixed": "aa9c0a077ca483ee44695241ed716a0d2382b9bf",
+      "full_files": 35,
+      "source_prompt_tokens": 35584,
+      "initial": [
+        "mido/messages/__init__.py",
+        "mido/messages/messages.py"
+      ],
+      "expanded": [
+        "mido/__init__.py",
+        "mido/backends/amidi.py",
+        "mido/backends/rtmidi.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/parser.py",
+        "mido/ports.py"
+      ],
+      "starter_failure": "ValueError: unable to parse data bytes",
+      "reference_passed": true
+    },
+    "timecode": {
+      "before": "6288863fc5c9bb00c085f0ab4ec9240c742cc63c",
+      "fixed": "04743070cf45dee23222f9d1efa5568ec5ad6952",
+      "full_files": 30,
+      "source_prompt_tokens": 33348,
+      "initial": [
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/midifiles.py"
+      ],
+      "expanded": [
+        "mido/__init__.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py"
+      ],
+      "starter_failure": "AssertionError: incorrect decoded timecode",
+      "reference_passed": true
+    }
+  },
+  "runs": [
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.004529939003987238,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 10.447578004997922,
+          "first_token_s": 4.822517282998888,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 19.3597451789974,
+          "first_token_s": 2.4043603330064798,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 19.3597451789974
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "dispatch",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.00430306101043243,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 8.819810478002182,
+          "first_token_s": 4.659636429001694,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 24,
+          "draft_accepted": 24,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 14.97605225800362,
+          "first_token_s": 2.243466921005165,
+          "prompt_tokens": 232,
+          "generated": 146,
+          "draft_proposed": 72,
+          "draft_accepted": 64,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 14.97605225800362
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.0038988899905234575,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.763752311002463,
+          "first_token_s": 4.26136887499888,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.763752311002463
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "ledger",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.0036691489949589595,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 12.474501710996265,
+          "first_token_s": 4.18667398901016,
+          "prompt_tokens": 443,
+          "generated": 284,
+          "draft_proposed": 64,
+          "draft_accepted": 55,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 12.474501710996265
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.004508792990236543,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.669428477995098,
+          "first_token_s": 5.599279173009563,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.669428477995098
+    },
+    {
+      "stage": "context",
+      "rep": 1,
+      "case": "schedule",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.004193737011519261,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.668213012002525,
+          "first_token_s": 5.445504490999156,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.668213012002525
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.006270579993724823,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 11.337421725998865,
+          "first_token_s": 5.109587665996514,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 20.47394425299717,
+          "first_token_s": 2.472607463991153,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 20.47394425299717
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "dispatch",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.004053216005559079,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 9.310043706005672,
+          "first_token_s": 5.005030148997321,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 24,
+          "draft_accepted": 24,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 15.82042454299517,
+          "first_token_s": 2.4568295880017104,
+          "prompt_tokens": 232,
+          "generated": 146,
+          "draft_proposed": 72,
+          "draft_accepted": 64,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.82042454299517
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.004152227993472479,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.992132735991618,
+          "first_token_s": 4.496379728996544,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.992132735991618
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "ledger",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.004571293990011327,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 12.766178981997655,
+          "first_token_s": 4.350391760002822,
+          "prompt_tokens": 443,
+          "generated": 284,
+          "draft_proposed": 64,
+          "draft_accepted": 55,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 12.766178981997655
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.003843109996523708,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.564178036001977,
+          "first_token_s": 5.490369021004881,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.564178036001977
+    },
+    {
+      "stage": "context",
+      "rep": 2,
+      "case": "schedule",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.004464937999728136,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.7042408819979755,
+          "first_token_s": 5.448515433003195,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.7042408819979755
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "dispatch",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.007180850996519439,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 10.709095477999654,
+          "first_token_s": 5.02781398598745,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 168,
+          "draft_accepted": 88,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 19.672222273002262,
+          "first_token_s": 2.4386564470041776,
+          "prompt_tokens": 231,
+          "generated": 146,
+          "draft_proposed": 186,
+          "draft_accepted": 84,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 19.672222273002262
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "dispatch",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "board.py",
+        "dispatch.py",
+        "dispatch_rules.py",
+        "test_dispatch.py"
+      ],
+      "selection_s": 0.0040648299909662455,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 9.067102865999914,
+          "first_token_s": 4.878142197005218,
+          "prompt_tokens": 501,
+          "generated": 144,
+          "draft_proposed": 24,
+          "draft_accepted": 24,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 5, in <module>\n    assert pick_bay(rows, \"same_day\", 10) == \"C\", \"closing minute belongs to the next shift\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: closing minute belongs to the next shift\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 15.292848719996982,
+          "first_token_s": 2.342714200000046,
+          "prompt_tokens": 232,
+          "generated": 146,
+          "draft_proposed": 72,
+          "draft_accepted": 64,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.292848719996982
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "ledger",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.004314782010624185,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 15.93484010300017,
+          "first_token_s": 4.407555563011556,
+          "prompt_tokens": 443,
+          "generated": 282,
+          "draft_proposed": 342,
+          "draft_accepted": 167,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 15.93484010300017
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "ledger",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "ledger.py",
+        "posting.py",
+        "settlement.py",
+        "test_ledger.py"
+      ],
+      "selection_s": 0.005974329003947787,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 13.388716123008635,
+          "first_token_s": 4.758488632985973,
+          "prompt_tokens": 443,
+          "generated": 284,
+          "draft_proposed": 64,
+          "draft_accepted": 55,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 13.388716123008635
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "schedule",
+      "arm": "df3",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.0038639440026599914,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 8.955463830003282,
+          "first_token_s": 5.852506965995417,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 90,
+          "draft_accepted": 53,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 8.955463830003282
+    },
+    {
+      "stage": "context",
+      "rep": 3,
+      "case": "schedule",
+      "arm": "k8",
+      "mode": "rg",
+      "included": [
+        "receipts.py",
+        "schedule.py",
+        "service_days.py",
+        "test_schedule.py"
+      ],
+      "selection_s": 0.004130665009142831,
+      "attempts": [
+        {
+          "passed": true,
+          "elapsed_s": 7.756574636005098,
+          "first_token_s": 5.374841637996724,
+          "prompt_tokens": 456,
+          "generated": 84,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "passed": true,
+      "seconds": 7.756574636005098
+    },
+    {
+      "case": "sysex",
+      "mode": "all",
+      "rep": 1,
+      "initial": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/scripts/__init__.py",
+        "mido/scripts/mido_connect.py",
+        "mido/scripts/mido_play.py",
+        "mido/scripts/mido_ports.py",
+        "mido/scripts/mido_serve.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "added": [],
+      "passed": true,
+      "seconds": 541.5187897119904,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 533.1910528149892,
+          "prompt_tokens": 35612,
+          "output_tokens": 385,
+          "ttft": 517.4725781539892,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 541.5187897119904,
+          "prompt_tokens": 45,
+          "output_tokens": 214,
+          "ttft": 1.2543061169999419,
+          "check": ""
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "sysex",
+      "mode": "fallback",
+      "rep": 1,
+      "initial": [
+        "mido/messages/__init__.py",
+        "mido/messages/messages.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/scripts/__init__.py",
+        "mido/scripts/mido_connect.py",
+        "mido/scripts/mido_play.py",
+        "mido/scripts/mido_ports.py",
+        "mido/scripts/mido_serve.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "passed": true,
+      "seconds": 534.1687655249989,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 26.930646722001256,
+          "prompt_tokens": 2329,
+          "output_tokens": 116,
+          "ttft": 21.70268239500001,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 534.1687655249989,
+          "prompt_tokens": 33329,
+          "output_tokens": 214,
+          "ttft": 498.4418184370006,
+          "check": ""
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "sysex",
+      "mode": "hop",
+      "rep": 1,
+      "initial": [
+        "mido/messages/__init__.py",
+        "mido/messages/messages.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/amidi.py",
+        "mido/backends/rtmidi.py",
+        "mido/frozen.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/parser.py",
+        "mido/ports.py"
+      ],
+      "passed": false,
+      "seconds": 299.29527614200197,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 27.465079980989685,
+          "prompt_tokens": 2329,
+          "output_tokens": 116,
+          "ttft": 22.06458240399661,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 299.29527614200197,
+          "prompt_tokens": 19900,
+          "output_tokens": 340,
+          "ttft": 258.11637761800375,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "all",
+      "rep": 1,
+      "initial": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "added": [],
+      "passed": false,
+      "seconds": 496.5300029600039,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 485.26704262000567,
+          "prompt_tokens": 33376,
+          "output_tokens": 285,
+          "ttft": 473.6357328239974,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 496.5300029600039,
+          "prompt_tokens": 45,
+          "output_tokens": 298,
+          "ttft": 1.1594833339913748,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "fallback",
+      "rep": 1,
+      "initial": [
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/midifiles.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "passed": false,
+      "seconds": 538.3039184619993,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 68.92440326999349,
+          "prompt_tokens": 4073,
+          "output_tokens": 768,
+          "ttft": 38.46680987300351,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 538.3039184619993,
+          "prompt_tokens": 29350,
+          "output_tokens": 592,
+          "ttft": 443.4823317299888,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "hop",
+      "rep": 1,
+      "initial": [
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/midifiles.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py"
+      ],
+      "passed": false,
+      "seconds": 177.12231198699737,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 68.95779906799726,
+          "prompt_tokens": 4073,
+          "output_tokens": 768,
+          "ttft": 38.9593403290055,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 177.12231198699737,
+          "prompt_tokens": 7672,
+          "output_tokens": 439,
+          "ttft": 91.35647544800304,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "sysex",
+      "mode": "all",
+      "rep": 2,
+      "initial": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/scripts/__init__.py",
+        "mido/scripts/mido_connect.py",
+        "mido/scripts/mido_play.py",
+        "mido/scripts/mido_ports.py",
+        "mido/scripts/mido_serve.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "added": [],
+      "passed": true,
+      "seconds": 542.6837604280008,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 534.2087661400001,
+          "prompt_tokens": 35612,
+          "output_tokens": 385,
+          "ttft": 518.3278999419999,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 542.6837604280008,
+          "prompt_tokens": 45,
+          "output_tokens": 214,
+          "ttft": 1.3976259600021876,
+          "check": ""
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "sysex",
+      "mode": "fallback",
+      "rep": 2,
+      "initial": [
+        "mido/messages/__init__.py",
+        "mido/messages/messages.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/scripts/__init__.py",
+        "mido/scripts/mido_connect.py",
+        "mido/scripts/mido_play.py",
+        "mido/scripts/mido_ports.py",
+        "mido/scripts/mido_serve.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "passed": true,
+      "seconds": 535.4872149720031,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 28.28328127700661,
+          "prompt_tokens": 2329,
+          "output_tokens": 116,
+          "ttft": 22.882106303004548,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 535.4872149720031,
+          "prompt_tokens": 33329,
+          "output_tokens": 214,
+          "ttft": 498.40245928299555,
+          "check": ""
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "sysex",
+      "mode": "hop",
+      "rep": 2,
+      "initial": [
+        "mido/messages/__init__.py",
+        "mido/messages/messages.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/amidi.py",
+        "mido/backends/rtmidi.py",
+        "mido/frozen.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/parser.py",
+        "mido/ports.py"
+      ],
+      "passed": false,
+      "seconds": 299.2970946939895,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 27.300069454999175,
+          "prompt_tokens": 2329,
+          "output_tokens": 116,
+          "ttft": 22.057022184002562,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 299.2970946939895,
+          "prompt_tokens": 19900,
+          "output_tokens": 340,
+          "ttft": 258.107003541998,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "all",
+      "rep": 2,
+      "initial": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/midifiles.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "added": [],
+      "passed": false,
+      "seconds": 497.2855899999995,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 485.7482126519899,
+          "prompt_tokens": 33376,
+          "output_tokens": 285,
+          "ttft": 473.9975955510017,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 497.2855899999995,
+          "prompt_tokens": 45,
+          "output_tokens": 298,
+          "ttft": 1.2160999699990498,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "fallback",
+      "rep": 2,
+      "initial": [
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/midifiles.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/backends/__init__.py",
+        "mido/backends/_parser_queue.py",
+        "mido/backends/amidi.py",
+        "mido/backends/backend.py",
+        "mido/backends/portmidi.py",
+        "mido/backends/portmidi_init.py",
+        "mido/backends/pygame.py",
+        "mido/backends/rtmidi.py",
+        "mido/backends/rtmidi_python.py",
+        "mido/backends/rtmidi_utils.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/messages/checks.py",
+        "mido/messages/decode.py",
+        "mido/messages/encode.py",
+        "mido/messages/messages.py",
+        "mido/messages/specs.py",
+        "mido/messages/strings.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py",
+        "mido/parser.py",
+        "mido/ports.py",
+        "mido/sockets.py",
+        "mido/syx.py",
+        "mido/tokenizer.py",
+        "mido/version.py"
+      ],
+      "passed": false,
+      "seconds": 550.4316736680048,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 71.79555155300477,
+          "prompt_tokens": 4073,
+          "output_tokens": 768,
+          "ttft": 40.97417958400911,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 550.4316736680048,
+          "prompt_tokens": 29350,
+          "output_tokens": 592,
+          "ttft": 452.86962667400076,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "case": "timecode",
+      "mode": "hop",
+      "rep": 2,
+      "initial": [
+        "mido/midifiles/__init__.py",
+        "mido/midifiles/midifiles.py"
+      ],
+      "added": [
+        "mido/__init__.py",
+        "mido/frozen.py",
+        "mido/messages/__init__.py",
+        "mido/midifiles/meta.py",
+        "mido/midifiles/tracks.py",
+        "mido/midifiles/units.py"
+      ],
+      "passed": false,
+      "seconds": 177.03719632299908,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 68.56162235300872,
+          "prompt_tokens": 4073,
+          "output_tokens": 768,
+          "ttft": 38.6831010110036,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 177.03719632299908,
+          "prompt_tokens": 7672,
+          "output_tokens": 439,
+          "ttft": 91.26015461899806,
+          "check": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "stage": "mido"
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "assertion",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0034734819928416982,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.731808194992482,
+          "first_token_s": 1.6624082869966514,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 10.053853474004427,
+          "first_token_s": 1.890435538996826,
+          "prompt_tokens": 214,
+          "generated": 119,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      ],
+      "passed": false,
+      "seconds": 10.053853474004427
+    },
+    {
+      "stage": "repair",
+      "rep": 1,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "repr",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0001926589902723208,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.656997964993934,
+          "first_token_s": 1.6630212049931288,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nFeedback: actual=' strasse a b '; expected='strasse a b'\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 9.788096804986708,
+          "first_token_s": 2.545701929993811,
+          "prompt_tokens": 231,
+          "generated": 100,
+          "draft_proposed": 56,
+          "draft_accepted": 51,
+          "finish": "stop",
+          "check": ""
+        }
+      ],
+      "passed": true,
+      "seconds": 9.788096804986708
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "assertion",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0001815129944588989,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.682139974000165,
+          "first_token_s": 1.675901723006973,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 9.89047179199406,
+          "first_token_s": 1.8828567290038336,
+          "prompt_tokens": 214,
+          "generated": 119,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      ],
+      "passed": false,
+      "seconds": 9.89047179199406
+    },
+    {
+      "stage": "repair",
+      "rep": 2,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "repr",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.00016870000399649143,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.598569763998967,
+          "first_token_s": 1.660993049008539,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nFeedback: actual=' strasse a b '; expected='strasse a b'\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 9.784312301999307,
+          "first_token_s": 2.548338780994527,
+          "prompt_tokens": 231,
+          "generated": 100,
+          "draft_proposed": 56,
+          "draft_accepted": 51,
+          "finish": "stop",
+          "check": ""
+        }
+      ],
+      "passed": true,
+      "seconds": 9.784312301999307
+    },
+    {
+      "stage": "repair",
+      "rep": 3,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "assertion",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0002206799981649965,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.602202649999526,
+          "first_token_s": 1.6672145260090474,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        {
+          "passed": false,
+          "elapsed_s": 9.859944766008994,
+          "first_token_s": 1.8744170340069104,
+          "prompt_tokens": 214,
+          "generated": 119,
+          "draft_proposed": 48,
+          "draft_accepted": 40,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      ],
+      "passed": false,
+      "seconds": 9.859944766008994
+    },
+    {
+      "stage": "repair",
+      "rep": 3,
+      "case": "catalog",
+      "arm": "k8",
+      "mode": "repr",
+      "included": [
+        "catalog.py",
+        "inventory.py"
+      ],
+      "selection_s": 0.0001334389962721616,
+      "attempts": [
+        {
+          "passed": false,
+          "elapsed_s": 4.7574387100030435,
+          "first_token_s": 1.6747177399956854,
+          "prompt_tokens": 150,
+          "generated": 99,
+          "draft_proposed": 0,
+          "draft_accepted": 0,
+          "finish": "stop",
+          "check": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,runpy;sys.path.insert(0,\"/case\");runpy.run_path(\"/case/checks.py\",run_name=\"__main__\")\n                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/case/checks.py\", line 3, in <module>\n    assert canonical(' Stra\u00dfe  A\tB  ')=='strasse a b'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nFeedback: actual=' strasse a b '; expected='strasse a b'\n"
+        },
+        {
+          "passed": true,
+          "elapsed_s": 9.861415541003225,
+          "first_token_s": 2.5517304699897068,
+          "prompt_tokens": 231,
+          "generated": 100,
+          "draft_proposed": 56,
+          "draft_accepted": 51,
+          "finish": "stop",
+          "check": ""
+        }
+      ],
+      "passed": true,
+      "seconds": 9.861415541003225
+    }
+  ]
+}

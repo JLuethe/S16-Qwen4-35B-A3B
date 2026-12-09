@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(realpath -m "${AI_ROOT:-$HOME/local-ai/qwen4-cpu}")
+export AI_ROOT="$root"
+source "$here/../build-inputs.sh"
+upstream=https://github.com/ggml-org/llama.cpp
+case ${1:-cpu} in
+    cpu) mode=cpu; tag=b13056; commit=d7e1e799b8d5c0c510b6656e079df62fe4f889ac
+         src="$root/dec07-mtp-update/src"; build="$root/dec07-mtp-update/build" ;;
+    hexagon) mode=hexagon; tag=b12973; commit=59b716523f1ba73be12a9f0f51eb4c072b7fa523
+         src="$root/accel-research/unified-src"; build="$root/accel-research/unified-build" ;;
+    *) echo "Usage: $0 [cpu|hexagon]" >&2; exit 2 ;;
+esac
+mkdir -p "$root" "$(dirname "$src")"
+exec 9>"$root/.prepare-document.lock"
+flock 9
+if [[ ! -d "$src" ]]; then
+    stage=$(mktemp -d "$(dirname "$src")/source.XXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    git clone --depth 1 --branch "$tag" "$upstream.git" "$stage"
+    [[ $(git -C "$stage" rev-parse HEAD) == "$commit" ]]
+    (src=$stage; bf16_patch; i8mm_patch; row_patch)
+    if [[ $mode == cpu ]]; then
+        patch="$here/../research-leads-dec06/mtp-draft-threadpool.patch"
+    else
+        patch="$root/patches/unified-cpu.patch"
+        fetch_checked 'https://github.com/abdelkareemkobo/llama.cpp/commit/86721d24c32a692dd0d7b4f1edb91f9370604180.patch' "$patch" 2315f53a37eb8edf1088b807b401023e8e0dd66b040445ed860722971973f8c0
+    fi
+    git -C "$stage" apply "$patch"
+    git -C "$stage" diff --binary HEAD | sha256sum >"$stage/.git/document-tree.sha256"
+    mv -T "$stage" "$src"
+fi
+[[ $(git -C "$src" rev-parse HEAD) == "$commit" ]]
+if ! (cd "$src" && git diff --binary HEAD | sha256sum -c --status .git/document-tree.sha256); then
+    echo "Source differs from this installer. Select a separate AI_ROOT for the clean build." >&2
+    exit 1
+fi
+cmake -S "$src" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF \
+    -DGGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod -DGGML_CPU_KLEIDIAI=ON -DGGML_OPENMP=OFF \
+    -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_UI=OFF \
+    -DLLAMA_BUILD_MTMD=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+cmake --build "$build" --target llama-server --parallel "${BUILD_JOBS:-6}"
+"$here/build-prompt-paths" "$mode"
+if [[ $mode == hexagon ]]; then "$here/prepare-document-hexagon"; fi
+"$here/../../prepare.sh" iq-weights

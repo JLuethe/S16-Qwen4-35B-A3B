@@ -96,3 +96,7 @@ The three new prompts passed in both modes in all six runs per mode. Among the p
 ## Recommendation
 
 Keep the original Qwen4-35B-A3B UD-IQ4_XS shards with tuned b13056, 12 Prime CPU cores and K=8 drafting for coding on this A16. The verified merged layout is useful for kernel research. Its sub-percent median full-request gain did not justify switching the daily model. Exact-repeat speeds apply to edits the running server has already seen. [All measured results](data/results.json) · [Build and benchmark commands](README.md) · [SHA-256 of the two experimental shards](data/merged-weights.sha256)
+
+## Next test
+
+Target the pricing refactor first. It accounted for 37 of the 47 unresolved endurance edits where the shared-helper check failed. Compare the original prompt with one that explicitly says both public functions must use the value returned by `_discount`, even when the premium flag is false. Keep the model, K=8 settings and executable checks fixed. Use fresh servers, alternate prompt order, and include new pricing variants. Report first-attempt passes and elapsed time to a passing edit. This experiment is planned.

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Repeat two fixed tasks with fresh drafting state immediately after endurance.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+out=${1:?provide the result root}
+layout=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["winner"])' "$out/layout-choice.json")
+export X2_NGRAM_K=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["winner"])' "$out/choice.json")
+flags=()
+if [[ $layout == merged ]]; then flags=(--merged); fi
+for name in parser ledger; do
+    python "$here/coding.py" "$out/post-sustained/$name" --case "$name" --warm-files "${flags[@]}"
+done

@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import json
+import re
 import runpy
 import statistics
 from pathlib import Path
@@ -19,6 +20,25 @@ def quantile(values, q):
 
 def records(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def timed_requests(folder):
+    rows = records(folder/'requests.jsonl')
+    if all('prompt_ms' in r for r in rows):
+        return rows
+    # Earlier requests retained this exact counter in the server timing log.
+    text = (folder/'server.log').read_text(errors='replace')
+    timings = re.findall(r'prompt eval time =\s*([\d.]+) ms /\s*(\d+) tokens',text)
+    assert len(timings)==sum(len(r['attempts']) for r in rows)
+    it = iter(timings)
+    for r in rows:
+        total = 0
+        for attempt in r['attempts']:
+            elapsed, tokens = next(it)
+            assert int(tokens)==attempt['prompt_n']
+            total += float(elapsed)
+        r['prompt_ms'] = total
+    return rows
 
 
 def read_screen(folder, rounds):
@@ -54,6 +74,7 @@ def metrics(rows):
     rates = [r['tok_s'] for r in rows]
     durations = [r['checked_s'] for r in good]
     return dict(n=len(rows), passed=len(good), first_pass=sum(r['first_pass'] for r in rows),
+        median_prefill_tok_s=round(median(1000*r['prompt_n']/r['prompt_ms'] for r in rows),3),
         median_tok_s=round(median(rates),3), p10_tok_s=round(quantile(rates,.10),3),
         median_passing_s=round(median(durations),4) if durations else None,
         p95_passing_s=round(quantile(durations,.95),4) if durations else None,
@@ -66,7 +87,7 @@ def ab_results(root):
     for n in range(1,7):
         for case in CASES:
             for k in (0,8):
-                local = records(root / f'{n}-{case}-k{k}/requests.jsonl')
+                local = timed_requests(root / f'{n}-{case}-k{k}')
                 assert [r['kind'] for r in local] == ['first','repeat']
                 for r in local:
                     assert r['case'] == case
@@ -104,7 +125,7 @@ def summarize(root, output):
                 both_passed=len(ratios),
                 median_paired_time_change_pct=round((median(ratios)-1)*100,2) if ratios else None)
     summary['paired_edits'] = comparisons
-    cols = ['case','kind','sequence','prompt_sha','answer_sha','first_pass','checked','error','prompt_n',
+    cols = ['case','kind','sequence','prompt_sha','answer_sha','first_pass','checked','error','prompt_n','prompt_ms',
             'output_n','tok_s','draft','accepted','request_s','checked_s','elapsed_s','storage_read_bytes','major_faults']
     output.mkdir(parents=True,exist_ok=True)
     export_tsv(output / 'edit-runs.tsv.gz',ab,['round','k'] + cols)
@@ -124,7 +145,7 @@ def summarize(root, output):
                 prep.append(dict(arm=arm,case=case,round=n,ready_s=config['server_ready_s'],
                                  warm_s=config['residency']['elapsed_s'],
                                  min_resident=min(config['residency']['after'].values())))
-                layout_rows.extend(dict(r,arm=arm,round=n) for r in records(directory/'requests.jsonl'))
+                layout_rows.extend(dict(r,arm=arm,round=n) for r in timed_requests(directory))
     summary['layout'] = dict(fixed=fixed,selection=layout, cases={
         f'{case}-{kind}-{arm}':metrics([r for r in layout_rows if r['case']==case and r['kind']==kind and r['arm']==arm])
         for case in CASES for kind in ('first','repeat') for arm in ('stock','merged')})
@@ -167,6 +188,17 @@ def summarize(root, output):
         windows=windows, cases={f'{c}-{k}':metrics([r for r in work if r['case']==c and r['kind']==k])
         for c in CASES for k in ('first','repeat')},
         anchors=[{k:r[k] for k in ['elapsed_s','checked','tok_s','draft','accepted','answer_sha','output_n']} for r in anchors])
+    post = {}
+    for case in ('parser','ledger'):
+        folder = root/'post-sustained'/case
+        check, = records(folder/'requests.jsonl')
+        post_config = json.loads((folder/'configuration.json').read_text())
+        assert post_config['ngram_k']==config['ngram_k'] and post_config['layout']==config['layout']
+        reference = [r for r in layout_rows if r['case']==case and r['kind']=='first' and r['arm']==config['layout']]
+        post[case] = dict(checked=check['checked'], tok_s=check['tok_s'], checked_s=check['checked_s'],
+            prior_median_tok_s=median(r['tok_s'] for r in reference), cpu_start_c=records(folder/'samples.jsonl')[0]['cpu_c'],
+            seconds_after_soak=(folder/'configuration.json').stat().st_mtime-(root/'sustained/requests.jsonl').stat().st_mtime)
+    summary['post_endurance'] = post
     export_tsv(output / 'sustained-requests.tsv.gz',soak,cols)
     export_tsv(output / 'sustained-telemetry.tsv.gz',samples,['elapsed_s','cpu_c','rss_kib','available_kib','usb'])
     (output / 'results.json').write_text(json.dumps(summary,indent=2)+'\n')

@@ -38,6 +38,17 @@ static void transfer(int input, int output, const Piece &piece) {
     while (left) {
         auto n = copy_file_range(input, &from, output, &to, std::min(left, size_t(32 << 20)), 0);
         if (n < 0 && errno == EINTR) continue;
+        if (n < 0 && (errno == EXDEV || errno == EOPNOTSUPP || errno == ENOSYS || errno == EINVAL)) {
+            // The original shards can live on another filesystem.
+            static std::vector<unsigned char> buffer(1 << 20);
+            size_t count = std::min(left, buffer.size());
+            require(pread(input, buffer.data(), count, from) == ssize_t(count), "short buffered read");
+            require(pwrite(output, buffer.data(), count, to) == ssize_t(count), "short buffered write");
+            from += count;
+            to += count;
+            n = count;
+        }
+        require(n != 0, "unexpected end of source tensor");
         require(n > 0, "copy_file_range: " + std::string(strerror(errno)));
         left -= n;
     }
@@ -128,4 +139,5 @@ int main(int argc, char **argv) {
     gguf_free(src);
     ggml_free(meta);
     ggml_free(shapes);
+    return 0;
 }

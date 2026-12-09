@@ -32,7 +32,7 @@ The separate b13056 build preserves Qwen4's SwiGLU gate-times-up activation when
 
 The converter combines the 40 main layers. For each of the 256 experts it copies its 512 gate rows followed by its 512 up rows, preserving the IQ4_XS blocks. It compares every copied payload against its source, including the untouched tensors and the Engram table. It updates both split headers and writes separate model files under the install root. Allow approximately 30 GiB for the two new shards. The original files remain available for paired comparisons.
 
-After the kernel and drafting screens, run the following before the endurance command. The diagnostic stage needs the separate [CPU profiler build](../coding-profile/README.md#reproduce). The layout trials use K=8 in both arms and six alternating fresh starts per case and layout.
+After the kernel and drafting screens, run the following before the endurance command. The diagnostic stage needs the separate [CPU profiler build](../coding-profile/README.md#reproduce). The layout trials use K=8 in both arms and six fresh starts per case and layout. The three cases run as a block for each layout. The first layout alternates by round, and the case order rotates. The harness reads uncached model pages before each timed layout case, records both shards’ measured page residency, and counts server storage reads and major faults during each request.
 
 ```bash
 ./accelerators/coding-profile/build-profiler
@@ -50,9 +50,20 @@ flags=()
 if [[ $layout == merged ]]; then flags=(--merged); fi
 export X2_NGRAM_K=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["winner"])' "$out/choice.json")
 python "$suite/coding.py" "$out/sustained" --minutes 66 "${flags[@]}"
+"$suite/post-check" "$out"
 python "$suite/report.py" "$out" "$out/report"
 # Optional figure, using a Python environment with matplotlib.
 python "$suite/plot.py" "$out/report"
 ```
 
 Pass `--merged` to the endurance command only if `layout-choice.json` selects it. The selection requires matching greedy token IDs on all three fixed prompts, at least as many checked and first-attempt passes, a median paired request-time improvement of at least 2% across the six case/repeat categories, and at most a 2% regression on any first presentation. The trace build checks CPU dispatch on the merged expert weights in all 40 layers. All timed requests use release libraries.
+
+The layout decision also checks the same timing thresholds on pairs where each server read at most 64 MiB during the request. At least three such matched pairs per case and request type are required for promotion. The quoted end-to-end timings retain all qualified runs, including page faults.
+
+To launch the experimental model manually using the same single-slot CPU settings, select both the patched runtime and its matching shard. The first shard locates the second in the same directory.
+
+```bash
+X2_CPU_BIN="$AI_ROOT/paired-layout/bin" \
+X2_MODEL="$AI_ROOT/paired-layout/model/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" \
+PORT=8080 ./accelerators/x2-kernels/run-sme-document
+```

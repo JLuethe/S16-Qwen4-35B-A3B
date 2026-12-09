@@ -96,7 +96,7 @@ def checked(port, case, prompt):
             diagnostic = '\n'.join(diagnostic.splitlines()[-5:])[:700]
         timing = reply['timings']
         attempts.append(dict(error=error, answer_sha=hashlib.sha256(text.encode()).hexdigest(),
-            predicted_ms=timing['predicted_ms'], output_n=timing['predicted_n'],
+            prompt_ms=timing['prompt_ms'], predicted_ms=timing['predicted_ms'], output_n=timing['predicted_n'],
             prompt_n=timing['prompt_n'], draft=timing.get('draft_n',0),
             accepted=timing.get('draft_n_accepted',0), finish=choice['finish_reason']))
         if error:
@@ -113,7 +113,8 @@ def checked(port, case, prompt):
     return dict(checked=not error, error=error, first_pass=not attempts[0]['error'],
                 prompt_sha=hashlib.sha256(prompt.encode()).hexdigest(), answer_sha=attempts[-1]['answer_sha'],
                 request_s=answered-start, checked_s=elapsed, attempts=attempts,
-                prompt_n=sum(a['prompt_n'] for a in attempts), output_n=output,
+                prompt_n=sum(a['prompt_n'] for a in attempts), prompt_ms=sum(a['prompt_ms'] for a in attempts),
+                output_n=output,
                 tok_s=1000*output/predicted_ms, draft=sum(a['draft'] for a in attempts),
                 accepted=sum(a['accepted'] for a in attempts))
 

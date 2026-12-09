@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Build the single replacement library for one test arm on the configured research laptop.
+set -euo pipefail
+case ${1:-} in
+    checkpoint) commit=882eca0e; patch=checkpoint; library=libllama-server-impl.so; target=llama-server-impl ;;
+    cpu|trace) commit=65c9b158; patch=i8mm; library=libggml-cpu.so; target=ggml-cpu ;;
+    *) echo "Usage: build-arm {checkpoint|cpu|trace}" >&2; exit 2 ;;
+esac
+arm=$1
+lab="$HOME/local-ai/qwen4-cpu"
+work="$lab/cache-i8mm"
+base="$lab/dec07-mtp-update"
+src="$work/rebuild-$arm/src"
+build="$work/rebuild-$arm/build"
+here=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$work/rebuild-$arm"
+[[ $(git -C "$base/src" rev-parse HEAD) = d7e1e799b8d5c0c510b6656e079df62fe4f889ac ]]
+if [[ ! -d $src/.git ]]; then
+    git clone -q "file://$base/src" "$src"
+    git -C "$base/src" diff HEAD | git -C "$src" apply
+fi
+patch_file="$work/rebuild-$arm/$patch.diff"
+gh api "repos/ggml-org/llama.cpp/commits/$commit" -H 'Accept: application/vnd.github.diff' > "$patch_file"
+if [[ $patch = checkpoint ]]; then
+    hash=8589a5b88789a8e3fd03acbafcb3990fca88bf8337831541322a14962760d0e4
+else
+    hash=be6a2ecdb53582d72a4340d17dc29d1ce77e701ab4330328b7d9e4f3d0d735aa
+fi
+printf '%s  %s\n' "$hash" "$patch_file" | sha256sum -c -
+apply_once() {
+    if ! git -C "$src" apply --reverse --check "$1" 2>/dev/null; then git -C "$src" apply "$1"; fi
+}
+apply_once "$patch_file"
+if [[ $arm = trace ]]; then apply_once "$here/trace.patch"; fi
+cmake -S "$src" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod \
+    -DGGML_CPU_KLEIDIAI=ON -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_MTMD=OFF \
+    -DFETCHCONTENT_SOURCE_DIR_KLEIDIAI="$lab/llama-tuned/build/_deps/kleidiai-src"
+cmake --build "$build" --target "$target" --parallel "${BUILD_JOBS:-8}"
+mkdir -p "$work/$arm-bin"
+cp -a "$base/build/bin/." "$work/$arm-bin/"
+cp "$(readlink -f "$build/bin/$library")" "$(readlink -f "$work/$arm-bin/$library")"

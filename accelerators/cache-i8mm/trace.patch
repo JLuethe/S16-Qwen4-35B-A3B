@@ -1,0 +1,43 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1197,6 +1197,17 @@
+ 
+ // ggml_compute_forward_mul_mat
+ 
++// Counts cover useful chunks that actually enter the GGML vector-dot path.
++// The old rectangle is calculated for the same logical chunk ID.
++static unsigned long long qwen_chunk_counts[2][5];
++static void __attribute__((destructor)) qwen_print_chunks(void) {
++    for (int i = 0; i < 2; ++i) {
++        fprintf(stderr, "QWEN_CHUNKS batch=%s all=%llu two=%llu layout_changed=%llu promoted=%llu demoted=%llu\n",
++            i ? "many" : "one", qwen_chunk_counts[i][0], qwen_chunk_counts[i][1],
++            qwen_chunk_counts[i][2], qwen_chunk_counts[i][3], qwen_chunk_counts[i][4]);
++    }
++}
++
+ static void ggml_compute_forward_mul_mat_one_chunk(
+     const struct ggml_compute_params * params,
+     struct ggml_tensor * dst,
+@@ -1555,6 +1566,22 @@
+         if ((nr0 % 2 != 0) || (ne11 % 2 != 0) || ((ir0_end - ir0_start) % 2 != 0) || ((ir1_end - ir1_start) % 2 != 0)) {
+             num_rows_per_vec_dot = 1;
+         }
++
++        if (ir0_start < ir0_end && ir1_start < ir1_end) {
++            const int64_t old_dr0 = (nr0 + nchunk0 - 1) / nchunk0;
++            const int64_t old_dr1 = (nr1 + nchunk1 - 1) / nchunk1;
++            const int64_t old_extent0 = MIN(old_dr0, nr0 - old_dr0 * ith0);
++            const int64_t old_extent1 = MIN(old_dr1, nr1 - old_dr1 * ith1);
++            const bool old_two = old_extent0 > 0 && old_extent1 > 0 && vec_dot_num_rows == 2 &&
++                (nr0 % 2 == 0) && (ne11 % 2 == 0) && (old_extent0 % 2 == 0) && (old_extent1 % 2 == 0);
++            const bool two = num_rows_per_vec_dot == 2;
++            unsigned long long *counts = qwen_chunk_counts[ne11 != 1];
++            __atomic_fetch_add(&counts[0], 1, __ATOMIC_RELAXED);
++            if (two) __atomic_fetch_add(&counts[1], 1, __ATOMIC_RELAXED);
++            if (old_dr0 != dr0 || old_dr1 != dr1) __atomic_fetch_add(&counts[2], 1, __ATOMIC_RELAXED);
++            if (two && !old_two) __atomic_fetch_add(&counts[3], 1, __ATOMIC_RELAXED);
++            if (!two && old_two) __atomic_fetch_add(&counts[4], 1, __ATOMIC_RELAXED);
++        }
+         ggml_compute_forward_mul_mat_one_chunk(params, dst, src0->type, num_rows_per_vec_dot, ir0_start, ir0_end, ir1_start, ir1_end);
+ 
+         if (nth >= nchunk0 * nchunk1) {

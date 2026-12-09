@@ -43,6 +43,8 @@ These steps start a single-slot local API on the 48 GB Snapdragon X2-90 Zenbook 
 
    Stop the CPU server before running the Hexagon check. The check also verifies **531.25 MiB** of model weights on HTP0. Single-token generation uses the CPU.
 
+**Clean-checkout verification.** Both runtimes were rebuilt on the UX3607OA with GCC 16.1.1, CMake 4.5.1 and kernel `7.3.6-29-omarchy`. The validation reused checksum-verified copies of the two model files, the ASUS download and the Snapdragon release archive. It fetched the pinned engine sources, patches, KleidiAI and FastRPC, and rebuilt the server, adapters and FastRPC library. The patched source diffs matched the two original benchmark trees. Both servers answered `ORBIT-378` on 1,131 input tokens and logged dispatch on all 30 SME weights. The Hexagon server also reported a 531.25 MiB HTP0 model buffer. The checks ran one server at a time on private ports.
+
 Both BF16 daily trials used this launcher. A cold layer waits for a 512-token batch before packing. Already prepared layers handle batches of 64–512 tokens. The 30 layers add about **1.41 GiB** of packed weights. [Launcher](run-sme-document)
 
 ## Daily-profile results

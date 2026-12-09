@@ -2,6 +2,30 @@
 
 The parser fixture asks Qwen to repair escaping of commas and backslashes. The pricing fixture asks it to extract a shared discount function while preserving exceptions and integer rounding. Each request supplies the original source and requests full replacement files as JSON. The checks execute the returned files under Bubblewrap with a read-only project, a separate network namespace, and CPU, memory and time limits.
 
+## Results on the 48 GB Zenbook A16
+
+On December 8, 2026, all eight fresh-server runs passed their executable checks. Each task produced byte-identical visible output across both release and diagnostic runs. The laptop was on USB power with the power-saver profile. The numbers below measure generation after prompt processing. Request time includes both phases and excludes server startup and the Python correctness checks. [Per-run results](results.json)
+
+| Fresh edit | Input / output tokens | Release generation, two runs | Release request time | Diagnostic generation |
+|---|---:|---:|---:|---:|
+| Repair the escaped-tag parser | 125 / 174 | 34.48–34.76 tok/s | 6.12–6.17 s | 34.01–34.05 tok/s |
+| Refactor discount calculation | 182 / 87 | 34.13–34.25 tok/s | 4.50–4.51 s | 33.26–33.45 tok/s |
+
+A sampled single-token graph took **28.37 ms** on average across 64 detailed samples. The three largest ordinary projections together used **9.44 ms (33.3%)**. The separate routed-expert gate, up and down multiplications together used **5.16 ms (18.2%)**. These groups account for just over half the sampled wall time.
+
+| Operation | Mean ms per sampled single-token graph | Share of sampled time |
+|---|---:|---:|
+| Attention QKV and gate projection, Q5_K | 4.08 | 14.4% |
+| Vocabulary output projection, Q6_K | 3.35 | 11.8% |
+| State-space output projection, Q8_0 | 2.02 | 7.1% |
+| Routed expert up, IQ4_XS | 1.77 | 6.2% |
+| Routed expert gate, IQ4_XS | 1.70 | 6.0% |
+| Routed expert down, Q4_K | 1.69 | 5.9% |
+
+K=8 produced **173 single-token generation graphs** in each parser trace. In each pricing trace there were **77 single-token graphs and two width-nine verification graphs**. The server reported seven accepted draft tokens out of eight in each pricing run. The two verification graphs together took about 283 ms per request. Neither landed on the one-in-eight detailed sampling interval, so their individual kernel costs are unknown. A speed comparison against speculation off would require a separate matched control. [Trace and server counters](results.json)
+
+For a new CPU kernel, the first experiment I would run is a paired expert gate/up projection using the existing IQ4_XS weights and one shared activation. Those two operations together cost 3.47 ms per single-token graph. First measure a single layer against the existing CPU kernels, check both outputs against the reference, then time the two complete edits again if it wins. The earlier prose measurements already put the three large ordinary projections close to the measured time to stream their weights from RAM. [Earlier memory and packing tests](../MATRIX-DECODE-RESULTS.md)
+
 ## Reproduce
 
 1. Follow the CPU document setup through the model check. Keep the same `AI_ROOT`. Stop the foreground server to free its memory. [Build the b13056 CPU runtime](../x2-kernels/PROMPT-PATHS.md#run-the-cpu-document-profile)

@@ -19,6 +19,8 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 | Repeating a similar code edit | CPU, `UD-Q4_K_XL`, n-gram K=8 | 60.42 tokens/s on repeated edits and 31.81 on the first edit. This is the installer's CPU profile. |
 | Reading a new long document | `UD-Q4_K_XL`, wide Hexagon NPU placement for the prompt, CPU generation, K=8, `--cache-ram 512` | First visible answer on a 7k-token input in 40.99 s and 41.24 s in two sessions. Ordinary chat was about 28.7 tokens/s. |
 
+The CPU and Hexagon document launchers can both be built from a clean checkout. Each passed a 1,131-token recall check on this A16. For fresh coding, two checked CPU edits ran at **34.13–34.76 output tokens/s**. The attention QKV/gate projection was the largest single operation at **4.08 ms** per sampled single-token graph. [Step-by-step document setup](accelerators/x2-kernels/PROMPT-PATHS.md#run-the-cpu-document-profile) · [Coding profiles and reproducible tests](accelerators/coding-profile/README.md)
+
 ## Software, settings and custom changes
 
 ### Hardware and software

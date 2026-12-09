@@ -74,14 +74,15 @@ def variant(name, sequence, directory):
         'as a JSON string. No prose, tests, or extra files.\nCurrent files:\n') + json.dumps(originals)
 
 
-def checked(port, case, prompt):
+def checked(port, case, prompt, *, json_object=False):
     start = time.monotonic()
     messages = [dict(role='user', content=prompt)]
     attempts = []
+    response_options = {'response_format': {'type': 'json_object'}} if json_object else {}
     for attempt in range(2):
         reply = api['request'](port, '/v1/chat/completions', dict(model='qwen4-cpu', messages=messages,
             temperature=0, seed=42, max_tokens=1536, cache_prompt=False,
-            chat_template_kwargs={'enable_thinking': False}))
+            chat_template_kwargs={'enable_thinking': False}, **response_options))
         answered = time.monotonic()
         choice = reply['choices'][0]
         text = choice['message']['content'].strip()
@@ -186,6 +187,8 @@ def experiment(args):
                       server_ready_s=startup_s, shards=[p.name for p in shards], library_sha256=library_hash,
                       cpus=sorted(os.sched_getaffinity(pid)), power_profile=subprocess.check_output(
                           ['powerprofilesctl','get'],text=True).strip())
+        if args.variant is not None:
+            config.update(variant=args.variant, json_object=args.json_object)
         if args.warm_files or args.minutes:
             config['residency'] = warm(shards)
         (args.output / 'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
@@ -203,12 +206,12 @@ def experiment(args):
                 name = CASES[sequence % len(CASES)] if args.minutes else args.case
                 with tempfile.TemporaryDirectory() as td:
                     case = Path(td)
-                    prompt = variant(name, sequence // len(CASES) if args.minutes else None, case)
+                    prompt = variant(name, sequence // len(CASES) if args.minutes else args.variant, case)
                     for kind in (('first','repeat') if args.minutes or args.repeat else ('fresh',)):
                         if USB.read_text().strip() != '1':
                             raise RuntimeError('USB supply offline')
                         before = io_counters(pid)
-                        result = checked(port, case, prompt)
+                        result = checked(port, case, prompt, json_object=args.json_object)
                         after = io_counters(pid)
                         result.update(storage_read_bytes=after[0]-before[0], major_faults=after[1]-before[1])
                         result.update(case=name, sequence=sequence, kind=kind, elapsed_s=time.monotonic()-start)
@@ -232,4 +235,9 @@ if __name__ == '__main__':
     parser.add_argument('--warm-files', action='store_true', help='touch missing GGUF pages before timing')
     parser.add_argument('--merged', action='store_true', help='use the separate merged model and corrected Qwen4 build')
     parser.add_argument('--repeat', action='store_true', help='repeat the exact case in the same server')
-    experiment(parser.parse_args())
+    parser.add_argument('--variant', type=int, help='use this numbered variant of a single case')
+    parser.add_argument('--json-object', action='store_true', help='request a JSON object on the first and repair attempts')
+    args = parser.parse_args()
+    if args.minutes and (args.variant is not None or args.json_object):
+        parser.error('--variant and --json-object apply to single cases')
+    experiment(args)

@@ -71,3 +71,11 @@ X2_CPU_BIN="$AI_ROOT/paired-layout/bin" \
 X2_MODEL="$AI_ROOT/paired-layout/model/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" \
 PORT=8080 ./accelerators/x2-kernels/run-sme-document
 ```
+
+## Does JSON output mode improve checked edits?
+
+Run the six-prompt comparison after the main benchmark. It uses fresh instances of the selected stock build with K=8. Three variants had failures during endurance, and three were reserved for this comparison. Each prompt runs twice per arm in opposite order. The only request change is `response_format={"type":"json_object"}` on both initial and repair attempts. The checks validate the returned file paths, run the generated Python, and exercise the same behavior in each arm.
+
+```bash
+python accelerators/paired-experts/format-check.py "$out/format"
+```

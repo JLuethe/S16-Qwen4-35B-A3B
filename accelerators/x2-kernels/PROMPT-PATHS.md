@@ -6,13 +6,42 @@ The quickest IQ4_XS document result in this series used Hexagon and CPU SME toge
 
 ## Run the CPU document profile
 
-On the configured Zenbook, run these commands from the project root. The launcher serves the local API on port 8080. Set `PORT=8081` when that port is already occupied. Stop it with Ctrl+C.
+These steps start a single-slot local API on the 48 GB Snapdragon X2-90 Zenbook A16 under Omarchy. The two pinned IQ4_XS shards total 32.04 GB (29.84 GiB). Allow additional space for the source and builds. The CPU path uses the Prime cores numbered 6–17 and Arm SME BF16 instructions.
 
-```bash
-cd accelerators/x2-kernels
-./build-prompt-paths
-./run-sme-document
-```
+1. Install the build tools and clone the guide. Choose a persistent install directory separate from an existing research installation. Keep the same `AI_ROOT` for each command, including in a new terminal.
+
+   ```bash
+   omarchy pkg add base-devel cmake ninja git curl python util-linux
+   git clone https://github.com/JLuethe/S16-Qwen4-35B-A3B.git
+   cd S16-Qwen4-35B-A3B
+   export AI_ROOT="$HOME/local-ai/qwen4-document"
+   ```
+
+2. Build the tuned b13056 server and matching SME adapter, and download both SHA-256-checked model shards. To reuse a downloaded model, place both original-revision GGUF files under `$AI_ROOT/models/UD-IQ4_XS/` first. The installer checks their digests either way.
+
+   ```bash
+   ./accelerators/x2-kernels/prepare-document cpu
+   ```
+
+3. Check the model on a temporary loopback port. The check sends a document, requires the exact answer `ORBIT-378`, verifies that all 30 SME weights were packed, and stops its server. Then launch the persistent session in the foreground. Press Ctrl+C to stop it.
+
+   ```bash
+   python accelerators/x2-kernels/document_check.py
+   PORT=8080 ./accelerators/x2-kernels/run-sme-document
+   ```
+
+   The endpoint is `http://127.0.0.1:8080/v1/chat/completions`, with model alias `qwen4-cpu`. Choose another port if 8080 is busy. Allow enough free RAM for one full model instance.
+
+4. Optionally build the Hexagon-plus-SME profile on a UX3607OA with matching CDSP firmware. This can also be the first profile you build. It fetches its own b12973 server, Snapdragon plugin, ASUS board package and FastRPC sources. The installer checks the installed firmware hash against the OEM image, builds the host libraries under `AI_ROOT`, and reads the Windows package as an archive. The runtime embeds that directory's absolute path. Check the device permissions in the numbered NPU guide if the command below reports a missing permission. [Device access and firmware details](../BRINGUP.md#1-set-paths-and-check-device-access)
+
+   ```bash
+   omarchy pkg add libarchive libbsd libyaml xz
+   ./accelerators/x2-kernels/prepare-document hexagon
+   python accelerators/x2-kernels/document_check.py --hexagon
+   PORT=8080 ./accelerators/x2-kernels/run-sme-document --hexagon
+   ```
+
+   Stop the CPU server before running the Hexagon check. The check also verifies **531.25 MiB** of model weights on HTP0. Single-token generation uses the CPU.
 
 Both BF16 daily trials used this launcher. A cold layer waits for a 512-token batch before packing. Already prepared layers handle batches of 64–512 tokens. The 30 layers add about **1.41 GiB** of packed weights. [Launcher](run-sme-document)
 
@@ -67,7 +96,7 @@ The b13056 screen below used the same requests and one fresh process per configu
 
 All six parser repairs passed. On b13056 the separately built native Vulkan module still trailed CPU on document latency, although generation reached 34.60 tokens/s. Parallel FP32 packing reduced first-use latency while preserving the FP32 fixed completion. BF16 packing reduced both persistent weight storage and warm compute time. At 214 tokens the isolated BF16 projection took **5.22 ms** compared with **9.65 ms** for FP32 SME. BF16's worst relative RMS error was **0.235%** on the 64/214-token test inputs, within the 1% limit. The custom paths all fell back to ordinary CPU for the one-token numerical check. [Numerical checks](check-prompt-paths)
 
-## Reproduce on this laptop
+## Reproduce the historical Vulkan and kernel comparisons
 
 Run the following from `accelerators/x2-kernels` in the configured research checkout. The build uses the existing b12973 and b13056 GGML headers and CPU libraries, and the locally pinned KleidiAI source. The stock b12973 backend already exists in the accelerator research directory. The separate b13056 Vulkan build extracts the Vulkan and SPIR-V header packages into the research workspace and checks their SHA-256 digests against the local package database.
 

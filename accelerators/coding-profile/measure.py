@@ -35,22 +35,25 @@ def verify(case, files):
 
 
 def summarize(log):
-    groups = {}
+    groups = []
+    current_graph = None
     for line in log.splitlines():
         fields = line.split('\t')
         if fields[0] == 'QGRAPH':
             graph, width, ns = map(int, fields[1:])
-            groups[graph] = (width, ns, collections.Counter())
+            current_graph = graph
+            groups.append((width, ns, collections.Counter()))
         elif fields[0] == 'QNODE':
             _, graph, op, src, ns = fields
             name = re.sub(r'^blk\.\d+\.', '', src)
             group = f'{op} {name}' if op in ('MUL_MAT', 'MUL_MAT_ID') else op
-            groups[int(graph)][2][group] += int(ns)
+            if int(graph) != current_graph:
+                raise ValueError("Node record outside its graph")
+            groups[-1][2][group] += int(ns)
     if not groups:
         raise ValueError('No Qwen graph timing found')
     # These fixtures fit in one prompt batch. The following graphs verify drafts or decode.
-    values = list(groups.values())
-    first, *decode = values
+    first, *decode = groups
     if first[0] <= 32:
         raise ValueError(f'Unexpected first graph width {first[0]}')
     widths = collections.Counter(w for w, _, _ in decode)

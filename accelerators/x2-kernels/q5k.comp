@@ -1,0 +1,46 @@
+#version 450
+// One workgroup computes one output feature for up to four prompt tokens.
+// Weight blocks are the original little-endian 176-byte GGUF Q5_K blocks.
+layout(local_size_x = 64) in;
+layout(set=0,binding=0,std430) readonly buffer Weights { uint w[]; };
+layout(set=0,binding=1,std430) readonly buffer Inputs { float x[]; };
+layout(set=0,binding=2,std430) writeonly buffer Outputs { float y[]; };
+layout(push_constant) uniform Shape { uint k; uint n; uint m; } shape;
+shared vec4 partial[64];
+uint byte_at(uint pos) {
+    return (w[pos >> 2] >> (8u * (pos & 3u))) & 255u;
+}
+void main() {
+    uint row = gl_WorkGroupID.x, first = 4u * gl_WorkGroupID.y;
+    uint lane = gl_LocalInvocationID.x;
+    vec4 sum = vec4(0);
+    for (uint j = lane; j < shape.k; j += 64u) {
+        uint base = (row * (shape.k / 256u) + j / 256u) * 176u;
+        uint group = (j % 256u) / 32u, i = j % 32u;
+        vec2 factors = unpackHalf2x16(w[base / 4u]);
+        uint low = byte_at(base + 48u + (group / 2u) * 32u + i);
+        uint q = ((low >> (4u * (group % 2u))) & 15u)
+                 + 16u * ((byte_at(base + 16u + i) >> group) & 1u);
+        uint scale, minimum;
+        if (group < 4u) {
+            scale = byte_at(base + 4u + group) & 63u;
+            minimum = byte_at(base + 8u + group) & 63u;
+        } else {
+            uint extra = byte_at(base + 8u + group);
+            scale = (extra & 15u) | ((byte_at(base + group) >> 6u) << 4u);
+            minimum = (extra >> 4u) | ((byte_at(base + group + 4u) >> 6u) << 4u);
+        }
+        float weight = factors.x * float(scale) * float(q) - factors.y * float(minimum);
+        for (uint t=0; t<4u && first+t<shape.m; ++t)
+            sum[t] += weight*x[(first+t)*shape.k+j];
+    }
+    partial[lane] = sum;
+    barrier();
+    for (uint stride=32; stride>0; stride>>=1) {
+        if (lane<stride) partial[lane] += partial[lane+stride];
+        barrier();
+    }
+    if (lane==0)
+        for (uint t=0; t<4u && first+t<shape.m; ++t)
+            y[(first+t)*shape.n+row] = partial[0][t];
+}

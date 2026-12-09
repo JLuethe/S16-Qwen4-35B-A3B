@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+lab=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
+here=$(cd "$(dirname "$0")" && pwd)
+work=${X2_WORK:-"$lab/x2-kernels"}
+src="$work/src"
+mkdir -p "$work"
+if [[ ! -d "$src/.git" ]]; then git clone --depth 1 --branch b13084 https://github.com/ggml-org/llama.cpp "$src"; fi
+[[ $(git -C "$src" rev-parse HEAD) == 307ffd87481d64aea413003ac9e798669f06d4ce ]]
+(cd "$lab/patches" && sha256sum --check <<'HASHES'
+ca75b227d5222de4c222df6f9a41a643e86f54499682123591faef650ab6d0ee  PR-33837.diff
+2181e9cdd8fd9787fc93b86378a2249bd7df9115f8392d8075eb5f1280a7898b  PR-33872.diff
+e598479b803dc352524a76a33ef82aafd2fdfe1866460e544947b1e95e016359  PR-33873.diff
+HASHES
+)
+for patch in "$lab"/patches/PR-{33837,33872,33873}.diff "$here/../research-leads-dec06/mtp-draft-threadpool.patch"; do
+    if ! git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then git -C "$src" apply "$patch"; fi
+done
+cmake -S "$src" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod \
+    -DGGML_CPU_KLEIDIAI=ON -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_MTMD=OFF \
+    -DFETCHCONTENT_SOURCE_DIR_KLEIDIAI="$lab/llama-tuned/build/_deps/kleidiai-src"
+cmake --build "$work/build" --target llama-server --parallel "${BUILD_JOBS:-8}"

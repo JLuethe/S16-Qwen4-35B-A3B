@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+lab=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
+work=${X2_WORK:-"$lab/x2-kernels"}
+base="$lab/dec07-mtp-update"
+lib="$base/build/bin"
+kai="$lab/llama-tuned/build/_deps/kleidiai-src"
+vk=${VULKAN_HEADERS:-"$lab/followup-dec06/grok-trials/mesa-src/include"}
+mkdir -p "$work"
+glslc -O "$here/q5k.comp" -o "$work/q5k.spv"
+c++ -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers -fopenmp \
+    -I"$base/src/ggml/include" -I"$kai" -I"$vk" "$here/projection.cpp" \
+    -L"$lib" -Wl,-rpath-link,"$lib" -lggml-cpu -lggml-base -lggml -lvulkan -o "$work/projection"

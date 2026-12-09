@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
+runtime="$root/dec07-mtp-update"
+build="$root/coding-profile/build"
+src="$root/coding-profile/src"
+test -x "$runtime/build/bin/llama-server"
+mkdir -p "$(dirname "$src")"
+if [[ ! -d "$src" ]]; then
+    stage=$(mktemp -d "$(dirname "$src")/source.XXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    git clone -q --local "$runtime/src" "$stage"
+    git -C "$runtime/src" diff --binary HEAD | git -C "$stage" apply -
+    git -C "$stage" apply "$here/graph-timing.patch"
+    mv -T "$stage" "$src"
+fi
+cmake -S "$src" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF \
+    -DGGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod -DGGML_CPU_KLEIDIAI=ON \
+    -DFETCHCONTENT_SOURCE_DIR_KLEIDIAI="$runtime/build/_deps/kleidiai-src" \
+    -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF -DGGML_CUDA=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_MTMD=OFF
+cmake --build "$build" --target ggml-cpu --parallel "${BUILD_JOBS:-6}"
+# Use the matched release server and model libraries with just this CPU backend replaced.
+for file in "$runtime/build/bin/"*; do
+    name=${file##*/}
+    [[ -e "$build/bin/$name" ]] || ln -sfn "$file" "$build/bin/$name"
+done

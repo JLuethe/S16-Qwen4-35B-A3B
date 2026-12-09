@@ -1,0 +1,1 @@
+Change split_tags so a backslash escapes a comma or a backslash. Keep the backslash for unknown escapes and a trailing backslash. Strip whitespace and discard empty tags after parsing.

@@ -1,0 +1,1 @@
+Extract a shared private _discount(subtotal, premium) that validates subtotal and returns the discount. Both quote and savings must call it. Preserve the public signatures, integer rounding and exceptions.

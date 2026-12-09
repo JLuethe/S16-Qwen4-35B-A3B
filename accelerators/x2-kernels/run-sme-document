@@ -4,7 +4,7 @@ set -euo pipefail
 lab=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
 work=${X2_WORK:-"$lab/prompt-paths"}
 version=b13056
-lib="$lab/dec07-mtp-update/build/bin"
+lib=${X2_CPU_BIN:-"$lab/dec07-mtp-update/build/bin"}
 device=none
 placement=()
 backend_env=("LD_LIBRARY_PATH=$lib")

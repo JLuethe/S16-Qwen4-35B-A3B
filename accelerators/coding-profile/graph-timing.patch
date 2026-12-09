@@ -1,0 +1,74 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -3299,6 +3299,12 @@
+     return 0;
+ }
+ 
++static uint64_t profile_clock_ns(void) {
++    struct timespec now;
++    clock_gettime(CLOCK_MONOTONIC, &now);
++    return (uint64_t) now.tv_sec * 1000000000 + now.tv_nsec;
++}
++
+ static thread_ret_t ggml_graph_compute_thread(void * data) {
+     struct ggml_compute_state * state = (struct ggml_compute_state *) data;
+     struct ggml_threadpool    * tp    = state->threadpool;
+@@ -3327,6 +3333,28 @@
+     GGML_PRINT_DEBUG("thread #%d compute-start cplan %p last-graph %d\n", state->ith, (const void *)cplan, state->last_graph);
+ #endif
+ 
++    // Diagnostic build, one server slot. Only the lead worker takes timestamps.
++    static _Thread_local unsigned serial;
++    unsigned graph = 0;
++    int64_t width = 0;
++    if (state->ith == 0 && getenv("QWEN_GRAPH_TRACE") != NULL) {
++        graph = ++serial;
++        for (int i = 0; i < cgraph->n_nodes; ++i) {
++            if (cgraph->nodes[i]->op == GGML_OP_GATED_DELTA_NET) {
++                width = cgraph->nodes[i]->src[2]->ne[2];
++                break;
++            }
++        }
++    }
++    // Capture all batch widths in graph totals and one detailed graph in eight.
++    struct node_sample { int index; uint64_t ns; };
++    struct node_sample * samples = NULL;
++    if (width && graph % 8 == 0) {
++        samples = malloc(sizeof(*samples) * cgraph->n_nodes);
++        GGML_ASSERT(samples);
++    }
++    int count = 0;
++    const uint64_t graph_start = width ? profile_clock_ns() : 0;
+     for (int node_n = 0; node_n < cgraph->n_nodes && atomic_load_explicit(&tp->abort, memory_order_relaxed) != node_n; node_n++) {
+         struct ggml_tensor * node = cgraph->nodes[node_n];
+ 
+@@ -3341,6 +3369,8 @@
+ 
+         // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
+         // Try fused ops, fall back to normal compute
++        const int first_node = node_n;
++        const uint64_t start = samples ? profile_clock_ns() : 0;
+         const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
+         if (n_fused > 0) {
+             node_n += n_fused;
+@@ -3357,6 +3387,20 @@
+         if (node_n + 1 < cgraph->n_nodes) {
+             ggml_barrier(state->threadpool);
+         }
++        if (samples) {
++            samples[count++] = (struct node_sample){ first_node, profile_clock_ns() - start };
++        }
++    }
++    if (width) {
++        const uint64_t elapsed = profile_clock_ns() - graph_start;
++        fprintf(stderr, "QGRAPH\t%u\t%lld\t%llu\n", graph, (long long) width, (unsigned long long) elapsed);
++        for (int i = 0; i < count; ++i) {
++            const struct ggml_tensor * n = cgraph->nodes[samples[i].index];
++            const char * weight = n->src[0] ? n->src[0]->name : "-";
++            fprintf(stderr, "QNODE\t%u\t%s\t%s\t%llu\n", graph, ggml_op_name(n->op), weight,
++                    (unsigned long long) samples[i].ns);
++        }
++        free(samples);
+     }
+ 
+ #ifdef GGML_USE_OPENMP

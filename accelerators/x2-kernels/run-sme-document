@@ -28,10 +28,15 @@ if [[ ! -r "$work/prompt-$version.so" ]]; then
     echo "Build the $version adapter with ./build-prompt-paths first." >&2
     exit 1
 fi
+case ${X2_NGRAM_K:-8} in
+    8) drafting=(--spec-type ngram-mod --spec-ngram-mod-n-max 8) ;;
+    0) drafting=(--spec-type none) ;;
+    *) echo "X2_NGRAM_K must be 8 or 0" >&2; exit 2 ;;
+esac
 exec uclampset -m 0 -M 560 taskset -c 6-17 env "${backend_env[@]}" \
     LD_PRELOAD="$work/prompt-$version.so" X2_PROMPT_ENGINE=sme-bf16 \
     X2_PROMPT_LAYERS=30 X2_PROMPT_COLD_MIN=512 \
     "$lib/llama-server" -m "$model" --alias qwen4-cpu --host 127.0.0.1 --port "${PORT:-8080}" \
     -t 12 -tb 12 --cpu-range 6-17 --cpu-range-batch 6-17 --cpu-strict 1 --cpu-strict-batch 1 \
     -np 1 -c 8192 --load-mode mmap --lazy-mode off --no-repack -fa on -ctk f16 -ctv f16 \
-    --cache-ram 512 --no-op-offload -ngl 0 --device "$device" "${placement[@]}" --spec-type ngram-mod --spec-ngram-mod-n-max 8
+    --cache-ram 512 --no-op-offload -ngl 0 --device "$device" "${placement[@]}" "${drafting[@]}"

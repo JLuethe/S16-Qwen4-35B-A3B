@@ -3,7 +3,7 @@
 @@ -3299,6 +3299,12 @@
      return 0;
  }
- 
+
 +static uint64_t profile_clock_ns(void) {
 +    struct timespec now;
 +    clock_gettime(CLOCK_MONOTONIC, &now);
@@ -16,7 +16,7 @@
 @@ -3327,6 +3333,28 @@
      GGML_PRINT_DEBUG("thread #%d compute-start cplan %p last-graph %d\n", state->ith, (const void *)cplan, state->last_graph);
  #endif
- 
+
 +    // Diagnostic build, one server slot. Only the lead worker takes timestamps.
 +    static _Thread_local unsigned serial;
 +    unsigned graph = 0;
@@ -41,9 +41,9 @@
 +    const uint64_t graph_start = width ? profile_clock_ns() : 0;
      for (int node_n = 0; node_n < cgraph->n_nodes && atomic_load_explicit(&tp->abort, memory_order_relaxed) != node_n; node_n++) {
          struct ggml_tensor * node = cgraph->nodes[node_n];
- 
+
 @@ -3341,6 +3369,8 @@
- 
+
          // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
          // Try fused ops, fall back to normal compute
 +        const int first_node = node_n;
@@ -70,5 +70,5 @@
 +        }
 +        free(samples);
      }
- 
+
  #ifdef GGML_USE_OPENMP

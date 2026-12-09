@@ -66,7 +66,7 @@ if __name__ == '__main__':
     with tempfile.NamedTemporaryFile(prefix='qwen-document-', suffix='.log', delete=False) as f:
         log = Path(f.name)
     print(f'Server log: {log}', flush=True)
-    with server(log, args.hexagon) as (port, pid):
+    with server(log, args.hexagon, LLAMA_ARG_LOG_VERBOSITY='3') as (port, pid):
         prompt = '\n'.join(f'Shelf {i} holds paper.' for i in range(120))
         reply = chat(port, prompt + '\nThe access code is ORBIT-378. Reply with only the access code.', 32)
         answer = reply['choices'][0]['message']['content'].strip()

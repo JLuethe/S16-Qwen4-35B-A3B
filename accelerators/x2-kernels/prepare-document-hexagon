@@ -9,7 +9,11 @@ oem="$lab/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
 rpc="$lab/fastrpc-src"
 source "$here/../build-inputs.sh"
 fw_sha=acf13d29288d283793f418a36650e8a261eed927d30de109a59cb2210f458794
-xz -dc /usr/lib/firmware/qcom/glymur/ASUSTeK/UX3607OA/qccdsp8480.mbn.xz | sha256sum | grep -q "^$fw_sha "
+installed=$(xz -dc /usr/lib/firmware/qcom/glymur/ASUSTeK/UX3607OA/qccdsp8480.mbn.xz | sha256sum)
+if [[ ${installed%% *} != "$fw_sha" ]]; then
+    echo "Installed UX3607OA CDSP firmware differs from the pinned ASUS image." >&2
+    exit 1
+fi
 archive=llama-b12973-bin-linux-arm64-snapdragon.tar.gz
 fetch_checked "https://github.com/ggml-org/llama.cpp/releases/download/b12973/$archive" "$downloads/$archive" dc48b12957ad489a828cfd9e09c642389196920b0e7aee23e3e36a15a0a5a855
 fetch_checked 'https://dlcdnets.asus.com/pub/ASUS/nb/Image/Driver/DriverPackage/50616/SOCPackage_forWebSite_Qualcomm_Z_V1.312.4500.0_50616.exe?model=UX3607OA' "$downloads/asus-bsp.exe" e8f2389ac5d4dfd30a1a8481ec3c1e282f24baea2898414351d0b6eb1fa8a0b3

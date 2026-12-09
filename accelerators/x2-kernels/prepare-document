@@ -7,8 +7,10 @@ source "$here/../build-inputs.sh"
 upstream=https://github.com/ggml-org/llama.cpp
 case ${1:-cpu} in
     cpu) mode=cpu; tag=b13056; commit=d7e1e799b8d5c0c510b6656e079df62fe4f889ac
+         expected_tree=31fb05deb9d441aec6428b2268141141f190d3921c73ae595114b2c66eeb5efa
          src="$root/dec07-mtp-update/src"; build="$root/dec07-mtp-update/build" ;;
     hexagon) mode=hexagon; tag=b12973; commit=59b716523f1ba73be12a9f0f51eb4c072b7fa523
+         expected_tree=176ec729592859678cb924c733adee82815669cfefcd85ed2305d9f559da30ce
          src="$root/accel-research/unified-src"; build="$root/accel-research/unified-build" ;;
     *) echo "Usage: $0 [cpu|hexagon]" >&2; exit 2 ;;
 esac
@@ -28,11 +30,13 @@ if [[ ! -d "$src" ]]; then
         fetch_checked 'https://github.com/abdelkareemkobo/llama.cpp/commit/86721d24c32a692dd0d7b4f1edb91f9370604180.patch' "$patch" 2315f53a37eb8edf1088b807b401023e8e0dd66b040445ed860722971973f8c0
     fi
     git -C "$stage" apply "$patch"
-    git -C "$stage" diff --binary HEAD | sha256sum >"$stage/.git/document-tree.sha256"
+    tree=$(git -C "$stage" diff --no-color --binary HEAD | sha256sum)
+    [[ ${tree%% *} == "$expected_tree" ]] || { echo "Patched source checksum differs for $tag" >&2; exit 1; }
     mv -T "$stage" "$src"
 fi
 [[ $(git -C "$src" rev-parse HEAD) == "$commit" ]]
-if ! (cd "$src" && git diff --binary HEAD | sha256sum -c --status .git/document-tree.sha256); then
+tree=$(git -C "$src" diff --no-color --binary HEAD | sha256sum)
+if [[ ${tree%% *} != "$expected_tree" ]]; then
     echo "Source differs from this installer. Select a separate AI_ROOT for the clean build." >&2
     exit 1
 fi

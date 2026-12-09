@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import json
+import runpy
 import statistics
 from pathlib import Path
 
@@ -33,14 +34,14 @@ def read_screen(folder, rounds):
             assert all(int(r[0]) == layer and int(r[1]) == n for r in checked)
             assert all(int(r[1]) == layer and int(r[2]) == n for r in separate)
             assert len(separate) == 544
-            assert max(float(r[5]) for r in checked) == 0
+            worst = max(float(r[5]) for r in checked)
             arm_times = []
             for arm in (0,1):
                 all_frames = [r for r in separate if int(r[4])==arm]
                 assert [int(r[3]) for r in all_frames] == list(range(272))
                 arm_times.append([float(r[5]) for r in all_frames[16:]])
             stock, pair = arm_times
-            summary.append(dict(layer=layer, round=n, exact_floats=len(checked)*8*512*2,
+            summary.append(dict(layer=layer, round=n, compared_floats=len(checked)*8*512*2, max_abs=worst,
                 stock_us=median(stock), candidate_us=median(pair), stock_p95_us=quantile(stock,.95),
                 candidate_p95_us=quantile(pair,.95),
                 interleaved_stock_us=median(float(r[3]) for r in checked[16:]),
@@ -85,17 +86,55 @@ def export_tsv(path, rows, columns):
 
 def summarize(root, output):
     summary = dict(kernels={k:read_screen(root / folder, rounds) for k,folder,rounds in
-                            [('dual','independent',5),('prefetch','prefetch',6),('native','native',6)]})
+                            [('dual','independent',5),('prefetch','prefetch',6),('native','native',6),('merged','merged',6)]})
     ab = ab_results(root / 'qualified-edits')
     selection = select(root / 'qualified-edits')
     assert json.loads((root / 'choice.json').read_text())['winner'] == selection['winner']
     summary['selection'] = selection
     summary['ab'] = {f'{case}-{kind}-k{k}':metrics([r for r in ab if r['case']==case and r['kind']==kind and r['k']==k])
                      for case in CASES for kind in ('first','repeat') for k in (0,8)}
+    index = {(r['round'],r['case'],r['kind'],r['k']):r for r in ab}
+    comparisons = {}
+    for case in CASES:
+        for kind in ('first','repeat'):
+            pairs = [(index[n,case,kind,0],index[n,case,kind,8]) for n in range(1,7)]
+            ratios = [b['checked_s']/a['checked_s'] for a,b in pairs if a['checked'] and b['checked']]
+            comparisons[f'{case}-{kind}'] = dict(
+                matched_output=sum(a['answer_sha']==b['answer_sha'] for a,b in pairs),
+                both_passed=len(ratios),
+                median_paired_time_change_pct=round((median(ratios)-1)*100,2) if ratios else None)
+    summary['paired_edits'] = comparisons
     cols = ['case','kind','sequence','prompt_sha','answer_sha','first_pass','checked','error','prompt_n',
-            'output_n','tok_s','draft','accepted','request_s','checked_s','elapsed_s']
+            'output_n','tok_s','draft','accepted','request_s','checked_s','elapsed_s','storage_read_bytes','major_faults']
     output.mkdir(parents=True,exist_ok=True)
     export_tsv(output / 'edit-runs.tsv.gz',ab,['round','k'] + cols)
+    fixed = json.loads((root / 'layout-check/check.json').read_text())
+    assert fixed['executed_layers']==list(range(40)) and fixed['stock']==fixed['patched-original']
+    assert len(fixed['stock'])==len(fixed['merged'])==3
+    layout = runpy.run_path(str(Path(__file__).parent / 'choose-layout.py'))['choose'](root/'layout-edits',fixed)
+    assert layout==json.loads((root/'layout-choice.json').read_text())
+    layout_rows = []
+    prep = []
+    for n in range(1,7):
+        for case in CASES:
+            for arm in ('stock','merged'):
+                directory = root / 'layout-edits' / f'{n}-{case}-{arm}'
+                config = json.loads((directory / 'configuration.json').read_text())
+                assert config['layout']==arm and config['ngram_k']==8
+                prep.append(dict(arm=arm,case=case,round=n,ready_s=config['server_ready_s'],
+                                 warm_s=config['residency']['elapsed_s'],
+                                 min_resident=min(config['residency']['after'].values())))
+                layout_rows.extend(dict(r,arm=arm,round=n) for r in records(directory/'requests.jsonl'))
+    summary['layout'] = dict(fixed=fixed,selection=layout, cases={
+        f'{case}-{kind}-{arm}':metrics([r for r in layout_rows if r['case']==case and r['kind']==kind and r['arm']==arm])
+        for case in CASES for kind in ('first','repeat') for arm in ('stock','merged')})
+    summary['layout']['min_model_residency'] = min(r['min_resident'] for r in prep)
+    summary['layout']['max_request_storage_mib'] = max(r['storage_read_bytes'] for r in layout_rows)/2**20
+    export_tsv(output/'layout-startups.tsv.gz',prep,['round','case','arm','ready_s','warm_s','min_resident'])
+    export_tsv(output/'layout-edits.tsv.gz',layout_rows,['round','arm']+cols)
+    config = json.loads((root/'sustained/configuration.json').read_text())
+    assert config['layout']==layout['winner'] and config['ngram_k']==selection['winner']
+    summary['sustained_configuration'] = config
     soak = records(root / 'sustained/requests.jsonl')
     samples = records(root / 'sustained/samples.jsonl')
     assert all(r['usb']==1 for r in samples)

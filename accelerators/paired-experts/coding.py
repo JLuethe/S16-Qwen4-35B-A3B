@@ -1,5 +1,6 @@
 """Benchmark three checked code edits and sustained first-seen/repeated variants."""
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -10,6 +11,8 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+
+from residency import warm
 
 HERE = Path(__file__).resolve().parent
 harness = runpy.run_path(str(HERE.parent / 'coding-profile/measure.py'))
@@ -32,12 +35,16 @@ def variant(name, sequence, directory):
     if sequence is not None:
         if name == 'parser':
             delimiter = [';', '|', ':', '/', '+', '='][sequence % 6]
-            # Use the original comma cases as input to a trusted oracle for the new delimiter.
-            files['checks.py'] = files['checks.py'].replace("from tags import split_tags as f",
-                f"from tags import split_tags as impl\ndef f(s):\n    return [x.replace({delimiter!r}, ',') for x in impl(s.replace(',', {delimiter!r}))]")
+            # Change string literals only. A failing assertion then displays the actual delimiter.
+            tree = ast.parse(files['checks.py'])
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    node.value = node.value.replace(',', delimiter)
+            files['checks.py'] = ast.unparse(tree) + '\n'
             files['tags.py'] = files['tags.py'].replace('split(",")', f'split({delimiter!r})')
             files['request.txt'] = (f"Change split_tags so {delimiter!r} separates tags. A backslash escapes "
-                                    f"{delimiter!r} or a backslash. Keep unknown and trailing backslashes. "
+                                    f"{delimiter!r} or a backslash. For any other escaped character keep both the backslash "
+                                    "and the character. Preserve a final unpaired backslash. "
                                     "Strip whitespace and discard empty tags after parsing.")
             identifier = 'split_tags'
         elif name == 'refactor':
@@ -82,7 +89,7 @@ def checked(port, case, prompt):
         diagnostic = ''
         try:
             files = json.loads(re.sub(r'^\x60{3}(?:json)?\s*|\s*\x60{3}$', '', text))
-            harness['verify'](case, files)
+            harness['verify'](case, files, capture=True)
         except (ValueError, TypeError, subprocess.SubprocessError) as exc:
             error = type(exc).__name__
             diagnostic = getattr(exc, 'stderr', '') or str(exc)
@@ -132,6 +139,13 @@ def observe(pid, directory, stop, start):
         stop.wait(3)
 
 
+def io_counters(pid):
+    counters = dict(line.split(': ') for line in Path(f'/proc/{pid}/io').read_text().splitlines())
+    # After the command field, offsets start at stat field 3. Major faults are field 12.
+    fields = Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
+    return int(counters['read_bytes']), int(fields[9])
+
+
 def anchor(port, output, start, sequence):
     case = FIXTURES / 'parser'
     with tempfile.TemporaryDirectory() as td:
@@ -146,11 +160,33 @@ def experiment(args):
     args.output.mkdir(parents=True, exist_ok=False)
     if USB.read_text().strip() != '1':
         raise RuntimeError('USB supply offline')
-    with api['server'](args.output / 'server.log') as (port, pid):
+    root = Path(os.environ['AI_ROOT'])
+    env = {}
+    if args.merged:
+        env['X2_CPU_BIN'] = str(root / 'paired-layout/bin')
+        env['X2_MODEL'] = str(root / 'paired-layout/model/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf')
+    launching = time.monotonic()
+    with api['server'](args.output / 'server.log', **env) as (port, pid):
+        startup_s = time.monotonic()-launching
         maps = Path(f'/proc/{pid}/maps').read_text()
-        expected = (Path(os.environ['AI_ROOT']) / 'dec07-mtp-update/build/bin').resolve()
+        expected = Path(env.get('X2_CPU_BIN', root / 'dec07-mtp-update/build/bin'))
+        if args.merged and env['X2_MODEL'] not in maps:
+            raise RuntimeError('Expected merged shard in the server mapping')
         if not any(str((expected / 'libllama.so').resolve()) in l for l in maps.splitlines()):
             raise RuntimeError('Unexpected model library mapping')
+        shard_dir = root / ('paired-layout/model' if args.merged else 'models/UD-IQ4_XS')
+        shards = sorted(shard_dir.glob('*.gguf'))
+        if len(shards) != 2 or not all(str(p.resolve()) in maps for p in shards):
+            raise RuntimeError('Expected both pinned shards in the server memory map')
+        with (expected / 'libllama.so').open('rb') as f:
+            library_hash = hashlib.file_digest(f, 'sha256').hexdigest()
+        config = dict(layout='merged' if args.merged else 'stock', ngram_k=int(os.environ.get('X2_NGRAM_K',8)),
+                      server_ready_s=startup_s, shards=[p.name for p in shards], library_sha256=library_hash,
+                      cpus=sorted(os.sched_getaffinity(pid)), power_profile=subprocess.check_output(
+                          ['powerprofilesctl','get'],text=True).strip())
+        if args.warm_files or args.minutes:
+            config['residency'] = warm(shards)
+        (args.output / 'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
         start = time.monotonic()
         stop = threading.Event()
         monitor = threading.Thread(target=observe, args=(pid, args.output, stop, start), daemon=True)
@@ -169,7 +205,10 @@ def experiment(args):
                     for kind in (('first','repeat') if args.minutes or args.repeat else ('fresh',)):
                         if USB.read_text().strip() != '1':
                             raise RuntimeError('USB supply offline')
+                        before = io_counters(pid)
                         result = checked(port, case, prompt)
+                        after = io_counters(pid)
+                        result.update(storage_read_bytes=after[0]-before[0], major_faults=after[1]-before[1])
                         result.update(case=name, sequence=sequence, kind=kind, elapsed_s=time.monotonic()-start)
                         append(args.output / 'requests.jsonl', result)
                 sequence += 1
@@ -188,5 +227,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--case', choices=CASES)
     mode.add_argument('--minutes', type=int, choices=range(1, 91))
+    parser.add_argument('--warm-files', action='store_true', help='touch missing GGUF pages before timing')
+    parser.add_argument('--merged', action='store_true', help='use the separate merged model and corrected Qwen4 build')
     parser.add_argument('--repeat', action='store_true', help='repeat the exact case in the same server')
     experiment(parser.parse_args())

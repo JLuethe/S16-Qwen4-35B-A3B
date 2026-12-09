@@ -23,7 +23,7 @@ elif (( $# )); then
     echo "Usage: $0 [--hexagon]" >&2
     exit 2
 fi
-model="$lab/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+model=${X2_MODEL:-"$lab/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"}
 if [[ ! -r "$work/prompt-$version.so" ]]; then
     echo "Build the $version adapter with ./build-prompt-paths first." >&2
     exit 1

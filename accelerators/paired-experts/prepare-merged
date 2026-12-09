@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=${AI_ROOT:?set AI_ROOT to the verified CPU document installation}
+stock="$root/dec07-mtp-update"
+work="$root/paired-layout"
+mkdir -p "$work"
+exec 9>"$work/build.lock"
+flock 9
+input="$root/models/UD-IQ4_XS"
+out="$work/model"
+if [[ ! -d "$out" ]]; then
+    stage=$(mktemp -d "$work/model.XXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    c++ -O2 -std=c++17 -I"$stock/src/ggml/include" "$here/merge.cpp" -L"$stock/build/bin" \
+        -Wl,-rpath,"$stock/build/bin" -lggml-base -o "$work/merge"
+    for i in 1 2; do
+        filename="Qwen4-35B-A3B-UD-IQ4_XS-0000$i-of-00002.gguf"
+        "$work/merge" "$input/$filename" "$stage/$filename" "$i"
+    done
+    mv -T "$stage" "$out"
+fi
+if [[ ! -d "$work/src" ]]; then
+    src=$(mktemp -d "$work/src.XXXXXX")
+    git clone -q --local "$stock/src" "$src"
+    git -C "$stock/src" diff --binary HEAD | git -C "$src" apply -
+    git -C "$src" apply "$here/merged-activation.patch"
+    mv -T "$src" "$work/src"
+fi
+cmake -S "$work/src" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF \
+    -DGGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod -DGGML_CPU_KLEIDIAI=ON \
+    -DFETCHCONTENT_SOURCE_DIR_KLEIDIAI="$stock/build/_deps/kleidiai-src" \
+    -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF -DGGML_CUDA=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_MTMD=OFF
+cmake --build "$work/build" --target llama --parallel "${BUILD_JOBS:-6}"
+mkdir -p "$work/bin"
+for file in "$stock/build/bin/"*; do
+    name=${file##*/}
+    if [[ $name == libllama.so* ]]; then file="$work/build/bin/$name"; fi
+    ln -sfn "$file" "$work/bin/$name"
+done

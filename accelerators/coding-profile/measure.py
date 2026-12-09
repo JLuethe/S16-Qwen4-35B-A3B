@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 api = runpy.run_path(str(HERE.parent / 'x2-kernels/document_check.py'))
 
 
-def verify(case, files):
+def verify(case, files, *, capture=False):
     originals = {p.name for p in case.glob('*.py') if p.name != 'checks.py'}
     if not isinstance(files, dict) or set(files) != originals:
         raise ValueError('Unexpected replacement files')
@@ -31,7 +31,7 @@ def verify(case, files):
             '--dev', '/dev', '--tmpfs', '/tmp', '--ro-bind', td, '/case', '--chdir', '/case',
             '/usr/bin/prlimit', '--nproc=4', '--', '/usr/bin/python', '-I', '-B', '-c',
             'import sys,runpy;sys.path.insert(0,"/case");runpy.run_path("/case/checks.py",run_name="__main__")'
-        ], check=True, timeout=8, capture_output=True, text=True)
+        ], check=True, timeout=8, capture_output=capture, text=True)
 
 
 def summarize(log, prompt_tokens):

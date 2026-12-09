@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+out=${1:?provide a new output directory}
+mkdir -p "$out"
+cases=(parser refactor ledger)
+export X2_NGRAM_K=8
+for round in 1 2 3 4 5 6; do
+    arms=(stock merged)
+    if (( round % 2 == 0 )); then arms=(merged stock); fi
+    for arm in "${arms[@]}"; do
+        flag=()
+        if [[ $arm == merged ]]; then flag=(--merged); fi
+        for i in 0 1 2; do
+            name=${cases[(i+round-1)%3]}
+            python "$here/coding.py" "$out/$round-$name-$arm" --warm-files --case "$name" --repeat "${flag[@]}"
+        done
+    done
+done

@@ -1,6 +1,6 @@
 # Local Qwen4 on a 48 GB Snapdragon X2 Zenbook
 
-**[Install Qwen4 step by step](START-HERE.md)** · [Compare CPU and NPU profiles](#which-profile-should-i-use)
+**[Install Qwen4 step by step](START-HERE.md)** · [Compare CPU and NPU profiles](#which-profile-should-i-use) · [Software, settings and custom changes](#software-settings-and-custom-changes)
 
 Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA** with Snapdragon X2 Elite Extreme and Omarchy Linux. For everyday chat, our fastest tested configuration uses the tuned CPU build and Unsloth’s `UD-IQ4_XS` quantization. The step-by-step installer uses `UD-Q4_K_XL`, which led on repeated code edits and also supports the experimental Hexagon profile for reading new documents. Both quantizations use the same 10.73 GiB lookup-table contents.
 
@@ -10,7 +10,7 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 
 ## Which profile should I use?
 
-**For one everyday configuration, use tuned llama.cpp b13056 with CPU-only `UD-IQ4_XS` with K=8 n-gram drafting and prompt caching enabled.** It generated ordinary chat at **34.86 tokens/s**, compared with 32.62 on CPU `UD-Q4_K_XL`, and left about 3.1 GiB more system RAM available in the matched tests. Use the tuned llama.cpp CPU build, 12 generation and batch threads pinned to cores 6–17, an 8,192-token context, and one slot. The measurements below used external power, Power Saver, and a process utilization cap of 560/1024 on this 48 GB A16. [IQ4_XS model and launch settings](accelerators/FOLLOWUP-RESULTS.md#reproduction-details)
+**For everyday chat and coding, use tuned llama.cpp b13056 on the CPU with Unsloth `UD-IQ4_XS`, K=8 n-gram drafting and prompt caching.** Across four fresh server starts, this configuration generated ordinary chat at **34.57 tokens/s** and completed a first parser edit, including its checks, in **6.16 s**. The table also includes earlier measurements from the quantization and accelerator comparisons. [Matched b13056 results](accelerators/cache-i8mm/RESULTS.md) · [Quantization comparison](accelerators/FOLLOWUP-RESULTS.md)
 
 | Workload | Best measured configuration | Result on this laptop |
 |---|---|---|
@@ -19,9 +19,48 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 | Repeating a similar code edit | CPU, `UD-Q4_K_XL`, n-gram K=8 | 60.42 tokens/s on repeated edits and 31.81 on the first edit. This is the installer's CPU profile. |
 | Reading a new long document | `UD-Q4_K_XL`, wide Hexagon NPU placement for the prompt, CPU generation, K=8, `--cache-ram 512` | First visible answer on a 7k-token input in 40.99 s and 41.24 s in two sessions. Ordinary chat was about 28.7 tokens/s. |
 
-**Everyday CPU settings.** Keep both IQ4_XS shards together and load shard 1 with `--device none -ngl 0 -t 12 -tb 12 -np 1 --spec-type ngram-mod --spec-ngram-mod-n-max 8`. For a single chat or coding session use `--load-mode mmap --lazy-mode off --no-repack -fa on -ctk f16 -ctv f16 --cache-ram 512`. Use `-c 8192` for chat or `-c 32768` for the four-file coding benchmark. The separate 34.86 tokens/s chat measurement used `mmap+mlock` with a 40 GiB lock allowance. [CPU setup and affinity](accelerators/FOLLOWUP-RESULTS.md#reproduction-details) · [Coding test settings](accelerators/REPAIR-FOLLOWUP-PLAN.md)
+## Software, settings and custom changes
 
-The patched b13084 CPU build produced the same answers as b13056 and missed the 5% full-workload upgrade threshold. A separate Arm SME prototype reduced one 214-token prompt projection from 14.91 to 9.48 ms. [CPU, SME and Adreno measurements](accelerators/x2-kernels/RESULTS.md)
+### Hardware and software
+
+| Component | What we used |
+|---|---|
+| Laptop | ASUS Zenbook A16 UX3607OA, Snapdragon X2 Elite Extreme, 18 CPU cores, 48 GB RAM, Adreno X2-90 GPU and Hexagon v81 NPU |
+| Operating system | Omarchy `4.6.0-1` on ARM64 Linux, kernel `7.3.6-29-omarchy` |
+| Model | Qwen team’s **Qwen4-35B-A3B**, packaged by Unsloth as GGUF at revision `85a51187d937d87d799be9a10fa30732ee31432c`. Keep both `UD-IQ4_XS` shards together and pass `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` to the server. It loads the 10.73 GiB lookup table from shard 2. |
+| CPU inference engine | `ggml-org/llama.cpp` tag `b13056`, commit `d7e1e799b8d5c0c510b6656e079df62fe4f889ac`, plus the patches below |
+| Build tools and math library | GCC 16.1.1, CMake 4.5.1, Ninja 1.13.2 and Arm KleidiAI 1.32.0 |
+| Chat interface | Interactive sessions used llama.cpp’s browser UI at `http://127.0.0.1:8080`. The controlled b13056 benchmark build disabled the web UI and served the local API under the model alias `qwen4-cpu`. |
+
+[Hardware and toolchain record](TESTED-CONFIGURATION.md) · [Pinned IQ4_XS shards](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS) · [Runtime and patch revisions](accelerators/DEC07-MTP-PLAN.md)
+
+### Everyday CPU settings
+
+| Setting | Measured configuration |
+|---|---|
+| Device and threads | `--device none -ngl 0 -t 12 -tb 12` uses the CPU for prompt processing and generation |
+| CPU affinity | `taskset -c 6-17` with `--cpu-range 6-17 --cpu-range-batch 6-17 --cpu-strict 1 --cpu-strict-batch 1` |
+| Context and concurrency | `-c 8192 -np 1` for chat. The four-file coding benchmark used `-c 32768`. |
+| Batch sizes | 2,048 tokens per batch and 512 per microbatch |
+| Drafting | `--spec-type ngram-mod --spec-ngram-mod-n-max 8` proposes continuations from token history without loading additional draft weights |
+| Attention and KV cache | `-fa on -ctk f16 -ctv f16` |
+| Model loading | `--load-mode mmap --lazy-mode off --no-repack` for the 34.57 tokens/s result. The earlier 34.86 tokens/s run used `mmap+mlock` with a 40 GiB lock allowance. |
+| Host prompt cache | `--cache-ram 512` for a single chat, or `--cache-ram 1536` for switching among document chats |
+| Power and scheduling | External power, Power Saver profile and `uclampset -m 0 -M 560` on the inference process |
+| Measured chat requests | Temperature 0, seed 42, thinking disabled |
+
+[Recorded server arguments](accelerators/x2-kernels/measurements.json) · [Cache and timing results](accelerators/cache-i8mm/RESULTS.md) · [Four-file coding settings](accelerators/REPAIR-FOLLOWUP-PLAN.md)
+
+### What we customized
+
+- **CPU build.** We compiled a Release build with `GGML_NATIVE=OFF`, `GGML_CPU_ARM_ARCH=armv8.6-a+i8mm+bf16+dotprod` and `GGML_CPU_KLEIDIAI=ON`. We disabled OpenMP, Vulkan and OpenCL in this build. Three pinned community patches added BF16 dot products, i8mm tiles for mixture-of-experts calculations and a Qwen sparse-attention prefix bypass. In the original matched tuning experiment, prompt processing rose from 63.0 to 108.0 tokens/s and plain generation from 28.5 to 31.1 tokens/s. [Measurements](RESULTS.md) · [BF16 patch #33837](https://github.com/ggml-org/llama.cpp/pull/33837) · [i8mm patch #33872](https://github.com/ggml-org/llama.cpp/pull/33872) · [Prefix patch #33873](https://github.com/ggml-org/llama.cpp/pull/33873)
+- **Experimental draft head.** We added local thread-pool initialization so the external multi-token prediction head used the intended CPU settings. Everyday K=8 n-gram drafting uses the main model’s token history. [Local patch](accelerators/research-leads-dec06/mtp-draft-threadpool.patch) · [MTP comparison](accelerators/mtp-dec07/IQ4-RESULTS.md)
+- **Hexagon long-document profile.** On a separate b12973 build we applied Abdelkareem Elkhateb’s public CPU handoff patch, adapted Nicola Nicodemo’s FastRPC Queue Monitor patch, built a loader shim and selected which Q8_0 weights to place on `HTP0`. With `UD-Q4_K_XL`, `LLAMA_UNIFIED_CPU_DECODE=1`, K=8 and a 512 MiB prompt cache, Hexagon handles selected prompt calculations. The CPU handles the experts, lookup table and reply generation. [Device setup and loader](accelerators/BRINGUP.md) · [Exact placement and measurements](accelerators/RESEARCH-LEADS.md#hexagon-q8_0-placement)
+- **Desktop integration and benchmarking.** We added the on-demand systemd service and **Local Qwen Chat** launcher. We wrote test clients for first-token latency, fresh chat, document switching and code edits. The tests check generated code in a sandbox, compare token IDs, and record memory, temperature and hardware activity. [Service installer](install-service.sh) · [Desktop launcher installer](install-launcher.sh) · [Benchmark methods](#repeat-the-tests)
+
+### Other builds and workload results
+
+The patched b13084 CPU build produced the same answers as b13056 and missed the 5% full-workload upgrade threshold. On one 214-token prompt projection, native CPU took **14.91 ms**, our Arm SME prototype took **9.48 ms**, and our Adreno Vulkan shader took **98.46 ms** including readback. These timings cover one matrix operation. The SME prototype still needs a full-model test. [CPU, SME and Adreno measurements](accelerators/x2-kernels/RESULTS.md)
 
 **When a code repair fails**, include the actual and expected values in the retry. On the catalog whitespace bug, K=8 went from 0/3 with the original assertion to 3/3 when Python’s `repr()` exposed the extra spaces. On a real Mido parser bug, replaying the single JSON edit block from each smaller-context retry recovered two passing patches. Validate edits and run the project checks before requesting more source. [36-session benchmark and replay](accelerators/REPAIR-FOLLOWUP-RESULTS.md)
 

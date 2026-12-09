@@ -51,7 +51,7 @@ def plot(folder):
     temp.set_ylabel('Hottest CPU\nsensor (°C)')
     rss.plot(*bins(thermal,'rss_kib',1,2**20),color='#25644b')
     rss.set_ylabel('Server RSS\n(GiB)')
-    rss.set_xlabel('Minutes since server became ready')
+    rss.set_xlabel('Minutes of benchmark time')
     rss.set_xlim(left=0)
     for ax in (speed,temp,rss):
         ax.spines[['top','right']].set_visible(False)

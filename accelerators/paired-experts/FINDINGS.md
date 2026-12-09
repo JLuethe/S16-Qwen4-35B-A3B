@@ -31,7 +31,7 @@ K=8 helped on all three exact repeats. The first two first-presentation times ch
 
 ## How storage can affect the comparison
 
-In a cold-switch pilot, the first parser request read **7.63 GiB** from storage on original weights and generated at **16.0 tok/s**. The corresponding merged-layout request read **9.29 GiB** and generated at **19.3 tok/s**. These were separate single observations. For the timed layout trials, cases rotated within each layout block, layout order alternated across rounds, and the harness read missing model pages before sending the prompt. The dataset includes server-ready time, cache preparation time, measured residency per start, and per-request disk reads. Cache preparation takes place outside the request timer.
+In a cold-switch pilot, the first parser request read **7.63 GiB** from storage on original weights and generated at **15.86 tok/s**. The corresponding merged-layout request read **9.29 GiB** and generated at **19.15 tok/s**. These were separate single observations. For the timed layout trials, cases rotated within each layout block, layout order alternated across rounds, and the harness read missing model pages before sending the prompt. The dataset includes server-ready time, cache preparation time, measured residency per start, and per-request disk reads. Cache preparation takes place outside the request timer.
 
 ## Does the layout speedup carry over to checked code?
 

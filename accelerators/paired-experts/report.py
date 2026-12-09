@@ -19,7 +19,16 @@ def quantile(values, q):
 
 
 def records(path):
-    return [json.loads(line) for line in path.read_text().splitlines()]
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    for row in rows:
+        if 'attempts' in row:
+            # b13056 starts the generation timer after sampling the last prefill logit.
+            # Aggregate decode steps and time across any repair requests.
+            attempts = row['attempts']
+            steps = sum(max(0, a['output_n']-1) for a in attempts)
+            ms = sum(a['predicted_ms'] for a in attempts)
+            row['tok_s'] = 1000*steps/ms if ms else 0.0
+    return rows
 
 
 def timed_requests(folder):

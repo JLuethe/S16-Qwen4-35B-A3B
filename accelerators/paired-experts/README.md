@@ -58,6 +58,8 @@ python "$suite/plot.py" "$out/report"
 
 Pass `--merged` to the endurance command only if `layout-choice.json` selects it. The selection requires matching greedy token IDs on all three fixed prompts, at least as many checked and first-attempt passes, a median paired request-time improvement of at least 2% across the six case/repeat categories, and at most a 2% regression on any first presentation. The trace build checks CPU dispatch on the merged expert weights in all 40 layers. All timed requests use release libraries.
 
+Generation speed follows the llama.cpp timer. The first output token comes from prompt processing, so each attempt contributes its remaining output tokens and its measured decode time. For an edit that needs a repair, the report sums those counts and times across both attempts.
+
 The layout decision also checks the same timing thresholds on pairs where each server read at most 64 MiB during the request. At least three such matched pairs per case and request type are required for promotion. The quoted end-to-end timings retain all qualified runs, including page faults.
 
 To launch the experimental model manually using the same single-slot CPU settings, select both the patched runtime and its matching shard. The first shard locates the second in the same directory.

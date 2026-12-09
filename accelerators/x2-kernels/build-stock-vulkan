@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Build just the matching b13056 Vulkan backend in the research directory.
+set -euo pipefail
+lab=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
+work=${X2_WORK:-"$lab/prompt-paths"}
+deps="$work/vulkan-deps"
+mkdir -p "$deps"
+while read -r name sha url; do
+    archive="$deps/$name.pkg"
+    if ! printf '%s  %s\n' "$sha" "$archive" | sha256sum --check --status 2>/dev/null; then
+        curl --fail --location --silent --show-error "$url" -o "$archive"
+    fi
+    printf '%s  %s\n' "$sha" "$archive" | sha256sum --check
+    bsdtar -xf "$archive" -C "$deps" usr
+done < <(pacman -Sp --print-format '%n %h %l' vulkan-headers spirv-headers)
+cmake -S "$lab/dec07-mtp-update/src" -B "$work/stock-vulkan" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS=ON -DGGML_BACKEND_DL=ON -DGGML_VULKAN=ON -DGGML_NATIVE=OFF \
+    -DGGML_CUDA=OFF -DGGML_OPENCL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_MTMD=OFF \
+    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DGGML_CPU_KLEIDIAI=OFF \
+    -DCMAKE_PREFIX_PATH="$deps/usr" -DVulkan_INCLUDE_DIR="$deps/usr/include"
+if [[ "${1:-}" != --configure-only ]]; then
+    cmake --build "$work/stock-vulkan" --target ggml-vulkan --parallel "${BUILD_JOBS:-3}"
+    test -f "$work/stock-vulkan/bin/libggml-vulkan.so"
+fi

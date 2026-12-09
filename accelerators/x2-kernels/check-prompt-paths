@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+lab=${AI_ROOT:-"$HOME/local-ai/qwen4-cpu"}
+work=${X2_WORK:-"$lab/prompt-paths"}
+model=("$lab"/models/UD-IQ4_XS/*00001*.gguf)
+export LD_LIBRARY_PATH="$lab/accel-research/unified-build/bin"
+export GGML_BACKEND_PATH="$lab/accel-research/tuned-accel/libggml-vulkan.so"
+modes=("$@")
+if (( ! ${#modes[@]} )); then modes=(sme vulkan sme-parpack sme-bf16); fi
+for mode in "${modes[@]}"; do
+    for batch in 1 64 214; do
+        log="$work/check-$mode-$batch.log"
+        uclampset -m 0 -M 560 taskset -c 6-17 env LD_PRELOAD="$work/prompt-b12973.so" \
+            X2_PROMPT_ENGINE="$mode" "$work/projection-vk" "${model[0]}" cpu "$batch" - >"$log" 2>&1
+        if (( batch >= 64 )); then
+            rg -q "x2-prompt $mode weights=1 batch=$batch" "$log"
+        elif rg -q "x2-prompt $mode" "$log"; then
+            exit 1
+        fi
+        rg 'relative_rms|peak_fraction' "$log"
+    done
+done

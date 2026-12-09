@@ -1,0 +1,124 @@
+[
+  {
+    "rep": 1,
+    "arm": "custom",
+    "model": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "backend_revision": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+    "vulkan_weight_mib": 0,
+    "fixed_ids_sha256": "c2abcd872e5517f7b81b4380bc2a7697cbdf508077db2d06777f55984e6d9e49",
+    "fixed_timings": {
+      "cache_n": 0,
+      "prompt_n": 13,
+      "prompt_ms": 185.119,
+      "prompt_per_token_ms": 14.239923076923077,
+      "prompt_per_second": 70.2250984501861,
+      "predicted_n": 64,
+      "predicted_ms": 1839.372,
+      "predicted_per_token_ms": 29.196380952380952,
+      "predicted_per_second": 34.250820388697875
+    },
+    "documents": [
+      {
+        "ttft_s": 4.066980513991439,
+        "seconds": 4.242072496999754,
+        "answer": "CEDAR-492",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 237,
+          "prompt_ms": 4064.481,
+          "prompt_per_token_ms": 17.149708860759496,
+          "prompt_per_second": 58.31002777476386,
+          "predicted_n": 7,
+          "predicted_ms": 176.011,
+          "predicted_per_token_ms": 29.335166666666666,
+          "predicted_per_second": 34.0887785422502
+        }
+      },
+      {
+        "ttft_s": 99.27855834200454,
+        "seconds": 99.51855010500003,
+        "answer": "CEDAR-492",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 7020,
+          "prompt_ms": 99269.135,
+          "prompt_per_token_ms": 14.14090242165242,
+          "prompt_per_second": 70.71684466677381,
+          "predicted_n": 7,
+          "predicted_ms": 238.674,
+          "predicted_per_token_ms": 39.779,
+          "predicted_per_second": 25.138892380401717
+        }
+      }
+    ],
+    "power_start": "Charging",
+    "power_end": "Charging",
+    "server_peak_rss_kib": 32092160,
+    "last_dispatch_report": [
+      450,
+      30,
+      512
+    ]
+  },
+  {
+    "rep": 2,
+    "arm": "custom",
+    "model": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "backend_revision": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+    "vulkan_weight_mib": 0,
+    "fixed_ids_sha256": "c2abcd872e5517f7b81b4380bc2a7697cbdf508077db2d06777f55984e6d9e49",
+    "fixed_timings": {
+      "cache_n": 0,
+      "prompt_n": 13,
+      "prompt_ms": 177.445,
+      "prompt_per_token_ms": 13.649615384615384,
+      "prompt_per_second": 73.26213756375216,
+      "predicted_n": 64,
+      "predicted_ms": 1821.472,
+      "predicted_per_token_ms": 28.912253968253967,
+      "predicted_per_second": 34.5874106217389
+    },
+    "documents": [
+      {
+        "ttft_s": 3.958591171001899,
+        "seconds": 4.137877702989499,
+        "answer": "CEDAR-493",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 237,
+          "prompt_ms": 3956.995,
+          "prompt_per_token_ms": 16.696181434599154,
+          "prompt_per_second": 59.8939346650678,
+          "predicted_n": 7,
+          "predicted_ms": 179.127,
+          "predicted_per_token_ms": 29.8545,
+          "predicted_per_second": 33.49578790467099
+        }
+      },
+      {
+        "ttft_s": 98.8763666159939,
+        "seconds": 99.12463781899714,
+        "answer": "CEDAR-493",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 7020,
+          "prompt_ms": 98872.745,
+          "prompt_per_token_ms": 14.084436609686609,
+          "prompt_per_second": 71.00035505234531,
+          "predicted_n": 7,
+          "predicted_ms": 248.025,
+          "predicted_per_token_ms": 41.3375,
+          "predicted_per_second": 24.19110976716057
+        }
+      }
+    ],
+    "power_start": "Charging",
+    "power_end": "Charging",
+    "server_peak_rss_kib": 32087480,
+    "last_dispatch_report": [
+      450,
+      30,
+      512
+    ]
+  }
+]

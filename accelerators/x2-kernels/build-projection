@@ -9,6 +9,21 @@ kai="$lab/llama-tuned/build/_deps/kleidiai-src"
 vk=${VULKAN_HEADERS:-"$lab/followup-dec06/grok-trials/mesa-src/include"}
 mkdir -p "$work"
 glslc -O "$here/q5k.comp" -o "$work/q5k.spv"
-c++ -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers -fopenmp \
-    -I"$base/src/ggml/include" -I"$kai" -I"$vk" "$here/projection.cpp" \
-    -L"$lib" -Wl,-rpath-link,"$lib" -lggml-cpu -lggml-base -lggml -lvulkan -o "$work/projection"
+for tile in 16 32 64; do
+    glslc -O -DTOKENS="$tile" "$here/q5k-tile.comp" -o "$work/tile$tile.spv"
+done
+glslc -O "$here/qwen4-gate.comp" -o "$work/gate.spv"
+build_runner() {
+    local source=$1 lib=$2 name=$3
+    c++ -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers -fopenmp \
+        -I"$source/ggml/include" -I"$kai" -I"$vk" "$here/projection.cpp" \
+        -L"$lib" -Wl,-rpath-link,"$lib" -lggml-cpu -lggml-base -lggml -lvulkan -o "$work/$name"
+}
+build_runner "$base/src" "$lib" projection
+if [[ -d "$lab/accel-research/unified-build/bin" ]]; then
+    build_runner "$lab/accel-research/unified-src" "$lab/accel-research/unified-build/bin" projection-vk
+    ggml="$lab/accel-research/unified-src/ggml"
+    c++ -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers -Wno-unused-function -shared -fPIC \
+        -I"$ggml/include" -I"$ggml/src" -I"$ggml/src/ggml-cpu" -I"$vk" "$here/adreno-model-hook.cpp" \
+        -lvulkan -ldl -o "$work/adreno-model-hook.so"
+fi

@@ -42,9 +42,37 @@ Each process used two warmups and nine timed invocations, for **405 timed calls 
 - **Arm SME** used KleidiAI 1.32.0’s FP32 outer-product kernel on 12 pinned threads. The harness checked SME FP32 and SVE2 capability, queried a 64-byte streaming vector length and called the SME kernel directly. Disassembly confirmed the matrix outer-product instruction `fmopa`. Every call included activation packing. One-time preparation including dequantization and weight packing took a median 19.44 ms across 15 starts, compared with 3.33 ms setup for native CPU. Keeping an additional packed copy for each of the 30 matching projections would cost **about 2.81 GiB**. The microbenchmark allocated only one packed projection.
 - **Adreno** used a custom Vulkan compute shader reading the original Q5_K bytes. The host checked the physical device, updated the input and waited for the fence before copying the result back. All three steps were inside the timer. Device and pipeline setup with the resident weight copy took a median 15.69 ms across 15 starts. This result applies to this shader and transfer pattern. [Projection harness](projection.cpp) · [Adreno shader](q5k.comp) · [Vulkan host code](adreno.hpp)
 
-## Next experiment
+## Where the Adreno projection spends its time
 
-Add an opt-in GGML dispatch for just this projection type at batches of **64 or more**, retain native Q5_K for smaller batches and single-token generation, and cap the number of packed layers. First compare a full-model 214-token prompt with the switch on and off. Then test a fresh 7k-token document. Measure first-token latency, prompt and decode rates, peak RSS and available memory, and compare fixed output IDs plus checked chat and coding responses. Advance only if the full model benefits within the laptop’s memory budget.
+On December 8, 2026 we timed the existing Q5_K shader directly on the Adreno X2-90. At 214 prompt tokens the GPU dispatch took **91.70 ms** and the result was ready on the CPU in **98.02 ms**. The tuned 12-core CPU completed the same projection in **14.87 ms**. Even eliminating all the measured time outside the dispatch would leave the GPU over six times slower on this operation. A faster GPU implementation needs to reduce the work inside the dispatch. This test cannot distinguish shader arithmetic, GPU-side memory access and on-device stalls. [Paired timing samples](adreno-timestamps.json)
+
+| Prompt tokens | CPU, ms | GPU wall time without queries, ms | GPU wall time with queries, ms | Timed GPU dispatch, ms | Share of wall time inside dispatch |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.16 | 1.91 | 1.91 | 1.76 | 91.8% |
+| 8 | 0.74 | 3.82 | 3.80 | 3.50 | 92.1% |
+| 32 | 2.76 | 15.37 | 15.40 | 13.69 | 92.1% |
+| 64 | 4.72 | 29.66 | 29.43 | 27.17 | 92.3% |
+| 214 | 14.87 | 97.98 | 98.02 | 91.70 | 93.6% |
+
+The CPU-side clocks at 214 tokens measured about 0.040 ms for the input copy, 0.025 ms for fence reset and submission, 92.06 ms waiting for completion and 5.67 ms copying the mapped output into the caller’s buffer. The fence wait includes the GPU dispatch. The output copy moves about 10 MiB within shared memory. The percentage column uses the dispatch/wall ratio from each invocation before taking medians. Durations are independently rounded medians.
+
+Each of five batch sizes ran in three separate processes per mode, rotating the CPU, GPU and timestamped GPU order. Each process ran two warmups and nine timed invocations. All 45 processes passed the original numerical checks. The three 214-token dispatch medians were 91.700, 91.699 and 91.695 ms. Wall-time medians with and without instrumentation differed by less than 0.8% at every batch size. The laptop was on battery in Power Saver (89% at the start, 88% at the end) with the existing CPU affinity and utilization cap. GPU and CPU controls were rerun in the same session.
+
+The command buffer writes top- and bottom-of-pipe timestamps around one dispatch, before the shader-write to host-read barrier. The queue reported 48 valid timestamp bits and 52.0833321 ns per tick. The harness reads the queries after the fence and after stopping the end-to-end timer. The shader binary matched the original SHA-256. The GPU path uses a custom GLSL shader and Vulkan host code. GGUF weight loading, reference dequantization and the CPU control use the llama.cpp libraries. [Vulkan host code](adreno.hpp) · [Khronos timestamp example](https://docs.vulkan.org/samples/latest/samples/api/timestamp_queries/README.html)
+
+To reproduce this comparison from this directory on the configured laptop:
+
+```bash
+export X2_WORK="$HOME/local-ai/qwen4-cpu/adreno-timestamps"
+./build-projection
+python projection-tests.py --timestamps
+```
+
+The follow-up compares three tiled shaders, a resident sigmoid gate and the existing GGML Vulkan backend, then tests GPU placement in Qwen. [Adreno follow-up measurements](ADRENO.md)
+
+## Full-model follow-up
+
+The integrated FP32 and BF16 CPU paths, prompt-only stock Vulkan, layer-cap tests and matched daily-profile checks are now measured on this laptop. The BF16 path took 58.2–58.8 seconds for a 7,020-token document on b13056 with K=8. [Results and launcher](PROMPT-PATHS.md)
 
 ## Rerun on the configured Zenbook
 

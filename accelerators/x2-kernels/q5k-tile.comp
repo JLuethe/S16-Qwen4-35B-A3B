@@ -1,0 +1,73 @@
+#version 450
+// Each workgroup reuses input and decoded weight tiles across prompt tokens and rows.
+// Weight blocks are the original little-endian 176-byte GGUF Q5_K blocks.
+layout(local_size_x = 64) in;
+layout(set=0,binding=0,std430) readonly buffer Weights { uint w[]; };
+layout(set=0,binding=1,std430) readonly buffer Inputs { float x[]; };
+layout(set=0,binding=2,std430) writeonly buffer Outputs { float y[]; };
+layout(push_constant) uniform Shape { uint k; uint n; uint m; } shape;
+uint byte_at(uint pos) {
+    return (w[pos >> 2] >> (8u * (pos & 3u))) & 255u;
+}
+float weight_at(uint row, uint j) {
+    uint base = (row * (shape.k / 256u) + j / 256u) * 176u;
+    uint group = (j % 256u) / 32u, i = j % 32u;
+    vec2 factors = unpackHalf2x16(w[base / 4u]);
+    uint low = byte_at(base + 48u + (group / 2u) * 32u + i);
+    uint q = ((low >> (4u * (group % 2u))) & 15u)
+         + 16u * ((byte_at(base + 16u + i) >> group) & 1u);
+    uint scale, minimum;
+    if (group < 4u) {
+        scale = byte_at(base + 4u + group) & 63u;
+        minimum = byte_at(base + 8u + group) & 63u;
+    } else {
+        uint extra = byte_at(base + 8u + group);
+        scale = (extra & 15u) | ((byte_at(base + group) >> 6u) << 4u);
+        minimum = (extra >> 4u) | ((byte_at(base + group + 4u) >> 6u) << 4u);
+    }
+    return factors.x * float(scale) * float(q) - factors.y * float(minimum);
+}
+
+// Each of 64 lanes owns two rows and a block of tokens of the output.
+#ifndef TOKENS
+#define TOKENS 16
+#endif
+const uint tile_tokens = TOKENS;
+const uint per_lane = TOKENS / 8;
+shared float weights[16][32];
+shared float inputs[TOKENS][32];
+void main() {
+    uint lane = gl_LocalInvocationID.x;
+    uint row0 = gl_WorkGroupID.x * 16u;
+    uint token0 = gl_WorkGroupID.y * tile_tokens;
+    uint row = (lane & 7u) * 2u;
+    uint token = (lane >> 3u) * per_lane;
+    float sums[per_lane][2];
+    for (uint t=0; t<per_lane; ++t) {
+        sums[t][0]=0.0;
+        sums[t][1]=0.0;
+    }
+    for (uint block=0; block<shape.k; block+=32u) {
+        for (uint i=lane; i<16u*32u; i+=64u)
+            weights[i/32u][i%32u] = weight_at(row0+i/32u, block+i%32u);
+        for (uint i=lane; i<tile_tokens*32u; i+=64u) {
+            uint a=token0+i/32u;
+            inputs[i/32u][i%32u] = a<shape.m ? x[a*shape.k+block+i%32u] : 0.0;
+        }
+        barrier();
+        for (uint j=0; j<32u; ++j) {
+            vec2 pair = vec2(weights[row][j], weights[row+1u][j]);
+            for (uint t=0; t<per_lane; ++t) {
+                float activation=inputs[token+t][j];
+                sums[t][0] += activation*pair.x;
+                sums[t][1] += activation*pair.y;
+            }
+        }
+        barrier();
+    }
+    for (uint t=0; t<per_lane && token0+token+t<shape.m; ++t) {
+        uint offset=(token0+token+t)*shape.n+row0+row;
+        y[offset]=sums[t][0];
+        y[offset+1u]=sums[t][1];
+    }
+}

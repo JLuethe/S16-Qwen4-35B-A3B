@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Called under prepare-document's install lock after the b12973 server is built.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+lab="${AI_ROOT:?}/accel-research"
+downloads="$lab/downloads"
+htp="$lab/linux-arm64-snapdragon/llama-b12973/lib"
+oem="$lab/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+rpc="$lab/fastrpc-src"
+source "$here/../build-inputs.sh"
+fw_sha=acf13d29288d283793f418a36650e8a261eed927d30de109a59cb2210f458794
+xz -dc /usr/lib/firmware/qcom/glymur/ASUSTeK/UX3607OA/qccdsp8480.mbn.xz | sha256sum | grep -q "^$fw_sha "
+archive=llama-b12973-bin-linux-arm64-snapdragon.tar.gz
+fetch_checked "https://github.com/ggml-org/llama.cpp/releases/download/b12973/$archive" "$downloads/$archive" dc48b12957ad489a828cfd9e09c642389196920b0e7aee23e3e36a15a0a5a855
+fetch_checked 'https://dlcdnets.asus.com/pub/ASUS/nb/Image/Driver/DriverPackage/50616/SOCPackage_forWebSite_Qualcomm_Z_V1.312.4500.0_50616.exe?model=UX3607OA' "$downloads/asus-bsp.exe" e8f2389ac5d4dfd30a1a8481ec3c1e282f24baea2898414351d0b6eb1fa8a0b3
+mkdir -p "$lab/linux-arm64-snapdragon" "$lab/asus-firmware" "$lab/tuned-accel"
+tar -xzf "$downloads/$archive" -C "$lab/linux-arm64-snapdragon"
+dd if="$downloads/asus-bsp.exe" of="$downloads/asus-soc.7z" bs=1M iflag=skip_bytes,count_bytes skip=4284304 count=409582976 status=none
+bsdtar -xf "$downloads/asus-soc.7z" -C "$lab/asus-firmware" 'QualcommBSP/NPU/qcnspmcdm8480/CDSP/*' 'QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn'
+test -s "$oem/fastrpc_shell_unsigned_3"
+printf '%s  %s\n' "$fw_sha" "$oem/../qccdsp8480.mbn" | sha256sum -c
+commit=cee3789f0dad7238908acf3c6fded7d17a71ba6a
+if [[ ! -d "$rpc" ]]; then
+    stage=$(mktemp -d "$lab/rpc.XXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    git -C "$stage" init -q
+    git -C "$stage" fetch --depth 1 https://github.com/qualcomm/fastrpc.git "$commit"
+    git -C "$stage" checkout -q --detach FETCH_HEAD
+    fetch_checked 'https://raw.githubusercontent.com/n1c0la84/book4-edge-linux/878290d9a17dbae0bc755d48a04c6f8c745f7e92/tools/npu/fastrpc-patches/0003-dspqueue-add-Queue-Monitor-support-for-newer-CDSP-fi.patch' "$downloads/queue-monitor.patch" 1d14621a97caadb3ce88f416bcd5dcfdf285fddd87638349d9c0c37de37d03c5
+    git -C "$stage" apply "$downloads/queue-monitor.patch"
+    python - "$stage/src" "$oem" "$htp" <<'PY'
+from pathlib import Path
+import sys
+src = Path(sys.argv[1])
+def replace_once(path, old, new):
+    text = path.read_text()
+    if text.count(old) != 1:
+        raise SystemExit(f"Unexpected pinned source in {path}")
+    path.write_text(text.replace(old, new))
+replace_once(src / "dspqueue/dspqueue_cpu.c",
+             "struct dspqueue_domain_queues *dq = queues->domain_queues[q->domain];",
+             "struct dspqueue_domain_queues *dq = dspqueue_domain_queues_lookup(q->domain);\n  if (!dq) return NULL;")
+replace_once(src / "Makefile.am", ";/usr/lib/rfsa/adsp;/usr/lib/dsp;",
+             f";{sys.argv[2]};{sys.argv[3]};/usr/lib/rfsa/adsp;/usr/lib/dsp;")
+PY
+    mv -T "$stage" "$rpc"
+fi
+[[ $(git -C "$rpc" rev-parse HEAD) == "$commit" ]]
+(cd "$rpc" && GITCOMPILE_NO_MAKE=1 bash gitcompile --prefix="$lab/fastrpc" && make -C src -j3 libcdsprpc.la)
+cc -O2 -fPIC -shared -I"$lab/unified-src/ggml/include" "$here/../hexagon-loader.c" \
+   -L"$htp" -lggml-hexagon -Wl,-rpath,"$htp" -o "$lab/tuned-accel/libggml-hexagon.new.so"
+mv "$lab/tuned-accel/libggml-hexagon.new.so" "$lab/tuned-accel/libggml-hexagon.so"

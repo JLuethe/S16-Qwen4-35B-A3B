@@ -27,7 +27,9 @@ def records(path):
             attempts = row['attempts']
             steps = sum(max(0, a['output_n']-1) for a in attempts)
             ms = sum(a['predicted_ms'] for a in attempts)
-            row['tok_s'] = 1000*steps/ms if ms else 0.0
+            row.update(decode_steps=steps, predicted_ms=ms, attempt_count=len(attempts),
+                       finish_reasons=','.join(a['finish'] for a in attempts),
+                       tok_s=1000*steps/ms if ms else 0.0)
     return rows
 
 
@@ -135,7 +137,7 @@ def summarize(root, output):
                 median_paired_time_change_pct=round((median(ratios)-1)*100,2) if ratios else None)
     summary['paired_edits'] = comparisons
     cols = ['case','kind','sequence','prompt_sha','answer_sha','first_pass','checked','error','prompt_n','prompt_ms',
-            'output_n','tok_s','draft','accepted','request_s','checked_s','elapsed_s','storage_read_bytes','major_faults']
+            'output_n','decode_steps','predicted_ms','attempt_count','finish_reasons','tok_s','draft','accepted','request_s','checked_s','elapsed_s','storage_read_bytes','major_faults']
     output.mkdir(parents=True,exist_ok=True)
     export_tsv(output / 'edit-runs.tsv.gz',ab,['round','k'] + cols)
     fixed = json.loads((root / 'layout-check/check.json').read_text())

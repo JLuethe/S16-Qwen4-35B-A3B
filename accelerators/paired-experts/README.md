@@ -60,7 +60,7 @@ Pass `--merged` to the endurance command only if `layout-choice.json` selects it
 
 The CPU launcher sets 12 generation and batch workers on logical CPUs 6–17 with strict affinity. The configuration JSON field `cpus` records the affinity of the server’s main thread. During the endurance run Linux showed a thread pinned individually to each CPU from 6 through 17.
 
-Generation speed follows the llama.cpp timer. The first output token comes from prompt processing, so each attempt contributes its remaining output tokens and its measured decode time. For an edit that needs a repair, the report sums those counts and times across both attempts.
+Generation speed follows the llama.cpp timer. The first output token comes from prompt processing, so each attempt contributes its remaining output tokens and its measured decode time. For an edit that needs a repair, the report sums those counts and times across both attempts. The request tables include the decode steps, milliseconds, number of attempts and finish reasons so readers can recompute throughput and identify output limits.
 
 The layout decision also checks the same timing thresholds on pairs where each server read at most 64 MiB during the request. At least three such matched pairs per case and request type are required for promotion. The quoted end-to-end timings retain all qualified runs, including page faults.
 

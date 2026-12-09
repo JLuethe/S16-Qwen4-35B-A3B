@@ -1,10 +1,18 @@
 """Plot the public, reduced request and telemetry files. Requires matplotlib."""
 import csv
 import gzip
+import os
+import platform
 import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+# A NumPy wheel dispatched its double-precision SME GEMM to an unsupported
+# instruction on this Zenbook. Baseline ARMv8 is ample for plotting.
+if platform.machine() == 'aarch64':
+    os.environ.setdefault('OPENBLAS_CORETYPE', 'ARMV8')
+os.environ['OPENBLAS_NUM_THREADS'] = '1'
 
 import matplotlib
 matplotlib.use('Agg')

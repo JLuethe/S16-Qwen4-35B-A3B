@@ -79,6 +79,20 @@ Two fresh server starts reset learned drafting state. Each received one of the o
 | Parser | Pass | 34.91 | 34.42 | 6.12 | 54.6 |
 | Ledger | Pass | 36.88 | 36.43 | 10.34 | 55.0 |
 
+## Does JSON output mode help a coding client?
+
+For clients that expect a JSON object of replacement files, llama.cpp accepts `"response_format": {"type": "json_object"}` on the chat completions request. We compared it with asking for JSON in the prompt alone. Six distinct prompts each ran twice per mode, on fresh K=8 servers, with the mode order reversed on the second round. Three prompts were selected because they had failed during endurance. The other three were new variants. Each response went through the same JSON parser, filename checks and executable tests.
+
+| Across 12 requests per mode | Prompt alone | JSON object mode |
+|---|---:|---:|
+| Malformed JSON on the initial attempt | 4 | 0 |
+| Passed executable checks on the initial attempt | 6 | 8 |
+| Passed within two attempts | 10 | 10 |
+| Median elapsed time across all requests, including failures | 11.06 s | 8.02 s |
+| Median time among passing requests | 8.29 s | 8.00 s |
+
+The three new prompts passed in both modes in all six runs per mode. Among the previously failing prompts, JSON mode repaired the output format on parser variant 22 and pricing variant 4. Pricing variant 8 passed with the plain prompt in both rounds and failed the executable checks with JSON mode in both rounds. A coding client can use the setting to reduce parsing failures and should still run the generated code’s tests. This small, partly failure-selected sample measures these six prompts. [Per-request measurements](data/format-results.tsv) · [Reproduction commands](README.md#does-json-output-mode-improve-checked-edits)
+
 ## Recommendation
 
 Keep the original Qwen4-35B-A3B UD-IQ4_XS shards with tuned b13056, 12 Prime CPU cores and K=8 drafting for coding on this A16. The verified merged layout is useful for kernel research. Its sub-percent median full-request gain did not justify switching the daily model. Exact-repeat speeds apply to edits the running server has already seen. [All measured results](data/results.json) · [Build and benchmark commands](README.md) · [SHA-256 of the two experimental shards](data/merged-weights.sha256)

@@ -21,6 +21,8 @@ Qwen4-35B-A3B runs offline after setup on the **48 GB ASUS Zenbook A16 UX3607OA*
 
 The CPU and Hexagon document launchers can both be built from a clean checkout. Each passed a 1,131-token recall check on this A16. For fresh coding, two checked CPU edits ran at **34.13–34.76 output tokens/s**. The attention QKV/gate projection was the largest single operation at **4.08 ms** per sampled single-token graph. [Step-by-step document setup](accelerators/x2-kernels/PROMPT-PATHS.md#run-the-cpu-document-profile) · [Coding profiles and reproducible tests](accelerators/coding-profile/README.md)
 
+The overnight CPU coding results favor the original IQ4_XS weights with K=8. A merged expert layout sped up the isolated calculation by 4.1–4.7% across three layers and saved 0.65% on median across the six full-request categories. During 66.4 minutes on the original layout, median generation was **44.9 tok/s on first presentations** and **52.7 tok/s on exact repeats** of the generated variants. [Overnight CPU coding results, correctness and temperatures](accelerators/paired-experts/FINDINGS.md)
+
 ## Software, settings and custom changes
 
 ### Hardware and software

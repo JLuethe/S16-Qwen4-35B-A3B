@@ -44,3 +44,41 @@ Keep the original IQ4_XS layout for daily use. Across six matched pairs per task
 | Inventory ledger | −1.89% | −0.50% | −1.40% / −0.44% |
 
 Time changes are medians of paired ratios. Each category had six pairs in the full comparison and three to five in the low-I/O comparison. Switching layouts requires a second, approximately 30 GiB model installation. The separate runtime and conversion script are available for reproducing the experiment. [Per-request measurements](data/layout-edits.tsv.gz) · [Startup and residency measurements](data/layout-startups.tsv.gz)
+
+## What happened during sustained coding?
+
+The original IQ4_XS model on the tuned b13056 CPU build with K=8 ran for **66.4 minutes** on external USB power. One server handled 201 distinct first-presentation variants, their 201 exact repeats, and separate fixed parser checks. The scripts permitted up to one repair after a failed test. **177 of 201 first presentations and 178 of 201 repeats passed** within that allowance. The final failure counts were 39 with failed executable checks, 8 with invalid JSON. In 37 of the unsuccessful edits, the pricing test replaced the shared discount helper and found that at least one public function failed to use its result. All attempts on those unresolved edits finished before the output token limit. There were 1,259 temperature, memory and power samples.
+
+| Window | First presentation, tok/s | Exact repeat, tok/s | Median seconds to pass, first / repeat | Hottest CPU sensor, median / max °C | Peak server RSS, GiB |
+|---|---:|---:|---:|---:|---:|
+| First ten minutes | 44.1 | 53.6 | 7.43 / 5.68 | 66.8 / 70.2 | 31.14 |
+| Last ten minutes | 47.8 | 53.1 | 6.69 / 5.99 | 66.4 / 67.9 | 31.21 |
+| Full run | 44.9 | 52.7 | 6.97 / 6.02 | 66.4 / 70.2 | 31.21 |
+
+These are medians of server-reported generation speeds. Passing time includes prompt processing, generation, test execution and any repair. The minimum system memory available during the full run was **32.51 GiB**. RSS includes mapped model pages. The laptop used the power-saver profile throughout the benchmark setup. [Request records](data/sustained-requests.tsv.gz) · [Temperature, memory and USB-power samples](data/sustained-telemetry.tsv.gz)
+
+![Generation rates for new and repeated tasks, CPU sensor temperature and server RSS over the sustained run.](data/sustained.png)
+
+| Task | Presentation | Requests | Passed first attempt | Passed within two attempts | Median tok/s | Draft tokens accepted / proposed |
+|---|---|---:|---:|---:|---:|---:|
+| Parser | first | 67 | 58 | 64 | 44.9 | 11,525 / 13,304 |
+| Parser | repeat | 67 | 58 | 66 | 56.8 | 14,255 / 15,120 |
+| Refactor | first | 67 | 44 | 46 | 37.4 | 5,319 / 6,704 |
+| Refactor | repeat | 67 | 42 | 47 | 45.0 | 7,668 / 9,064 |
+| Ledger | first | 67 | 34 | 67 | 50.3 | 22,194 / 23,840 |
+| Ledger | repeat | 67 | 45 | 65 | 53.7 | 21,396 / 22,720 |
+
+The first presentation of each variant had a unique prompt digest. Variants shared source structure and ran in one server, which allowed drafting to benefit from earlier tasks. The 8 primed fixed-parser measurements ranged from **50.5 to 58.6 tok/s**. They produced 2 distinct visible-output hashes. This fixed task provides a repeatable check as temperatures change. The rotating workloads also reflect differences in task difficulty, output length and draft acceptance.
+
+## Fresh-server checks after the long run
+
+Two fresh server starts reset learned drafting state. Each received one of the original prompts after the endurance run. The reference column uses the matched original-layout first presentations from the layout experiment. Temperature is the first CPU sample with the new server ready.
+
+| Task | Executable checks | After endurance, tok/s | Earlier median, tok/s | Request and checks, s | Starting CPU °C |
+|---|---|---:|---:|---:|---:|
+| Parser | Pass | 34.91 | 34.42 | 6.12 | 54.6 |
+| Ledger | Pass | 36.88 | 36.43 | 10.34 | 55.0 |
+
+## Recommendation
+
+Keep the original Qwen4-35B-A3B UD-IQ4_XS shards with tuned b13056, 12 Prime CPU cores and K=8 drafting for coding on this A16. The verified merged layout is useful for kernel research. Its sub-percent median full-request gain did not justify switching the daily model. Exact-repeat speeds apply to edits the running server has already seen. [All measured results](data/results.json) · [Build and benchmark commands](README.md) · [SHA-256 of the two experimental shards](data/merged-weights.sha256)

@@ -34,7 +34,7 @@ def verify(case, files):
         ], check=True, timeout=8)
 
 
-def summarize(log):
+def summarize(log, prompt_tokens):
     groups = []
     current_graph = None
     for line in log.splitlines():
@@ -52,12 +52,19 @@ def summarize(log):
             groups[-1][2][group] += int(ns)
     if not groups:
         raise ValueError('No Qwen graph timing found')
-    # These fixtures fit in one prompt batch. The following graphs verify drafts or decode.
-    first, *decode = groups
-    if first[0] <= 32:
-        raise ValueError(f'Unexpected first graph width {first[0]}')
+    # The chat template can split a short prompt into several graph submissions.
+    consumed = 0
+    prompt_widths = []
+    for width, _, _ in groups:
+        prompt_widths.append(width)
+        consumed += width
+        if consumed >= prompt_tokens:
+            break
+    if consumed != prompt_tokens:
+        raise ValueError(f'Prompt graph widths {prompt_widths} differ from {prompt_tokens} tokens')
+    decode = groups[len(prompt_widths):]
     widths = collections.Counter(w for w, _, _ in decode)
-    result = dict(prefill_graph_width=first[0], generation_graph_widths=dict(sorted(widths.items())))
+    result = dict(prefill_graph_widths=prompt_widths, generation_graph_widths=dict(sorted(widths.items())))
     for key, mode in [('single', lambda w: w == 1), ('batch', lambda w: w > 1)]:
         graphs = [(t, ops) for w, t, ops in decode if mode(w)]
         samples = [(t, ops) for t, ops in graphs if ops]
@@ -94,7 +101,7 @@ def measure(case, traced, directory, root):
     if traced:
         with log.open('rb') as f:
             f.seek(start)
-            result['profile'] = summarize(f.read().decode(errors='replace'))
+            result['profile'] = summarize(f.read().decode(errors='replace'), reply['timings']['prompt_n'])
     return result
 
 

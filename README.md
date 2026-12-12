@@ -152,3 +152,7 @@ If a tuned binary reports an illegal instruction on different hardware, build `s
 - **Nicola Nicodemo (n1c0la84 on GitHub)** wrote the FastRPC Queue Monitor patch we adapted to get the Zenbook’s compute DSP responding to inference requests. [Queue Monitor patch](https://github.com/n1c0la84/book4-edge-linux/blob/878290d9a17dbae0bc755d48a04c6f8c745f7e92/tools/npu/fastrpc-patches/0003-dspqueue-add-Queue-Monitor-support-for-newer-CDSP-fi.patch)
 - **The Qwen team (@Alibaba_Qwen)** released Qwen4-35B-A3B. **Unsloth (@UnslothAI)** published the GGUF files used in these benchmarks. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Exact Unsloth files](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q4_K_XL)
 - **JR Cook (@jrcookofficial)** shared field notes on Qwen’s tool calling and coding performance in his own laptop setup. His observations were part of our background research. [JR’s first impressions](https://x.com/jrcookofficial/status/2128721380845953316)
+
+## License
+
+The scripts, patches, notes and measurements in this repository are released under the [MIT License](LICENSE). The patches modify llama.cpp, which is also MIT licensed. Patches downloaded by `prepare.sh` and the other upstream changes linked above keep their authors' terms. The Qwen4-35B-A3B weights are not included and are licensed separately by their publishers.

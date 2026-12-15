@@ -10,8 +10,8 @@ These steps assume a **48 GB ASUS Zenbook A16 UX3607OA** running ARM64 Omarchy w
 
 ```bash
 mkdir -p "$HOME/Code"
-git clone https://github.com/JLuethe/S16-Qwen4-35B-A3B.git "$HOME/Code/S16-Qwen4-35B-A3B"
-cd "$HOME/Code/S16-Qwen4-35B-A3B"
+git clone https://github.com/JLuethe/A16-Qwen4-35B-A3B.git "$HOME/Code/A16-Qwen4-35B-A3B"
+cd "$HOME/Code/A16-Qwen4-35B-A3B"
 ```
 
 **From the shared ZIP**, save `Zenbook-A16-Qwen4-tested-configuration.zip` in Downloads and use these commands instead:

@@ -12,8 +12,8 @@ These steps start a single-slot local API on the 48 GB Snapdragon X2-90 Zenbook 
 
    ```bash
    omarchy pkg add base-devel cmake ninja git curl python util-linux
-   git clone https://github.com/JLuethe/S16-Qwen4-35B-A3B.git
-   cd S16-Qwen4-35B-A3B
+   git clone https://github.com/JLuethe/A16-Qwen4-35B-A3B.git
+   cd A16-Qwen4-35B-A3B
    export AI_ROOT="$HOME/local-ai/qwen4-document"
    ```
 

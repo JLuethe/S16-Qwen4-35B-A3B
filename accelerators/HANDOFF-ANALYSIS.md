@@ -47,3 +47,21 @@ The unified-final server began loading at 0.022 s, reached warmup after 3.619 s 
 Assume the profiled durations are serial and every other cost stays fixed. Completely hiding these operations saves at most 9.43% of this request. Hiding half allows about 116 microseconds of added scheduling and synchronization per product before the savings disappear. Tensor byte counts describe shapes. Actual DMA traffic, aliasing, cache hits and existing overlap were not measured.
 
 The smallest group took longer than the larger groups. Probe a four-token tail against an HMX-padded tail and verify first-token logits before enabling double buffering. Verbose profiling affects wall time. This trace cannot establish the ceiling on a long document or reproduce Kobo's async path.
+
+## Separate CPU startup control
+
+The historical server log lacks a lookup-only interval. A new [b12973 CPU probe](startup.cpp) records the time to open and map the second UD-Q4_K_XL shard and touch one byte on every page, then unmaps it and times the ordinary two-shard llama.cpp model load. Two processes were launched in order on cores 0 and 1 without changing cache settings. The loader used mmap, lazy mode off, no repacking and no memory locking. The model load can fault lookup pages again. It cannot be interpreted as a pure first-shard read.
+
+| [Observed timings](startup.csv) | First process | Second process |
+|---|---:|---:|
+| Lookup pages resident before touch | 0 / 2812564 | 2502743 / 2812564 |
+| Lookup map ms | 0.009 | 0.010 |
+| Lookup page touch ms | 8178.31 | 1101.81 |
+| Pages still resident after touch | 2382597 | 2812564 |
+| Model and backend load ms | 24424.63 | 2367.78 |
+| Context and 16-token input preparation ms | 25.30 | 14.72 |
+| Prompt evaluation ms | 8745.48 | 1445.12 |
+| Request to first greedy token ms | 8746.18 | 1445.81 |
+| Start to first greedy token ms | 41547.13 | 5182.42 |
+
+Both returned token ID 271 and finite logits. The total includes mincore checks and unmapping. The second process started with about 89% of the lookup resident. The first touch did not guarantee residency. These runs do not recreate the earlier mlock server or estimate a production cold-start distribution. Build startup.cpp with C++17 and link the CPU-only b12973 llama and ggml libraries. Run under the thermal guard with the first shard as argument. Peaks were 58.5°C and 43.6°C.

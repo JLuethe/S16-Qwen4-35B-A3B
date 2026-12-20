@@ -1,0 +1,149 @@
+{
+  "B-trace": {
+    "ngram-mod": {
+      "requests": 2,
+      "calls": 148,
+      "verified": 13,
+      "tokens": 104,
+      "kept": 104,
+      "rates": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "accepted_per_call": 0.7027027027027027,
+      "tokens_per_verification": 9.0,
+      "draft_ms_per_call": 0.0006621621621621622
+    }
+  },
+  "B1": {
+    "ngram-mod": {
+      "requests": 31,
+      "calls": 2262,
+      "verified": 125,
+      "tokens": 1000,
+      "kept": 974,
+      "rates": [
+        1.0,
+        0.992,
+        0.992,
+        0.968,
+        0.96,
+        0.96,
+        0.96,
+        0.96
+      ],
+      "accepted_per_call": 0.4305923961096375,
+      "tokens_per_verification": 8.792,
+      "draft_ms_per_call": 0.000629973474801061
+    }
+  },
+  "B2": {
+    "ngram-mod": {
+      "requests": 31,
+      "calls": 2262,
+      "verified": 125,
+      "tokens": 1000,
+      "kept": 974,
+      "rates": [
+        1.0,
+        0.992,
+        0.992,
+        0.968,
+        0.96,
+        0.96,
+        0.96,
+        0.96
+      ],
+      "accepted_per_call": 0.4305923961096375,
+      "tokens_per_verification": 8.792,
+      "draft_ms_per_call": 0.0006127320954907161
+    }
+  },
+  "grok-trials/npu-wide-docs-k8": {
+    "ngram-mod": {
+      "requests": 38,
+      "calls": 1781,
+      "verified": 68,
+      "tokens": 543,
+      "kept": 533,
+      "rates": [
+        1.0,
+        1.0,
+        0.985,
+        0.985,
+        0.985,
+        0.971,
+        0.971,
+        0.941
+      ],
+      "accepted_per_call": 0.29927007299270075,
+      "tokens_per_verification": 8.838235294117647,
+      "draft_ms_per_call": 0.0006866928691746211
+    }
+  },
+  "grok-trials/mtp-pool-only": {
+    "draft-mtp": {
+      "requests": 29,
+      "calls": 1061,
+      "verified": 1061,
+      "tokens": 2119,
+      "kept": 1171,
+      "rates": [
+        0.715,
+        0.388
+      ],
+      "accepted_per_call": 1.1036757775683317,
+      "tokens_per_verification": 2.1036757775683315,
+      "draft_ms_per_call": 12.0673383600377
+    }
+  },
+  "grok-trials/mtp-pool-ngram": {
+    "draft-mtp": {
+      "requests": 29,
+      "calls": 793,
+      "verified": 793,
+      "tokens": 1584,
+      "kept": 814,
+      "rates": [
+        0.699,
+        0.328
+      ],
+      "accepted_per_call": 1.0264817150063053,
+      "tokens_per_verification": 2.0264817150063053,
+      "draft_ms_per_call": 12.418841109709962
+    },
+    "ngram-mod": {
+      "requests": 29,
+      "calls": 868,
+      "verified": 75,
+      "tokens": 574,
+      "kept": 555,
+      "rates": [
+        1.0,
+        1.0,
+        0.947,
+        0.933,
+        0.88,
+        0.88,
+        0.88,
+        0.88
+      ],
+      "accepted_per_call": 0.6394009216589862,
+      "tokens_per_verification": 8.4,
+      "draft_ms_per_call": 0.0007811059907834102
+    }
+  },
+  "unified-final": {
+    "before_load_s": 0.021965000000000002,
+    "load_to_warmup_s": 3.6189750000000003,
+    "warmup_and_init_s": 0.1499959999999998,
+    "ready_s": 3.790936,
+    "lookup_only_s": null
+  }
+}

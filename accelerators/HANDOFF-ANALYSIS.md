@@ -33,3 +33,17 @@ Reproduce the analysis with `python3 accelerators/handoff_analysis.py`. No new i
 In the MTP-only trace the first and second positions were accepted in 71.5% and 38.8% of verifications. MTP drafting cost 12.07 ms per call. In the NPU document log the eighth ngram position was accepted in 94.1% of verifications, but only 68 of 1781 calls produced a draft. These are distinct workloads. The numbers describe coverage and cost within each run, without establishing which implementation is faster.
 
 The unified-final server began loading at 0.022 s, reached warmup after 3.619 s of loading and completed initialization another 0.150 s later. Total time to ready was 3.791 s. The trace lacks a separate lookup mapping timer. Client TTFT starts after server readiness.
+
+## How much time could asynchronous projection hide?
+
+[An archived profile](overlap-trace.json) contains a 39-token arithmetic request split across 13, 22 and 4 positions. The 240 Q8 weight products on HTP0 took a summed 55.768 ms during 591.12 ms of reported prompt evaluation. This subset excludes attention products between activations. Run overlap_trace.py against unified-profile-server.log to reproduce the calculation.
+
+| Positions | Kernel | Projection time | Logical activation input plus output |
+|---|---|---:|---:|
+| 13 | HMX W8A8 | 18.193 ms | 40,415,232 bytes |
+| 22 | HMX W8A8 | 18.402 ms | 68,395,008 bytes |
+| 4 | HVX tiled | 19.173 ms | 12,435,456 bytes |
+
+Assume the profiled durations are serial and every other cost stays fixed. Completely hiding these operations saves at most 9.43% of this request. Hiding half allows about 116 microseconds of added scheduling and synchronization per product before the savings disappear. Tensor byte counts describe shapes. Actual DMA traffic, aliasing, cache hits and existing overlap were not measured.
+
+The smallest group took longer than the larger groups. Probe a four-token tail against an HMX-padded tail and verify first-token logits before enabling double buffering. Verbose profiling affects wall time. This trace cannot establish the ceiling on a long document or reproduce Kobo's async path.

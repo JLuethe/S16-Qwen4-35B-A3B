@@ -1,0 +1,2222 @@
+{
+  "prompt_ms": 591.12,
+  "projection_ms": 55.768,
+  "fraction": 0.09434294221139532,
+  "by_width": {
+    "13": {
+      "ops": {
+        "attn_qkv_gate": 30,
+        "ssm_out": 30,
+        "attn_q": 10,
+        "attn_output": 10
+      },
+      "kernels": {
+        "hmx-w8a8": 80
+      },
+      "total_us": 18193,
+      "logical_io_bytes": 40415232
+    },
+    "22": {
+      "ops": {
+        "attn_qkv_gate": 30,
+        "ssm_out": 30,
+        "attn_q": 10,
+        "attn_output": 10
+      },
+      "kernels": {
+        "hmx-w8a8": 80
+      },
+      "total_us": 18402,
+      "logical_io_bytes": 68395008
+    },
+    "4": {
+      "ops": {
+        "attn_qkv_gate": 30,
+        "ssm_out": 30,
+        "attn_q": 10,
+        "attn_output": 10
+      },
+      "kernels": {
+        "hvx-tiled": 80
+      },
+      "total_us": 19173,
+      "logical_io_bytes": 12435456
+    }
+  },
+  "overlap": {
+    "0.25": {
+      "ideal_prompt_ms": 577.178,
+      "max_extra_us_per_projection": 58.09166666666667
+    },
+    "0.5": {
+      "ideal_prompt_ms": 563.236,
+      "max_extra_us_per_projection": 116.18333333333334
+    },
+    "1.0": {
+      "ideal_prompt_ms": 535.352,
+      "max_extra_us_per_projection": 232.36666666666667
+    }
+  },
+  "trace": [
+    {
+      "layer": 0,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 522,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 0,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 188,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 1,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 545,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 1,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 183,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 2,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 508,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 2,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 182,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 3,
+      "op": "attn_q",
+      "width": 13,
+      "us": 345,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 3,
+      "op": "attn_output",
+      "width": 13,
+      "us": 198,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 4,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 511,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 4,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 187,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 5,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 508,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 5,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 140,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 6,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 318,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 6,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 7,
+      "op": "attn_q",
+      "width": 13,
+      "us": 220,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 7,
+      "op": "attn_output",
+      "width": 13,
+      "us": 117,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 8,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 317,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 8,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 125,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 9,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 326,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 9,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 134,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 10,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 334,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 10,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 124,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 11,
+      "op": "attn_q",
+      "width": 13,
+      "us": 222,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 11,
+      "op": "attn_output",
+      "width": 13,
+      "us": 118,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 12,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 319,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 12,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 120,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 13,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 328,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 13,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 124,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 14,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 324,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 14,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 123,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 15,
+      "op": "attn_q",
+      "width": 13,
+      "us": 222,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 15,
+      "op": "attn_output",
+      "width": 13,
+      "us": 118,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 16,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 317,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 16,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 122,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 17,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 317,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 17,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 18,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 318,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 18,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 122,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 19,
+      "op": "attn_q",
+      "width": 13,
+      "us": 222,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 19,
+      "op": "attn_output",
+      "width": 13,
+      "us": 118,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 20,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 325,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 20,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 124,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 21,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 321,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 21,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 122,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 22,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 316,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 22,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 138,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 23,
+      "op": "attn_q",
+      "width": 13,
+      "us": 219,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 23,
+      "op": "attn_output",
+      "width": 13,
+      "us": 117,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 24,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 322,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 24,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 25,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 319,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 25,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 26,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 317,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 26,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 120,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 27,
+      "op": "attn_q",
+      "width": 13,
+      "us": 221,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 27,
+      "op": "attn_output",
+      "width": 13,
+      "us": 116,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 28,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 319,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 28,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 29,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 324,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 29,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 123,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 30,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 340,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 30,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 137,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 31,
+      "op": "attn_q",
+      "width": 13,
+      "us": 225,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 31,
+      "op": "attn_output",
+      "width": 13,
+      "us": 118,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 32,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 318,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 32,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 33,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 319,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 33,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 120,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 34,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 328,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 34,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 121,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 35,
+      "op": "attn_q",
+      "width": 13,
+      "us": 222,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 35,
+      "op": "attn_output",
+      "width": 13,
+      "us": 116,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 36,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 321,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 36,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 120,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 37,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 316,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 37,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 117,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 38,
+      "op": "attn_qkv_gate",
+      "width": 13,
+      "us": 315,
+      "inputs": 106496,
+      "outputs": 638976,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 38,
+      "op": "ssm_out",
+      "width": 13,
+      "us": 120,
+      "inputs": 212992,
+      "outputs": 106496,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 39,
+      "op": "attn_q",
+      "width": 13,
+      "us": 223,
+      "inputs": 106496,
+      "outputs": 425984,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 39,
+      "op": "attn_output",
+      "width": 13,
+      "us": 122,
+      "inputs": 212992,
+      "outputs": 53248,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 0,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 520,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 0,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 189,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 1,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 515,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 1,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 193,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 2,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 514,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 2,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 188,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 3,
+      "op": "attn_q",
+      "width": 22,
+      "us": 351,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 3,
+      "op": "attn_output",
+      "width": 22,
+      "us": 182,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 4,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 519,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 4,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 186,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 5,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 515,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 5,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 153,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 6,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 328,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 6,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 134,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 7,
+      "op": "attn_q",
+      "width": 22,
+      "us": 227,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 7,
+      "op": "attn_output",
+      "width": 22,
+      "us": 119,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 8,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 322,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 8,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 125,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 9,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 332,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 9,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 134,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 10,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 326,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 10,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 11,
+      "op": "attn_q",
+      "width": 22,
+      "us": 226,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 11,
+      "op": "attn_output",
+      "width": 22,
+      "us": 127,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 12,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 320,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 12,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 13,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 323,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 13,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 124,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 14,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 322,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 14,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 15,
+      "op": "attn_q",
+      "width": 22,
+      "us": 222,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 15,
+      "op": "attn_output",
+      "width": 22,
+      "us": 120,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 16,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 321,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 16,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 136,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 17,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 327,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 17,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 133,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 18,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 324,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 18,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 19,
+      "op": "attn_q",
+      "width": 22,
+      "us": 223,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 19,
+      "op": "attn_output",
+      "width": 22,
+      "us": 119,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 20,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 323,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 20,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 125,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 21,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 321,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 21,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 22,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 322,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 22,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 120,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 23,
+      "op": "attn_q",
+      "width": 22,
+      "us": 224,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 23,
+      "op": "attn_output",
+      "width": 22,
+      "us": 119,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 24,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 329,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 24,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 25,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 342,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 25,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 127,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 26,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 322,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 26,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 27,
+      "op": "attn_q",
+      "width": 22,
+      "us": 223,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 27,
+      "op": "attn_output",
+      "width": 22,
+      "us": 120,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 28,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 321,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 28,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 29,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 332,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 29,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 30,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 323,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 30,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 31,
+      "op": "attn_q",
+      "width": 22,
+      "us": 224,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 31,
+      "op": "attn_output",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 32,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 348,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 32,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 130,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 33,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 323,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 33,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 34,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 325,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 34,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 35,
+      "op": "attn_q",
+      "width": 22,
+      "us": 223,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 35,
+      "op": "attn_output",
+      "width": 22,
+      "us": 127,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 36,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 319,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 36,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 37,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 323,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 37,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 123,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 38,
+      "op": "attn_qkv_gate",
+      "width": 22,
+      "us": 324,
+      "inputs": 180224,
+      "outputs": 1081344,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 38,
+      "op": "ssm_out",
+      "width": 22,
+      "us": 122,
+      "inputs": 360448,
+      "outputs": 180224,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 39,
+      "op": "attn_q",
+      "width": 22,
+      "us": 229,
+      "inputs": 180224,
+      "outputs": 720896,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 39,
+      "op": "attn_output",
+      "width": 22,
+      "us": 117,
+      "inputs": 360448,
+      "outputs": 90112,
+      "implementation": "hmx-w8a8"
+    },
+    {
+      "layer": 0,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 423,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 0,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 157,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 1,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 354,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 1,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 154,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 2,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 425,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 2,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 154,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 3,
+      "op": "attn_q",
+      "width": 4,
+      "us": 291,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 3,
+      "op": "attn_output",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 4,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 388,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 4,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 153,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 5,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 409,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 5,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 151,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 6,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 399,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 6,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 150,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 7,
+      "op": "attn_q",
+      "width": 4,
+      "us": 247,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 7,
+      "op": "attn_output",
+      "width": 4,
+      "us": 135,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 8,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 370,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 8,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 150,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 9,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 328,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 9,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 152,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 10,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 351,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 10,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 146,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 11,
+      "op": "attn_q",
+      "width": 4,
+      "us": 238,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 11,
+      "op": "attn_output",
+      "width": 4,
+      "us": 142,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 12,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 356,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 12,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 162,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 13,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 347,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 13,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 141,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 14,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 336,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 14,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 151,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 15,
+      "op": "attn_q",
+      "width": 4,
+      "us": 238,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 15,
+      "op": "attn_output",
+      "width": 4,
+      "us": 144,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 16,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 354,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 16,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 17,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 342,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 17,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 153,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 18,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 344,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 18,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 149,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 19,
+      "op": "attn_q",
+      "width": 4,
+      "us": 240,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 19,
+      "op": "attn_output",
+      "width": 4,
+      "us": 141,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 20,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 344,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 20,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 142,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 21,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 366,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 21,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 151,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 22,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 351,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 22,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 144,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 23,
+      "op": "attn_q",
+      "width": 4,
+      "us": 256,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 23,
+      "op": "attn_output",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 24,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 376,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 24,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 150,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 25,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 334,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 25,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 149,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 26,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 346,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 26,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 149,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 27,
+      "op": "attn_q",
+      "width": 4,
+      "us": 262,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 27,
+      "op": "attn_output",
+      "width": 4,
+      "us": 146,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 28,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 320,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 28,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 29,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 348,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 29,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 147,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 30,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 337,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 30,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 150,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 31,
+      "op": "attn_q",
+      "width": 4,
+      "us": 249,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 31,
+      "op": "attn_output",
+      "width": 4,
+      "us": 146,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 32,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 364,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 32,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 156,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 33,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 346,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 33,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 34,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 342,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 34,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 155,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 35,
+      "op": "attn_q",
+      "width": 4,
+      "us": 233,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 35,
+      "op": "attn_output",
+      "width": 4,
+      "us": 145,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 36,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 343,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 36,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 149,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 37,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 345,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 37,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 145,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 38,
+      "op": "attn_qkv_gate",
+      "width": 4,
+      "us": 355,
+      "inputs": 32768,
+      "outputs": 196608,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 38,
+      "op": "ssm_out",
+      "width": 4,
+      "us": 148,
+      "inputs": 65536,
+      "outputs": 32768,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 39,
+      "op": "attn_q",
+      "width": 4,
+      "us": 234,
+      "inputs": 32768,
+      "outputs": 131072,
+      "implementation": "hvx-tiled"
+    },
+    {
+      "layer": 39,
+      "op": "attn_output",
+      "width": 4,
+      "us": 145,
+      "inputs": 65536,
+      "outputs": 16384,
+      "implementation": "hvx-tiled"
+    }
+  ]
+}

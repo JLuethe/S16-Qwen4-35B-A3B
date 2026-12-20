@@ -69,3 +69,22 @@ Both returned token ID 271 and finite logits. The total includes mincore checks 
 ## Single in-flight projection
 
 The [Q8 tail experiment](ASYNC-TAIL.md) confirmed that four unpadded HTP matrix shapes can overlap independent CPU work in a single graph submission. Replaying one real joint QKV and gate projection preserved the CPU winner but changed 44 of 157 downstream expert sets. Padding to eight increased both latency and numerical drift on that projection. Full-model asynchronous throughput remains unmeasured.
+
+## Historical startup timing audit
+
+[The archived server timeline](startup-trace.json) places the 10,986.57 MiB CPU buffer report at 1,587.582 ms after the logger epoch. The server ran with mmap and mlock. The timestamps give these intervals.
+
+| Boundary | Elapsed ms |
+|---|---:|
+| Load request to second GGUF metadata report | 319.375 |
+| Metadata report to tensor loading | 128.125 |
+| Tensor loading to lookup-sized buffer report | 1118.117 |
+| Buffer report to context construction | 1890.476 |
+| Context construction to warm-up | 162.882 |
+| Warm-up to listening | 150.049 |
+
+The [loader at 59b7165](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/src/llama-model.cpp#L2006-L2152) initializes mappings for all shards before printing buffer sizes. It loads tensor data afterward. The 1118.117 ms interval includes other work and cannot be assigned to the lookup shard. The second interval also includes other tensor work. Neither interval establishes the time spent locking lookup pages.
+
+The inventory scanned 359 archived server logs (96,636,253 bytes), including 297 with that buffer size. No log named the second shard explicitly or included a duration matching the lookup patterns. Both unknown fields remain null. Only a contemporaneous trace with separate shard timers could recover the missing split for this run.
+
+Nine streaming client records matched unique server events by prompt count and rounded server time, in order. The first of those nine took 1464.799 ms of prompt evaluation and 1471.315 ms to first output. The difference ranged from 5.237 to 180.479 ms across the nine requests and includes client overhead. These times begin after readiness. Reproduce with `python3 accelerators/startup-trace.py /path/to/qwen4-cpu` and check the parser with `python3 accelerators/test_startup_trace.py`.

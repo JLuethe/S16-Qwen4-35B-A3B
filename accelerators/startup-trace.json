@@ -1,0 +1,93 @@
+{
+  "events_us": {
+    "begin": 21965,
+    "metadata": 341340,
+    "tensors": 469465,
+    "lookup_buffer_report": 1587582,
+    "context": 3478058,
+    "warmup": 3640940,
+    "ready": 3790989
+  },
+  "elapsed_ms": {
+    "begin_to_metadata": 319.375,
+    "metadata_to_tensors": 128.125,
+    "tensors_to_lookup_buffer_report": 1118.117,
+    "lookup_buffer_report_to_context": 1890.476,
+    "context_to_warmup": 162.882,
+    "warmup_to_ready": 150.049
+  },
+  "lookup_map_only_ms": null,
+  "lookup_lock_only_ms": null,
+  "requests": [
+    {
+      "server_request_index": 6,
+      "prompt_tokens": 237,
+      "prompt_ms": 1464.799,
+      "ttft_ms": 1471.314954,
+      "residual_ms": 6.515954
+    },
+    {
+      "server_request_index": 7,
+      "prompt_tokens": 237,
+      "prompt_ms": 1528.552,
+      "ttft_ms": 1533.788939,
+      "residual_ms": 5.236939
+    },
+    {
+      "server_request_index": 8,
+      "prompt_tokens": 237,
+      "prompt_ms": 1484.234,
+      "ttft_ms": 1516.673282,
+      "residual_ms": 32.439282
+    },
+    {
+      "server_request_index": 9,
+      "prompt_tokens": 2056,
+      "prompt_ms": 12256.234,
+      "ttft_ms": 12302.475928,
+      "residual_ms": 46.241928
+    },
+    {
+      "server_request_index": 10,
+      "prompt_tokens": 2056,
+      "prompt_ms": 12345.829,
+      "ttft_ms": 12420.171533,
+      "residual_ms": 74.342533
+    },
+    {
+      "server_request_index": 11,
+      "prompt_tokens": 2056,
+      "prompt_ms": 12277.128,
+      "ttft_ms": 12399.847008,
+      "residual_ms": 122.719008
+    },
+    {
+      "server_request_index": 12,
+      "prompt_tokens": 7020,
+      "prompt_ms": 46412.015,
+      "ttft_ms": 46592.494309,
+      "residual_ms": 180.479309
+    },
+    {
+      "server_request_index": 13,
+      "prompt_tokens": 7020,
+      "prompt_ms": 46359.927,
+      "ttft_ms": 46507.327005,
+      "residual_ms": 147.400005
+    },
+    {
+      "server_request_index": 14,
+      "prompt_tokens": 7020,
+      "prompt_ms": 46376.886,
+      "ttft_ms": 46405.957574,
+      "residual_ms": 29.071574
+    }
+  ],
+  "inventory": {
+    "files": 359,
+    "bytes": 96636253,
+    "buffer_reports": 297,
+    "lookup_duration_lines": 0,
+    "second_shard_name_lines": 0
+  }
+}

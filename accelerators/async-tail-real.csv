@@ -1,0 +1,4 @@
+case,async_cap,pairs,bytes,worst_nmse,peak_c,serial_upload_us,serial_submit_us,serial_cpu_us,serial_wait_us,serial_read_us,serial_total_us,overlap_upload_us,overlap_submit_us,overlap_cpu_us,overlap_wait_us,overlap_read_us,overlap_total_us,median_saved_us,faster_pairs
+cpu-1-4,0,12,229376,0.0,37.0,1.146,2092.277,16.094,0.026,4.531,2114.256,1.146,2094.542,15.626,0.052,4.635,2115.897,6.094,7
+htp-1-4,1,12,229376,1.3847458526738564e-06,40.3,0.782,1.224,16.094,449.852,5.182,473.185,0.782,1.198,15.625,433.263,5.729,455.764,20.313,10
+htp-1-8,1,12,458752,7.395556931450999e-06,39.3,1.51,1.927,15.755,480.555,10.0,510.295,1.51,1.927,15.73,479.123,10.157,509.618,10.209,8

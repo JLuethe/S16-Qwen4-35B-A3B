@@ -1,0 +1,34 @@
+{
+  "reference_winner": 271,
+  "reference_peak": 49.2,
+  "standalone_cpu_nmse": 2.0277236398637223e-14,
+  "cases": {
+    "identity": {
+      "winner": 271,
+      "top10_common": 10,
+      "kl_nats": 0.0,
+      "logit_nmse": 0.0,
+      "peak_c": 37.0,
+      "projection_nmse": 0.0,
+      "max_logit_change": 0.0
+    },
+    "htp-1-4": {
+      "winner": 271,
+      "top10_common": 10,
+      "kl_nats": 0.0042505702901680965,
+      "logit_nmse": 0.02122360751520515,
+      "peak_c": 37.0,
+      "projection_nmse": 1.0287798565401182e-06,
+      "max_logit_change": 2.013705611228943
+    },
+    "htp-1-8": {
+      "winner": 271,
+      "top10_common": 10,
+      "kl_nats": 0.010337972743119985,
+      "logit_nmse": 0.022303193357714104,
+      "peak_c": 37.0,
+      "projection_nmse": 6.249818091030549e-06,
+      "max_logit_change": 1.8676414750516415
+    }
+  }
+}

@@ -65,3 +65,7 @@ The historical server log lacks a lookup-only interval. A new [b12973 CPU probe]
 | Start to first greedy token ms | 41547.13 | 5182.42 |
 
 Both returned token ID 271 and finite logits. The total includes mincore checks and unmapping. The second process started with about 89% of the lookup resident. The first touch did not guarantee residency. These runs do not recreate the earlier mlock server or estimate a production cold-start distribution. Build startup.cpp with C++17 and link the CPU-only b12973 llama and ggml libraries. Run under the thermal guard with the first shard as argument. Peaks were 58.5°C and 43.6°C.
+
+## Single in-flight projection
+
+The [Q8 tail experiment](ASYNC-TAIL.md) confirmed that four unpadded HTP matrix shapes can overlap independent CPU work in a single graph submission. Replaying one real joint QKV and gate projection preserved the CPU winner but changed 44 of 157 downstream expert sets. Padding to eight increased both latency and numerical drift on that projection. Full-model asynchronous throughput remains unmeasured.

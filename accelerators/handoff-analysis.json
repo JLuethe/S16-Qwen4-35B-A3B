@@ -1,0 +1,217 @@
+{
+  "system": {
+    "device": "ASUS UX3607OA, 48 GB; Snapdragon X2 Elite Extreme, Hexagon v81 and Adreno X2-90",
+    "os": "Omarchy; kernel 7.3.6-29-omarchy; Mesa Turnip 26.3.1",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+    "llama_cpp": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+    "conditions": "AC, temporary Power Saver, CPU cores 6-17, 12 threads, uclamp max 560, one slot, 8192 context, no speculation. Medians use trials 2-4."
+  },
+  "selective_vulkan_214_64": {
+    "prompt_tps": 54.2121580137476,
+    "reply_tps": 17.970846153012342
+  },
+  "fresh": {
+    "daily": {
+      "214": {
+        "prompt_tokens": 237,
+        "first_s": 2.0205620619999536,
+        "prompt_s": 2.012302,
+        "residual_s": 0.03001764000049878
+      },
+      "2033": {
+        "prompt_tokens": 2056,
+        "first_s": 17.79205785400154,
+        "prompt_s": 17.701874,
+        "residual_s": 0.07527588499906912
+      },
+      "6997": {
+        "prompt_tokens": 7020,
+        "first_s": 62.778606142999706,
+        "prompt_s": 62.610093,
+        "residual_s": 0.11411114299970393
+      }
+    },
+    "unified-final": {
+      "214": {
+        "prompt_tokens": 237,
+        "first_s": 1.5166732820016477,
+        "prompt_s": 1.4842339999999998,
+        "residual_s": 0.00651595400026328
+      },
+      "2033": {
+        "prompt_tokens": 2056,
+        "first_s": 12.399847008000506,
+        "prompt_s": 12.277128000000001,
+        "residual_s": 0.07434253300002958
+      },
+      "6997": {
+        "prompt_tokens": 7020,
+        "first_s": 46.50732700500157,
+        "prompt_s": 46.376886,
+        "residual_s": 0.1474000050015647
+      }
+    }
+  },
+  "fit": {
+    "slope": 0.0022964808387301474,
+    "intercept": 0.3129032969253309,
+    "extrapolated_zero": -136.25338894547565,
+    "observed_crossing": false
+  },
+  "followup_medians_s": {
+    "tuned-followup": [
+      16.874886953000896,
+      0.4216197009991447
+    ],
+    "unified-final-followup": [
+      12.26795826200032,
+      0.4450574370002869
+    ]
+  },
+  "expected_savings_s_by_fresh_percent": {
+    "0": -0.023437736001142184,
+    "1": 0.022865928268874996,
+    "5": 0.20808058534894372,
+    "25": 1.1341538707492873,
+    "50": 2.291745477499717,
+    "100": 4.606928691000576
+  },
+  "break_even_fresh_fraction": 0.0050617454084122505,
+  "placement_matrix": [
+    {
+      "placement": "cpu",
+      "prompt": 214,
+      "generation": 64
+    },
+    {
+      "placement": "cpu",
+      "prompt": 214,
+      "generation": 128
+    },
+    {
+      "placement": "cpu",
+      "prompt": 512,
+      "generation": 64
+    },
+    {
+      "placement": "cpu",
+      "prompt": 512,
+      "generation": 128
+    },
+    {
+      "placement": "hexagon-handoff",
+      "prompt": 214,
+      "generation": 64
+    },
+    {
+      "placement": "hexagon-handoff",
+      "prompt": 214,
+      "generation": 128
+    },
+    {
+      "placement": "hexagon-handoff",
+      "prompt": 512,
+      "generation": 64
+    },
+    {
+      "placement": "hexagon-handoff",
+      "prompt": 512,
+      "generation": 128
+    },
+    {
+      "placement": "vulkan-projections",
+      "prompt": 214,
+      "generation": 64
+    },
+    {
+      "placement": "vulkan-projections",
+      "prompt": 214,
+      "generation": 128
+    },
+    {
+      "placement": "vulkan-projections",
+      "prompt": 512,
+      "generation": 64
+    },
+    {
+      "placement": "vulkan-projections",
+      "prompt": 512,
+      "generation": 128
+    },
+    {
+      "placement": "vulkan-full",
+      "prompt": 214,
+      "generation": 64
+    },
+    {
+      "placement": "vulkan-full",
+      "prompt": 214,
+      "generation": 128
+    },
+    {
+      "placement": "vulkan-full",
+      "prompt": 512,
+      "generation": 64
+    },
+    {
+      "placement": "vulkan-full",
+      "prompt": 512,
+      "generation": 128
+    }
+  ],
+  "aggregate_draft_counts": {
+    "q4": [
+      {
+        "mode": "original",
+        "runtime": "b12973",
+        "accepted": 150,
+        "proposed": 505,
+        "fraction": 0.297029702970297
+      },
+      {
+        "mode": "updated",
+        "runtime": "b12973",
+        "accepted": 158,
+        "proposed": 481,
+        "fraction": 0.3284823284823285
+      },
+      {
+        "mode": "original",
+        "runtime": "b13056",
+        "accepted": 161,
+        "proposed": 474,
+        "fraction": 0.339662447257384
+      },
+      {
+        "mode": "updated",
+        "runtime": "b13056",
+        "accepted": 164,
+        "proposed": 462,
+        "fraction": 0.354978354978355
+      }
+    ],
+    "iq4": [
+      {
+        "mode": "updated",
+        "runtime": "b13056",
+        "accepted": 151,
+        "proposed": 502,
+        "fraction": 0.300796812749004
+      },
+      {
+        "mode": "updated",
+        "runtime": "b13056",
+        "accepted": 151,
+        "proposed": 502,
+        "fraction": 0.300796812749004
+      },
+      {
+        "mode": "updated",
+        "runtime": "b13056",
+        "accepted": 151,
+        "proposed": 502,
+        "fraction": 0.300796812749004
+      }
+    ]
+  }
+}

@@ -122,3 +122,11 @@ done
 ```
 
 The private build clocks thread zero from fusion detection through the existing inter-node barrier. Fused sequences charge time to the first op. The final graph barrier lies outside the last node interval. Each timing record is buffered until return. Recording overhead, worker skew and scheduler time limit attribution. Node intervals covered 98.38% of aggregate repeat graph time. The plain CPU path is timed, while a second CPU context provides a paired correctness check. These measurements exclude sampling, prefill and file writing. Use independent uninstrumented timing for speed claims.
+
+### Where the 166 expert-set changes occur
+
+[Slot audit](route-changes.csv) of the verified mask 10 capture. Block 39 evaluates only position 15. All 1,872 prefix pairs (four prompts, 12 positions, 39 blocks) retained identical ordered IDs. The four final positions cover 628 layer-position pairs. Of those, 363 had different ordered lists. In 197 cases only the order changed. Of the 166 membership changes, 149 replaced a single expert. Only 2 of 184 removed IDs occupied the first four slots in the CPU list.
+
+Membership changed in 13 of 160 pairs at blocks 0–9, increasing to 73 of 148 at blocks 30–39. At the same position in consecutive blocks, 70 of 157 comparisons following a changed set also changed, versus 96 of 455 following an unchanged set. Depth and repeated observations within one prompt confound this comparison. The pattern is consistent with accumulated perturbations affecting later selections, but the capture does not include routing probabilities. Neither a margin at the selection boundary nor causal propagation is established. Capture the eighth and ninth router scores on the same hidden state before claiming a cause.
+
+Run `python route_changes.py ROOT ARCHIVE` under the guard using the same verified private captures as the split validation. No additional device run is needed.

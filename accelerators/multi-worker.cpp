@@ -34,6 +34,10 @@ int main(int argc,char **argv) {
     if(argc!=4) return 2;
     const int depth=std::stoi(argv[2]), samples=std::stoi(argv[3]);
     if(depth<1 || depth>40 || samples<1 || samples>4) return 2;
+    const char *mask=std::getenv("X2_SPLIT_MASK");
+    const int split=mask?std::stoi(mask):-1;
+    if(mask && (depth!=4 || split<0 || split>15 || std::to_string(split)!=mask ||
+                std::getenv("X2_ADAPT") || std::getenv("X2_SHADOW_MASK"))) return 2;
     auto slots=transfer_slots();
     ggml_backend_load_all_from_path(std::getenv("LAB_LIB"));
     auto dev=ggml_backend_dev_by_name("HTP0");
@@ -51,7 +55,7 @@ int main(int argc,char **argv) {
     if(trace) timings.reserve(samples*depth);
     {
         Job jobs[40];
-        for(int i=0;i<depth;i++) jobs[i].prepare(backend,argv[1],i,4);
+        for(int i=0;i<depth;i++) if(split<0 || (split&(1<<i))) jobs[i].prepare(backend,argv[1],i,4);
         ggml_backend_synchronize(backend);
         float ready=-1;
         check(channel(&ready,1,true),"ready");
@@ -60,6 +64,10 @@ int main(int argc,char **argv) {
             auto &slot=slots[ticket%2];
             float seq=-1;
             check(channel(&seq,1,false),"ticket");
+            if(split>=0 && !(split&(1<<i))){
+                check(seq==-2-ticket,"expected CPU-only layer");
+                continue;
+            }
             if(seq==-2-ticket && std::getenv("X2_ADAPT")) continue;
             check(seq==ticket,"sequence");
             auto received=trace?Clock::now():Clock::time_point{};

@@ -45,3 +45,46 @@ The earlier working four-layer run and this failed run both reported unsupported
 The [private build script](build-queue-close.sh) combines the earlier local Queue Monitor patch and the two FastRPC listener patches from the HexEngine lab. Under its isolated guard supply H, LAB, LAB_LIB and CDSP_DIR as described in BRINGUP.md (LAB_LIB is HTP_LIB and CDSP_DIR is OEM_CDSP). Pass one fresh directory. It checks the upstream pin, patch digest and three queue sources against the prior working source. The four listener files were separately compared against the supervised ten-session build. The binary built privately at 42.8°C. Ten launcher fixtures, selection checks against three real libraries and the 16-mask CPU fixture passed. No combined device validation yet.
 
 Next supervised check should use the combined library with mask zero, a fresh private logit directory, and the worker service journal including the .service suffix. Check queue negotiation and stop on the first response timeout. Keep timing disabled until all four CPU controls match. Different runs must use separate output directories.
+
+## Supervised layer isolation and timing
+
+December 21, Qwen4-35B-A3B UD-Q4_K_XL, b12973 Hexagon worker, patched six-thread CPU host on cores 6–11 with utilization cap 380, worker on core 2. The combined private FastRPC build included Queue Monitor and the last-close candidate. All 28 guarded sessions in this follow-up completed, peaking at 52.5°C. The earlier timeout remains recorded above.
+
+**Keep CPU execution as the default.** With layers 1 and 3 split, all four 16-token continuations matched the CPU. Aggregate output throughput including prompt processing fell from **9.87 to 9.21 tokens/s**. The 15% gain remains open.
+
+### Which layers change generation?
+
+Each bit selects the last four rows of a 16-token prefill projection. Bits 0–2 select attn_qkv_gate at the corresponding block and bit 3 selects attn_q. Decode stays on CPU. The [shadow sweep](shadow-sweep.csv) evaluated both projection paths before choosing outputs. Mask zero preserved every CPU logit byte. All 256 device tickets reconciled. Every CPU reference matched the archived six-thread scores.
+
+| Prompt | Minimal masks changing greedy output | First different token with all four layers |
+|---|---|---|
+| 27 × 14 | 1, 2, 4, 8 individually | second |
+| 89 + 45 | none | none through five |
+| 62 − 11 | 11 (layers 0, 1, 3) | third |
+| 36 × 19 | 11 (layers 0, 1, 3) | second |
+
+Only masks 7, 9, 10 and 13 among nonempty subsets matched all short continuations. Errors can cancel. These four prompts were also used for selection, so token agreement gives no independent estimate of answer quality.
+
+The [actual split](split-validation.csv) skips the selected rows in the CPU kernel and checks for untouched NaN sentinels before installing the worker output. All 160 five-step logit vectors matched the corresponding shadow paths byte for byte. All four masks also matched CPU greedy IDs through 16 independently generated tokens per prompt. Aligned CPU versus split logit differences still reached 4.30. For mask 10, routing instrumentation preserved all 128 score vectors. Top-eight expert sets changed at 27, 65, 38 and 36 positions respectively among 157 tail layer-position pairs per prompt. No earlier position changed. First changed blocks were 2, 2, 8 and 5.
+
+### Paired inference
+
+[Three sessions](split-timing.csv) alternated CPU-first and split-first by prompt after a CPU warmup. Each side independently generated 16 identical IDs per prompt, with queue, route and score capture disabled. Intervals include prefill and generation, excluding model loading, initialization and context clearing. Both paths use the same host with extra buffer types disabled. This comparison does not establish performance against a fully tuned standalone CPU build.
+
+Throughput changes by session were −14.81%, −2.27% and −1.49%. The median paired change was −1.16%. The aggregate −6.64% retains the first split interval of 2.774 s versus 1.628 s on CPU. The cause of that outlier is unknown. The two full CPU projection intervals in the shadow diagnostic had medians of 2.06 and 2.37 ms. Even eliminating both would save very little of a roughly 1.62 s request. Profile decode and larger operations before expanding this split.
+
+### Rechecking captures
+
+Run check-multi-shadow.sh with a fresh directory and check-shadow-launch.py before supervised tests. Use the guarded launcher with Queue Monitor journal checks and a fresh capture directory per case. Use multi.py with depth 4, four prompts, X2_PAIRED=1 and either X2_SHADOW_MASK or X2_SPLIT_MASK. Capture X2_TRACE_QUEUE and X2_LOGIT_DIR for comparisons, adding X2_TRACE_ROUTES only for the separate routing check. Omit all three for timing. Early termination before the requested length fails the fixed-length analysis.
+
+From accelerators, with private case root ROOT and reference archive ARCHIVE, recheck using Python with NumPy.
+
+```sh
+python shadow_sweep.py "$ROOT" "$ARCHIVE"
+python split_validation.py "$ROOT" "$ARCHIVE" 5 7 9 10 13
+python split_validation.py "$ROOT" "$ARCHIVE" 16 7 9 10 13
+python split_routes.py "$ROOT/route-10" "$ROOT/extended-10"
+python split_timing.py "$ROOT" "$ARCHIVE"
+```
+
+The scripts use combined-MASK, real-MASK, extended-MASK, route-10 and timed-1 through timed-3 under ROOT. ARCHIVE contains cpu-logits-6-6 and qt-paired. Raw scores, journals and runtime libraries remain local.

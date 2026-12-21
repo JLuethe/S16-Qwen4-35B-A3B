@@ -32,6 +32,9 @@ struct Sample {
     int depth,l=0,ticket=0;
     bool hybrid=false,pending=false,enabled=false;
     double sent=0, copied=0, queued=0;
+    bool routes=std::getenv("X2_TRACE_ROUTES");
+    int prompt=-1;
+    int split=-1; // Enable true partitioning only for selected layers.
     int shadow=-1; // 0 keeps CPU outputs, bits 0..3 inject individual HTP tails.
     bool trace=std::getenv("X2_TRACE_QUEUE");
     bool adaptive=std::getenv("X2_ADAPT"), offload=false;
@@ -51,8 +54,27 @@ static bool fingerprint(ggml_tensor *t,bool ask,void *) {
     std::printf("op %s %s %zu %016llx\n",ggml_op_name(t->op),t->name,n,sum);
     return true;
 }
+static bool route(ggml_tensor *t,bool ask,void *opaque) {
+    auto &s=*static_cast<Sample*>(opaque);
+    int layer=-1;
+    if(!s.enabled || s.prompt<0 || std::sscanf(t->name,"ffn_moe_topk-%d",&layer)!=1) return !ask;
+    if(ask) return true;
+    int n=layer==39?1:16;
+    require(layer>=0 && layer<40 && t->type==GGML_TYPE_I32 && t->ne[0]==8 &&
+            t->ne[1]==n && ggml_nelements(t)==8*n && t->nb[0]==4 &&
+            t->buffer && ggml_backend_buffer_is_host(t->buffer));
+    for(int i=0;i<n;++i) {
+        int32_t ids[8];
+        ggml_backend_tensor_get(t,ids,i*t->nb[1],sizeof(ids));
+        std::printf("route %d %d %d %d",s.prompt,int(s.hybrid),layer,n==1?15:i);
+        for(auto id:ids) std::printf(" %d",id);
+        std::puts("");
+    }
+    return true;
+}
 static bool observe(ggml_tensor *t,bool ask,void *opaque) {
     auto &s=*static_cast<Sample*>(opaque);
+    if(s.routes && !std::strncmp(t->name,"ffn_moe_topk-",13)) return route(t,ask,opaque);
     int l=s.l;
     if(!s.enabled || l>=s.depth) return !ask;
     bool src=!s.pending && "hc_mixed-"+std::to_string(l)==t->name;
@@ -64,7 +86,7 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque) {
                 ggml_nelements(t)==32768 && ggml_is_contiguous(t));
         s.sent=now();
         int kind=l%4==3;
-        s.offload=s.hybrid && (!s.adaptive || s.observed[kind]<2 || s.margin[kind]>0);
+        s.offload=s.hybrid && (s.split<0 || (s.split & (1<<l))) && (!s.adaptive || s.observed[kind]<2 || s.margin[kind]>0);
         if(s.hybrid && !s.offload) {
             float tag=-2-s.ticket++;
             require(channel(&tag,1,true));
@@ -175,15 +197,25 @@ int main(int argc,char **argv) {
         s.shadow=std::stoi(mask);
         require(s.shadow>=0 && s.shadow<=15 && std::to_string(s.shadow)==mask);
     }
+    if(const char *mask=std::getenv("X2_SPLIT_MASK")){
+        require(timed && !control && !s.adaptive && s.depth==4 && s.shadow<0);
+        s.split=std::stoi(mask);
+        require(s.split>=0 && s.split<=15 && std::to_string(s.split)==mask);
+    }
     if(!control) {
         float ready=0; require(channel(&ready,1,false) && ready==-1);
-        if(s.shadow>=0) {
+        if(s.shadow>=0 || s.split>=0) {
             // Bound each ticket read after startup. Do not retry a stalled projection.
             const timeval limit{2,0};
             require(!setsockopt(std::stoi(std::getenv("Q4_LIVE_FD")),SOL_SOCKET,
                                 SO_RCVTIMEO,&limit,sizeof(limit)));
         }
     } else std::puts("control cpu_observer");
+    if(s.routes) {
+        require(s.split>=0 && std::getenv("X2_LOGIT_DIR"));
+        p.cb_eval=route;
+        p.cb_eval_user_data=&s;
+    }
     auto plain=timed?llama_init_from_model(model,p):nullptr;
     require(!timed || plain);
     const bool inspect=control && std::getenv("X2_FINGERPRINT");
@@ -227,6 +259,7 @@ int main(int argc,char **argv) {
                 ctx=timed && !h?plain:hybrid;
                 b=timed && !h?baseline:projected;
             }
+            s.prompt=pass<0?-1:i;
             s.l=0; s.issued=0; calls=0; s.hybrid=h && !control;
             llama_memory_clear(llama_get_memory(ctx),true);
             int pos=0,token=-1;

@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 
-def sequences(folder):
+def sequences(folder, steps=5):
     if (folder/'exit').read_text().strip() != '0':
         raise ValueError(f'failed run {folder.name}')
     rows = {}
@@ -15,7 +15,7 @@ def sequences(folder):
             _, prompt, side, _, _, *ids = line.split()
             key = int(prompt), int(side)
             tokens = list(map(int, ids))
-            if key in rows or len(tokens) != 5 or not all(0 <= i < 248320 for i in tokens):
+            if key in rows or len(tokens) != steps or not all(0 <= i < 248320 for i in tokens):
                 raise ValueError(f'invalid sequence {key}')
             rows[key] = tokens
     if set(rows) != {(i, h) for i in range(4) for h in range(2)}:

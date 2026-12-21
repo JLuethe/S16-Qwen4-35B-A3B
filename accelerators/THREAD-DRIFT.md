@@ -17,3 +17,13 @@ The four-layer split and optimized CPU agreed on only one of four short greedy c
 ## Reproduction
 
 Use a fresh private N directory, V1 pointing to the pinned source and build parent, H to the HexEngine lab and Q4_MODEL to the first XL shard. From this repository run bash accelerators/cpu-control.sh on the guarded X2. Run thread_logits.py and check-beta.py with N as their argument through the same isolated runner. The harness requires a CMake Makefiles build with compile_commands.json, existing objects and matching libraries. It writes diagnostic objects only in the new directory. The tensor-name condition is an experimental control. Keep production defaults unchanged until a matched-thread hybrid test and wider prompts pass.
+
+## First split disagreements
+
+The [paired host](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/08a4c05/accelerators/multi-host.cpp) requested six threads for **both** contexts. Two-thread CPU prefill reproduced two changed sequences in a separate experiment. It cannot explain the cause of those changes in the six-thread comparison. All three disagreements need device isolation.
+
+[Archived results](split-margins.csv) compare the first differing token only, before any change to input history. The replayed six-thread CPU IDs reproduced the paired CPU IDs in all four cases. The split chose the CPU runner-up each time it disagreed. The CPU winner led by 0.112 on prompt 0, 0.252 on prompt 2 and 1.075 on prompt 3. Prompt 1 matched for all five tokens. Relative to these CPU scores, changing the winner on prompt 3 requires at least one score to move by at least 0.538 logits (rounded). This bound follows because the two changes must bridge the gap. The original hybrid scores were never captured.
+
+For offline reproduction, run split_margins.py with the private night directory as its argument under the isolated runner. It reads qt-paired and the two CPU controls. The check-split-margins.py script accepts the same argument and substitutes the two-thread CPU observer as a known divergent scorer. The comparison passed that check and rejected a truncated vector.
+
+For supervised diagnosis after device clearance, use the rebuilt host with X2_PAIRED=1 and X2_LOGIT_DIR pointing at a fresh private case directory for the four-layer, four-prompt, five-step run. Keep the same settings and store out and exit there. Pass that directory via --live to split_margins.py alongside the original night directory. This adds a byte-level CPU replay gate and measures the split gap and maximum score shift through the first changed choice. File writes invalidate timing. The host compiled successfully. Live capture remains untested.

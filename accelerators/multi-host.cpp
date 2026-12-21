@@ -211,7 +211,7 @@ int main(int argc,char **argv) {
                 auto scores=llama_get_logits_ith(ctx,count-1);
                 require(scores && std::all_of(scores,scores+width,[](float f){return std::isfinite(f);}));
                 token=int(std::max_element(scores,scores+width)-scores);
-                if(control && pass>=0 && std::getenv("X2_LOGIT_DIR")){
+                if((control || timed) && pass>=0 && std::getenv("X2_LOGIT_DIR")){
                     std::string path=std::string(std::getenv("X2_LOGIT_DIR"))+"/"+
                         std::to_string(i)+"-"+std::to_string(h)+"-"+std::to_string(step)+".f32";
                     FILE *f=std::fopen(path.c_str(),"wbx");

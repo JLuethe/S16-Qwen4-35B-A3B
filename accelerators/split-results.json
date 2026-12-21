@@ -1,0 +1,77 @@
+{
+  "peak_c": 54.0,
+  "medians": {
+    "cpu_total_ms": 2705.7885,
+    "split_total_ms": 2560.862,
+    "cpu_prefill_ms": 1559.258,
+    "split_prefill_ms": 1512.7515,
+    "cpu_projection_us": 6105.935,
+    "split_cpu_us": 4743.96,
+    "split_join_us": 4895.215,
+    "worker_us": 2971.9,
+    "overlap_us": 2971.9,
+    "prior_shadow_cpu_us": 6236.78
+  },
+  "samples": [
+    {
+      "case": 0,
+      "matched_ids": 5,
+      "nmse": 1.02877986e-06,
+      "cpu_total_ms": 2977.471,
+      "split_total_ms": 2052.217,
+      "cpu_prefill_ms": 2132.199,
+      "split_prefill_ms": 1466.15,
+      "cpu_projection_us": 6186.2,
+      "split_cpu_us": 4806.07,
+      "split_join_us": 6878.4,
+      "worker_us": 6683.65,
+      "overlap_us": 4741.38,
+      "prior_shadow_cpu_us": 6325.79
+    },
+    {
+      "case": 1,
+      "matched_ids": 8,
+      "nmse": 1.02513233e-06,
+      "cpu_total_ms": 2496.518,
+      "split_total_ms": 2925.544,
+      "cpu_prefill_ms": 1464.416,
+      "split_prefill_ms": 1718.667,
+      "cpu_projection_us": 6080.26,
+      "split_cpu_us": 4768.83,
+      "split_join_us": 4918.47,
+      "worker_us": 2762.7,
+      "overlap_us": 2762.7,
+      "prior_shadow_cpu_us": 6248.29
+    },
+    {
+      "case": 2,
+      "matched_ids": 8,
+      "nmse": 8.86492528e-07,
+      "cpu_total_ms": 2915.059,
+      "split_total_ms": 2451.94,
+      "cpu_prefill_ms": 1654.1,
+      "split_prefill_ms": 1445.876,
+      "cpu_projection_us": 6131.61,
+      "split_cpu_us": 4631.01,
+      "split_join_us": 4793.99,
+      "worker_us": 2955.99,
+      "overlap_us": 2955.99,
+      "prior_shadow_cpu_us": 6200.89
+    },
+    {
+      "case": 3,
+      "matched_ids": 8,
+      "nmse": 9.12241928e-07,
+      "cpu_total_ms": 2473.216,
+      "split_total_ms": 2669.784,
+      "cpu_prefill_ms": 1463.941,
+      "split_prefill_ms": 1559.353,
+      "cpu_projection_us": 6045.99,
+      "split_cpu_us": 4719.09,
+      "split_join_us": 4871.96,
+      "worker_us": 2987.81,
+      "overlap_us": 2987.81,
+      "prior_shadow_cpu_us": 6225.27
+    }
+  ]
+}

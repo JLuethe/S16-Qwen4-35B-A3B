@@ -6,7 +6,11 @@ import subprocess
 import sys
 
 env=os.environ
-root=Path(env['H'])/'local/live'
+split=env.get('X2_PARTITION')=='1'
+root=Path(env['H'])/'local'/('split' if split else 'live')
+host_env=dict(env)
+if split:
+    host_env['LD_LIBRARY_PATH']=str(root)
 count=int(sys.argv[1])
 assert 1<=count<=4
 a,b=socket.socketpair()
@@ -18,9 +22,9 @@ with a,b:
     b.close()
     try:
         subprocess.run(['taskset','-c','0,1',root/'host',env['Q4_MODEL'],str(count)],
-                       env=dict(env,Q4_LIVE_FD=str(a.fileno())),pass_fds=(a.fileno(),),check=True)
+                       env=dict(host_env,Q4_LIVE_FD=str(a.fileno())),pass_fds=(a.fileno(),),check=True)
     finally:
         a.close()
         status=worker.wait(timeout=10)
     if status:
-        raise RuntimeError('HTP worker failed')
+        raise RuntimeError(f'HTP worker exited with status {status}')

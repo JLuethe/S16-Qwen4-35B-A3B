@@ -27,3 +27,5 @@ python3 accelerators/live-report.py "$H/local/live"
 ```
 
 [Per-prompt measurements](live-results.json)
+
+See the [12-row CPU and four-row HTP partition](SPLIT.md) for the follow-up that removes duplicate CPU rows.

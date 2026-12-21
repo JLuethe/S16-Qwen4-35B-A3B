@@ -24,6 +24,9 @@ static double us(Clock::time_point a, Clock::time_point b) {
 static void check(bool ok, const char *message) {
     if (!ok) throw std::runtime_error(message);
 }
+#ifdef X2_RELEASE_WORKER
+#include "split-release.h"
+#endif
 struct Shape { const char *name; int k,n; };
 static constexpr Shape shapes[]={
     {"blk.0.ssm_out.weight",4096,2048},
@@ -109,6 +112,13 @@ static void run(int argc,char **argv) {
             check(channel(output.data(),output.size(),true),"write output");
             std::fprintf(stderr,"worker_us %.3f %.3f\n",us(Clock::time_point{},start),us(Clock::time_point{},end));
         }
+#ifdef X2_RELEASE_WORKER
+        auto reg=ggml_backend_dev_backend_reg(device);
+        buffer.reset();
+        ctx.reset();
+        backend.reset();
+        release_worker_registry(reg);
+#endif
         return;
     }
     for (int j=0;j<shape.k*4;++j) {

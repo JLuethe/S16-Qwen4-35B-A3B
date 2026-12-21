@@ -44,3 +44,11 @@ X2_PAIRED=1 X2_ADAPT=1 bash accelerators/multi.sh 4 1 8
 X2_PAIRED=1 X2_ADAPT=1 X2_LONG=1 bash accelerators/multi.sh 4 1 128
 python3 accelerators/multi-report.py
 ```
+
+## Leave-one-prompt-out timing screen
+
+Run python3 accelerators/layer-policy.py to reproduce [the layer mask](layer-policy.json). The rule estimates four extra CPU rows as one third of the measured twelve-row CPU window. A layer is eligible only if that estimate exceeds the measured join on every training prompt. This is a conservative scheduling heuristic. The median join was 1,424.97 μs, including unfinished DSP work, synchronization and copying. It cannot be interpreted as isolated FastRPC latency.
+
+Three folds selected no blocks. The remaining fold selected one and lost a predicted 2.77 ms on its held-out prompt. The four-prompt mask is empty. Per-layer accuracy was unavailable in these paired records. Retain CPU execution. True zero-copy and asynchronous shared experts need separate validation. The existing two-slot implementation covers projections only.
+
+[Earlier DFlash2 evaluation](DFLASH2-RESULTS.md) favored K=8 on the reported fresh prose and repetitive edits. Keep IQ4 and Q5 trials separate. No fresh speculative benchmark is implied by this review.

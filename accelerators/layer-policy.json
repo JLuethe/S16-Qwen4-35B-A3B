@@ -1,0 +1,38 @@
+{
+  "timing_candidate": [],
+  "mask": "0x0",
+  "validation": [
+    {
+      "held_out": 0,
+      "layers": [
+        21
+      ],
+      "positive": 0,
+      "estimated_saved_us": -2769.44,
+      "missing_error": 1
+    },
+    {
+      "held_out": 1,
+      "layers": [],
+      "positive": 0,
+      "estimated_saved_us": 0,
+      "missing_error": 0
+    },
+    {
+      "held_out": 2,
+      "layers": [],
+      "positive": 0,
+      "estimated_saved_us": 0,
+      "missing_error": 0
+    },
+    {
+      "held_out": 3,
+      "layers": [],
+      "positive": 0,
+      "estimated_saved_us": 0,
+      "missing_error": 0
+    }
+  ],
+  "full_depth_exact": 3,
+  "median_join_us": 1424.97
+}

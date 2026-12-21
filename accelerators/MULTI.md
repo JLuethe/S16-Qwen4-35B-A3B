@@ -58,3 +58,9 @@ Three folds selected no blocks. The remaining fold selected one and lost a predi
 A single read-only hardware query passed, followed by [50 calls](rpc-latency.csv) in a new persistent session on core 2. Median 62.892 µs, nearest-rank p95 70.209 µs, range 58.022–112.190 µs, peak 37.2°C in the 50-call run. The query returned 10 threads, 8 HVX, one HMX and 8 MiB VTCM every time. Initialization and shutdown are excluded. This measures synchronous FastRPC plus the DSP hardware query itself. Projection dispatch uses another protocol, so subtracting this number from the join would be misleading.
 
 Use the multi-worker environment with the matching b12973 source, headers, FastRPC library and O pointing at the OpenCL lab. Run bash accelerators/rpc-latency.sh with build, then 1, then 50 after reviewing the smoke check. The script requires the exact host module digest. It uses private session layout and teardown routines in one isolated process. Do not transfer these assumptions to another build.
+
+## Why the two-slot queue still copies data
+
+Run python3 accelerators/copy-budget.py against V1. The [source audit](copy-budget.json) found async and event support, a null host-pointer import callback and no advertised fast async host input. The optional backend-owned host buffer is a different allocation. The existing memfd mapping cannot be handed directly to this backend using the public pointer-import API.
+
+At four offloaded rows on all 40 projection blocks, input is 1.25 MiB and output 6.875 MiB per pass. CPU and worker each stage both directions, totaling 16.25 MiB of logical copies per pass. These figures exclude validation reads and any internal transfers. They are not a DRAM counter. A zero-copy design would require shared backend-owned allocations and explicit lifetime and fence handling across processes. Keep the existing copy checks.

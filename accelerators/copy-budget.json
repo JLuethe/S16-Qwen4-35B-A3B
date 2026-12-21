@@ -1,0 +1,16 @@
+{
+  "source": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+  "caps": {
+    "async": true,
+    "host_buffer": false,
+    "buffer_from_host_ptr": false,
+    "events": true,
+    "mmap_support": false,
+    "fast_async_host_input": false
+  },
+  "layers": 40,
+  "rows": 4,
+  "input_bytes": 1310720,
+  "output_bytes": 7208960,
+  "staged_copy_payload": 17039360
+}

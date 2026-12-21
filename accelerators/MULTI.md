@@ -52,3 +52,9 @@ Run python3 accelerators/layer-policy.py to reproduce [the layer mask](layer-pol
 Three folds selected no blocks. The remaining fold selected one and lost a predicted 2.77 ms on its held-out prompt. The four-prompt mask is empty. Per-layer accuracy was unavailable in these paired records. Retain CPU execution. True zero-copy and asynchronous shared experts need separate validation. The existing two-slot implementation covers projections only.
 
 [Earlier DFlash2 evaluation](DFLASH2-RESULTS.md) favored K=8 on the reported fresh prose and repetitive edits. Keep IQ4 and Q5 trials separate. No fresh speculative benchmark is implied by this review.
+
+## Independent RPC timing
+
+A single read-only hardware query passed, followed by [50 calls](rpc-latency.csv) in a new persistent session on core 2. Median 62.892 µs, nearest-rank p95 70.209 µs, range 58.022–112.190 µs, peak 37.2°C in the 50-call run. The query returned 10 threads, 8 HVX, one HMX and 8 MiB VTCM every time. Initialization and shutdown are excluded. This measures synchronous FastRPC plus the DSP hardware query itself. Projection dispatch uses another protocol, so subtracting this number from the join would be misleading.
+
+Use the multi-worker environment with the matching b12973 source, headers, FastRPC library and O pointing at the OpenCL lab. Run bash accelerators/rpc-latency.sh with build, then 1, then 50 after reviewing the smoke check. The script requires the exact host module digest. It uses private session layout and teardown routines in one isolated process. Do not transfer these assumptions to another build.

@@ -35,3 +35,5 @@ python3 accelerators/split-report.py "$H/local/split" "$H/local/live"
 ```
 
 Omit the last argument to skip comparison with the archived shadow run. Keep the original logs for failed runs. Next, compare more partition widths with a warmed worker and randomized paired repetitions.
+
+See the [multi-layer shared memory experiment](MULTI.md).

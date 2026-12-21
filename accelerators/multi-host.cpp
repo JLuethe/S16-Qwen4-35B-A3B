@@ -1,0 +1,199 @@
+// Single-context CPU graph with an HTP projection tail per transformer block.
+#include "llama.h"
+#include "ggml-backend.h"
+#include "live-channel.h"
+#include "multi-link.h"
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <vector>
+static void require(bool ok) { if(!ok) std::abort(); }
+static double now() {
+    return std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+static std::atomic<int> active{-1},calls{0};
+extern "C" int x2_prefix_rows(const ggml_tensor *t,int ith) {
+    int l=active.load();
+    if(l<0 || !t->src[0] || weight(l)!=t->src[0]->name) return 0;
+    auto x=t->src[1];
+    require(x && t->src[0]->type==GGML_TYPE_Q8_0 && x->type==GGML_TYPE_F32 &&
+        t->type==GGML_TYPE_F32 && x->ne[0]==2048 && t->ne[0]==columns(l) &&
+        x->ne[1]==16 && t->ne[1]==16 && ggml_nelements(x)==16*2048 &&
+        ggml_nelements(t)==16*columns(l) && ggml_is_contiguous(x) && ggml_is_contiguous(t));
+    if(!ith) ++calls;
+    return 12;
+}
+struct Sample {
+    Slot *slots;
+    int depth,l=0,ticket=0;
+    bool hybrid=false,pending=false,enabled=false;
+    double sent=0;
+    bool adaptive=std::getenv("X2_ADAPT"), offload=false;
+    int issued=0,observed[2]={0,0};
+    double margin[2]={0,0};
+    std::vector<std::vector<float>> ref;
+};
+static bool observe(ggml_tensor *t,bool ask,void *opaque) {
+    auto &s=*static_cast<Sample*>(opaque);
+    int l=s.l;
+    if(!s.enabled || l>=s.depth) return !ask;
+    bool src=!s.pending && "hc_mixed-"+std::to_string(l)==t->name;
+    bool dst=t->op==GGML_OP_MUL_MAT && t->src[0] && weight(l)==t->src[0]->name;
+    if(ask) return src || dst;
+    auto &slot=s.slots[s.ticket%2];
+    if(src) {
+        require(t->type==GGML_TYPE_F32 && t->ne[0]==2048 && t->ne[1]==16 &&
+                ggml_nelements(t)==32768 && ggml_is_contiguous(t));
+        s.sent=now();
+        int kind=l%4==3;
+        s.offload=s.hybrid && (!s.adaptive || s.observed[kind]<2 || s.margin[kind]>0);
+        if(s.hybrid && !s.offload) {
+            float tag=-2-s.ticket++;
+            require(channel(&tag,1,true));
+        }
+        if(s.offload) {
+            ++s.issued;
+            ggml_backend_tensor_get(t,slot.input,12*2048*4,sizeof(slot.input));
+            float tag=s.ticket;
+            require(channel(&tag,1,true));
+            active=l;
+        }
+        s.pending=true;
+    } else {
+        double cpu=now();
+        require(dst && s.pending && t->type==GGML_TYPE_F32 && ggml_is_contiguous(t) &&
+                ggml_nelements(t)==16*columns(l) && ggml_backend_buffer_is_host(t->buffer));
+        active=-1;
+        auto n=4*columns(l);
+        auto p=static_cast<float*>(t->data)+3*n;
+        if(s.offload) {
+            require(calls==s.issued && std::all_of(p,p+n,[](float x){return std::isnan(x);}));
+            require(ggml_is_contiguous(t->src[1]) && ggml_backend_buffer_is_host(t->src[1]->buffer));
+            require(!std::memcmp(slot.input,static_cast<float*>(t->src[1]->data)+12*2048,sizeof(slot.input)));
+            float tag=-1;
+            require(channel(&tag,1,false) && tag==s.ticket);
+            ++s.ticket;
+            std::memcpy(p,slot.output,n*sizeof(float));
+            double joined=now(),err=0,power=0;
+            int kind=l%4==3;
+            // Model the extra quarter as a third of the measured CPU prefix time.
+            s.margin[kind]+=(cpu-s.sent)/3-(joined-cpu);
+            ++s.observed[kind];
+            for(int k=0;k<n;k++){
+                double ref=s.ref[l].empty()?0:s.ref[l][k],d=p[k]-ref;
+                err+=d*d;power+=ref*ref;
+            }
+            require(std::isfinite(err) && (power>0 || s.ref[l].empty()));
+            std::printf("projection %d %.2f %.2f %.2f %.9g\n",l,cpu-s.sent,joined-cpu,slot.elapsed,power?err/power:-1);
+        } else if(s.hybrid) {
+            require(calls==s.issued);
+            std::printf("projection %d %.2f 0 0 -1\n",l,cpu-s.sent);
+        } else s.ref[l].assign(p,p+n);
+        s.pending=false;
+        ++s.l;
+    }
+    return true;
+}
+int main(int argc,char **argv) {
+    require(argc==3);
+    const int cases=std::stoi(argv[2]);
+    require(cases>=1 && cases<=4);
+    llama_backend_init();
+    auto m=llama_model_default_params();
+    m.n_gpu_layers=0;
+    m.load_mode=LLAMA_LOAD_MODE_MMAP;
+#ifdef X2_PARTITION
+    m.lazy_mode=LLAMA_LAZY_MODE_ON;
+#else
+    m.lazy_mode=LLAMA_LAZY_MODE_OFF;
+#endif
+    m.use_extra_bufts=false;
+    auto model=llama_model_load_from_file(argv[1],m);
+    require(model);
+    auto p=llama_context_default_params();
+    const bool timed=std::getenv("X2_PAIRED");
+    require(!std::getenv("X2_ADAPT") || timed);
+    const bool longform=std::getenv("X2_LONG");
+    p.n_threads=p.n_threads_batch=timed?6:2;
+    p.n_ctx=p.n_batch=p.n_ubatch=256;
+    p.op_offload=p.offload_kqv=false;
+    Sample s{transfer_slots(),std::stoi(std::getenv("DEPTH"))};
+    require(s.depth>=1 && s.depth<=40); s.ref.resize(s.depth);
+    float ready=0; require(channel(&ready,1,false) && ready==-1);
+    auto plain=timed?llama_init_from_model(model,p):nullptr;
+    require(!timed || plain);
+    p.cb_eval=observe;
+    p.cb_eval_user_data=&s;
+    auto hybrid=llama_init_from_model(model,p); auto ctx=hybrid;
+    require(ctx);
+    auto b=llama_batch_ext_init(ctx);
+    require(b);
+    auto baseline=timed?llama_batch_ext_init(plain):nullptr;
+    auto projected=b;
+    require(!timed || baseline);
+    auto vocab=llama_model_get_vocab(model);
+    int width=llama_vocab_n_tokens(vocab);
+    const char *noun[]={"number","answer","result","value"};
+    const char *expr[]={"27 times 14","89 plus 45","62 minus 11","36 times 19"};
+    for(int i=0;i<cases;i++) {
+        std::string text=std::string("What is ")+expr[i]+"? Reply with the "+std::string(noun[i])+" only.";
+        if(longform) text="Count from one to two hundred in sequence: 1, 2, 3, 4, 5, 6, 7, 8,";
+        llama_token ids[64];
+        int n=llama_tokenize(vocab,text.data(),text.size(),ids,64,true,false);
+        if(longform) {
+            require(n>=16 && n<64);
+            // Reproducible 16-token history with a counting continuation.
+            std::printf("history");
+            for(int k=0;k<16;k++) std::printf(" %d",ids[k]);
+            std::puts("");
+            n=16;
+        }
+        require(n==16);
+        std::vector<int> sequences[2];
+        double totals[2],prefills[2];
+        for(int pass=(timed && !i)?-1:0;pass<2;pass++) {
+            const int h=pass<0?0:(pass^(timed?(i&1):0));
+            ctx=timed && !h?plain:hybrid;
+            b=timed && !h?baseline:projected;
+            s.l=0; s.issued=0; calls=0; s.hybrid=h;
+            llama_memory_clear(llama_get_memory(ctx),true);
+            int pos=0,token=-1;
+            double start=now(),prefill=0;
+            std::vector<int> seq;
+            for(int step=0;step<std::stoi(std::getenv("STEPS"));step++) {
+                s.enabled=step==0;
+                llama_batch_ext_clear(b);
+                int count=step?1:n;
+                for(int j=0;j<count;j++,pos++) {
+                    int r=llama_batch_ext_add_token(b,0,step?token:ids[j]);
+                    require(r>=0 && llama_batch_ext_set_pos(b,r,&pos) && llama_batch_ext_set_output_logits(b,r,j==count-1));
+                }
+                require(!llama_process(ctx,LLAMA_PROCESS_TYPE_DECODE,b));
+                if(ctx==hybrid) require(s.l==s.depth && !s.pending);
+                auto scores=llama_get_logits_ith(ctx,count-1);
+                require(scores && std::all_of(scores,scores+width,[](float f){return std::isfinite(f);}));
+                token=int(std::max_element(scores,scores+width)-scores);
+                if(!step) prefill=now()-start;
+                seq.push_back(token);
+                if(pass<0) break;
+                if(llama_vocab_is_eog(vocab,token)) break;
+            }
+            double elapsed=now()-start;
+            sequences[h]=seq; totals[h]=elapsed; prefills[h]=prefill;
+        }
+        for(int h=0;h<2;h++) {
+            std::printf("sequence %d %d %.2f %.2f",i,h,prefills[h],totals[h]);
+            for(int id:sequences[h]) std::printf(" %d",id);
+            std::puts("");
+        }
+        std::fflush(stdout);
+    }
+    if(timed){ llama_batch_ext_free(baseline); llama_free(plain); }
+    llama_batch_ext_free(projected);
+    llama_free(hybrid);
+    llama_model_free(model);
+    llama_backend_free();
+}

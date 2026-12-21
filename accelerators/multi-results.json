@@ -1,0 +1,1895 @@
+{
+  "1-1-8": {
+    "peak_c": 57.1,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 7807.70686,
+          "wall_ms": 8941.87949,
+          "length": 5
+        },
+        "hybrid": {
+          "pp_ms": 1512.36097,
+          "wall_ms": 2158.64606,
+          "length": 5
+        },
+        "exact": true,
+        "prefix": 5,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 4830.55,
+            "join_us": 10150.43,
+            "worker_us": 11095.5,
+            "tail_nmse": 1.02877986e-06
+          }
+        ]
+      }
+    ]
+  },
+  "4-1-8": {
+    "peak_c": 54.8,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 2225.82497,
+          "wall_ms": 3028.34419,
+          "length": 5
+        },
+        "hybrid": {
+          "pp_ms": 1483.85357,
+          "wall_ms": 2105.70649,
+          "length": 5
+        },
+        "exact": true,
+        "prefix": 5,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 4885.03,
+            "join_us": 3017.39,
+            "worker_us": 7705.07,
+            "tail_nmse": 1.02877986e-06
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 4803.78,
+            "join_us": 1535.55,
+            "worker_us": 6173.38,
+            "tail_nmse": 2.05402114e-05
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 4723.52,
+            "join_us": 1902.11,
+            "worker_us": 6506.93,
+            "tail_nmse": 5.7144745e-05
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 4645.18,
+            "join_us": 22.45,
+            "worker_us": 4549.45,
+            "tail_nmse": 0.000343011713
+          }
+        ]
+      }
+    ]
+  },
+  "8-1-8": {
+    "peak_c": 56.7,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 1919.79615,
+          "wall_ms": 2514.19814,
+          "length": 5
+        },
+        "hybrid": {
+          "pp_ms": 1481.61197,
+          "wall_ms": 2090.48999,
+          "length": 5
+        },
+        "exact": true,
+        "prefix": 5,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 6459.48,
+            "join_us": 24079.2,
+            "worker_us": 30345.39,
+            "tail_nmse": 1.02877986e-06
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 4831.59,
+            "join_us": 2078.47,
+            "worker_us": 6779.95,
+            "tail_nmse": 2.05402114e-05
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 4729.45,
+            "join_us": 2162.01,
+            "worker_us": 6771.47,
+            "tail_nmse": 5.7144745e-05
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 4640.13,
+            "join_us": 191.98,
+            "worker_us": 4762.06,
+            "tail_nmse": 0.000343011713
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 4718.83,
+            "join_us": 1763.99,
+            "worker_us": 6361.98,
+            "tail_nmse": 0.000865415956
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 4772.11,
+            "join_us": 2188.06,
+            "worker_us": 6835.01,
+            "tail_nmse": 0.000863726314
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 4747.21,
+            "join_us": 2235.66,
+            "worker_us": 6909.02,
+            "tail_nmse": 0.000589592972
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 4614.09,
+            "join_us": 144.69,
+            "worker_us": 4645.55,
+            "tail_nmse": 0.000259621832
+          }
+        ]
+      }
+    ]
+  },
+  "16-1-8": {
+    "peak_c": 55.6,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 4340.6697300000005,
+          "wall_ms": 5476.15842,
+          "length": 5
+        },
+        "hybrid": {
+          "pp_ms": 1648.8601899999999,
+          "wall_ms": 2269.34272,
+          "length": 5
+        },
+        "exact": true,
+        "prefix": 5,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 8481.75,
+            "join_us": 21610.77,
+            "worker_us": 29916.22,
+            "tail_nmse": 1.02877986e-06
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 4870.65,
+            "join_us": 1908.62,
+            "worker_us": 6654.95,
+            "tail_nmse": 2.05402114e-05
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 4826.33,
+            "join_us": 1852.22,
+            "worker_us": 6555.32,
+            "tail_nmse": 5.7144745e-05
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 4613.2,
+            "join_us": 759.65,
+            "worker_us": 5255.09,
+            "tail_nmse": 0.000343011713
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 4785.76,
+            "join_us": 2369.83,
+            "worker_us": 7034.54,
+            "tail_nmse": 0.000865415956
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 4762.47,
+            "join_us": 1632.53,
+            "worker_us": 6321.98,
+            "tail_nmse": 0.000863726314
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 4801.12,
+            "join_us": 2052.48,
+            "worker_us": 6730.94,
+            "tail_nmse": 0.000589592972
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 4610.34,
+            "join_us": 68.18,
+            "worker_us": 4575.18,
+            "tail_nmse": 0.000259621832
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 4735.55,
+            "join_us": 1569.24,
+            "worker_us": 6188.59,
+            "tail_nmse": 0.000656689257
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 4792.42,
+            "join_us": 1582.21,
+            "worker_us": 6259.22,
+            "tail_nmse": 0.000457327642
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 4755.44,
+            "join_us": 2386.13,
+            "worker_us": 7019.7,
+            "tail_nmse": 0.00029556875
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 4639.24,
+            "join_us": 1002.05,
+            "worker_us": 5523.37,
+            "tail_nmse": 0.000151353172
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 4747.94,
+            "join_us": 1678.05,
+            "worker_us": 6302.08,
+            "tail_nmse": 0.00024012192
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 4755.91,
+            "join_us": 2372.59,
+            "worker_us": 7045.9,
+            "tail_nmse": 0.000294885943
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 4747.68,
+            "join_us": 2546.71,
+            "worker_us": 7206.78,
+            "tail_nmse": 0.000252643412
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 4637.73,
+            "join_us": 1026.06,
+            "worker_us": 5548.22,
+            "tail_nmse": 0.000119765016
+          }
+        ]
+      }
+    ]
+  },
+  "40-1-8": {
+    "peak_c": 56.7,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 4959.48822,
+          "wall_ms": 5800.986349999999,
+          "length": 5
+        },
+        "hybrid": {
+          "pp_ms": 1603.2021399999999,
+          "wall_ms": 2496.14513,
+          "length": 5
+        },
+        "exact": true,
+        "prefix": 5,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 6981.36,
+            "join_us": 5919.11,
+            "worker_us": 12715.1,
+            "tail_nmse": 1.02877986e-06
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 4799.04,
+            "join_us": 2603.32,
+            "worker_us": 7245.22,
+            "tail_nmse": 2.05402114e-05
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 4769.09,
+            "join_us": 2043.05,
+            "worker_us": 6688.49,
+            "tail_nmse": 5.7144745e-05
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 4614.61,
+            "join_us": 240.73,
+            "worker_us": 4731.38,
+            "tail_nmse": 0.000343011713
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 4764.3,
+            "join_us": 2357.7,
+            "worker_us": 6997.46,
+            "tail_nmse": 0.000865415956
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 4754.09,
+            "join_us": 2041.23,
+            "worker_us": 6677.04,
+            "tail_nmse": 0.000863726314
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 4835.86,
+            "join_us": 1785.71,
+            "worker_us": 6485.11,
+            "tail_nmse": 0.000589592972
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 4847.58,
+            "join_us": 611.1,
+            "worker_us": 5389.72,
+            "tail_nmse": 0.000259621832
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 4810.08,
+            "join_us": 2285.19,
+            "worker_us": 6974.8,
+            "tail_nmse": 0.000656689257
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 4807.37,
+            "join_us": 1899.72,
+            "worker_us": 6633.02,
+            "tail_nmse": 0.000457327642
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 4888.41,
+            "join_us": 1805.97,
+            "worker_us": 6580.47,
+            "tail_nmse": 0.00029556875
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 4681.27,
+            "join_us": 19.32,
+            "worker_us": 4480.75,
+            "tail_nmse": 0.000151353172
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 4779.25,
+            "join_us": 1413.83,
+            "worker_us": 6075.52,
+            "tail_nmse": 0.00024012192
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 4831.43,
+            "join_us": 1840.92,
+            "worker_us": 6559.12,
+            "tail_nmse": 0.000294885943
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 4810.24,
+            "join_us": 1805.13,
+            "worker_us": 6541.62,
+            "tail_nmse": 0.000252643412
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 4845.08,
+            "join_us": 655.22,
+            "worker_us": 5430.97,
+            "tail_nmse": 0.000119765016
+          },
+          {
+            "layer": 16,
+            "cpu_window_us": 4780.29,
+            "join_us": 1396.17,
+            "worker_us": 6058.02,
+            "tail_nmse": 0.000325708396
+          },
+          {
+            "layer": 17,
+            "cpu_window_us": 4755.7,
+            "join_us": 1675.13,
+            "worker_us": 6359.53,
+            "tail_nmse": 0.000841553874
+          },
+          {
+            "layer": 18,
+            "cpu_window_us": 4840.97,
+            "join_us": 1636.59,
+            "worker_us": 6405.68,
+            "tail_nmse": 0.00102258966
+          },
+          {
+            "layer": 19,
+            "cpu_window_us": 4708.25,
+            "join_us": 414.38,
+            "worker_us": 5010.13,
+            "tail_nmse": 0.000856474948
+          },
+          {
+            "layer": 20,
+            "cpu_window_us": 4860.39,
+            "join_us": 2228.94,
+            "worker_us": 6977.77,
+            "tail_nmse": 0.00119276938
+          },
+          {
+            "layer": 21,
+            "cpu_window_us": 4752.79,
+            "join_us": 1757.32,
+            "worker_us": 6396.88,
+            "tail_nmse": 0.00130498266
+          },
+          {
+            "layer": 22,
+            "cpu_window_us": 4756.12,
+            "join_us": 1613.98,
+            "worker_us": 6254.53,
+            "tail_nmse": 0.00172304728
+          },
+          {
+            "layer": 23,
+            "cpu_window_us": 4653.36,
+            "join_us": 481.88,
+            "worker_us": 5024.25,
+            "tail_nmse": 0.000884459671
+          },
+          {
+            "layer": 24,
+            "cpu_window_us": 4799.19,
+            "join_us": 2084.1,
+            "worker_us": 6763.29,
+            "tail_nmse": 0.0022372343
+          },
+          {
+            "layer": 25,
+            "cpu_window_us": 4783.62,
+            "join_us": 1582.21,
+            "worker_us": 6253.28,
+            "tail_nmse": 0.00202849844
+          },
+          {
+            "layer": 26,
+            "cpu_window_us": 4818.36,
+            "join_us": 1489.71,
+            "worker_us": 6192.86,
+            "tail_nmse": 0.00338619525
+          },
+          {
+            "layer": 27,
+            "cpu_window_us": 4656.59,
+            "join_us": 305.42,
+            "worker_us": 4848.57,
+            "tail_nmse": 0.000573922187
+          },
+          {
+            "layer": 28,
+            "cpu_window_us": 4827.63,
+            "join_us": 2269.83,
+            "worker_us": 7013.19,
+            "tail_nmse": 0.00313118069
+          },
+          {
+            "layer": 29,
+            "cpu_window_us": 4805.44,
+            "join_us": 2018.26,
+            "worker_us": 6699.12,
+            "tail_nmse": 0.00353920103
+          },
+          {
+            "layer": 30,
+            "cpu_window_us": 4817.94,
+            "join_us": 1478.67,
+            "worker_us": 6218.07,
+            "tail_nmse": 0.00126430024
+          },
+          {
+            "layer": 31,
+            "cpu_window_us": 4731.12,
+            "join_us": 69.06,
+            "worker_us": 4685.91,
+            "tail_nmse": 0.00489073072
+          },
+          {
+            "layer": 32,
+            "cpu_window_us": 4809.25,
+            "join_us": 2012.79,
+            "worker_us": 6704.22,
+            "tail_nmse": 0.0032912004
+          },
+          {
+            "layer": 33,
+            "cpu_window_us": 4760.7,
+            "join_us": 1787.48,
+            "worker_us": 6419.74,
+            "tail_nmse": 0.00298069896
+          },
+          {
+            "layer": 34,
+            "cpu_window_us": 4752.84,
+            "join_us": 2484.1,
+            "worker_us": 7148.71,
+            "tail_nmse": 0.00610519882
+          },
+          {
+            "layer": 35,
+            "cpu_window_us": 4706.28,
+            "join_us": 570.69,
+            "worker_us": 5195.87,
+            "tail_nmse": 0.00324144376
+          },
+          {
+            "layer": 36,
+            "cpu_window_us": 4760.96,
+            "join_us": 2240.35,
+            "worker_us": 6880.06,
+            "tail_nmse": 0.00602371152
+          },
+          {
+            "layer": 37,
+            "cpu_window_us": 4808.36,
+            "join_us": 2140.24,
+            "worker_us": 6742.04,
+            "tail_nmse": 0.00220509454
+          },
+          {
+            "layer": 38,
+            "cpu_window_us": 4791.12,
+            "join_us": 1437.05,
+            "worker_us": 6152.29,
+            "tail_nmse": 0.00356853678
+          },
+          {
+            "layer": 39,
+            "cpu_window_us": 4664.5,
+            "join_us": 524.7,
+            "worker_us": 5071.12,
+            "tail_nmse": 0.00125527407
+          }
+        ]
+      }
+    ]
+  },
+  "paired-40-4-8": {
+    "peak_c": 57.1,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 545.82578,
+          "wall_ms": 3090.81128,
+          "length": 8
+        },
+        "hybrid": {
+          "pp_ms": 771.16635,
+          "wall_ms": 1409.89079,
+          "length": 5
+        },
+        "exact": false,
+        "prefix": 1,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 2429.15,
+            "join_us": 5082.11,
+            "worker_us": 7189.6,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 1667.48,
+            "join_us": 4828.36,
+            "worker_us": 6250.31,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 1228.04,
+            "join_us": 4024.44,
+            "worker_us": 5161.07,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 2115.4,
+            "join_us": 1553.15,
+            "worker_us": 3560.63,
+            "tail_nmse": null
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 1595.65,
+            "join_us": 6106.51,
+            "worker_us": 7618.25,
+            "tail_nmse": null
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 1605.08,
+            "join_us": 3437.82,
+            "worker_us": 4935.08,
+            "tail_nmse": null
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 1616.43,
+            "join_us": 3401.77,
+            "worker_us": 4913.1,
+            "tail_nmse": null
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 1853.36,
+            "join_us": 1774.46,
+            "worker_us": 3527.25,
+            "tail_nmse": null
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 1625.03,
+            "join_us": 4393.72,
+            "worker_us": 5924.37,
+            "tail_nmse": null
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 1297.99,
+            "join_us": 3558.81,
+            "worker_us": 4765.96,
+            "tail_nmse": null
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 1609.82,
+            "join_us": 3314.32,
+            "worker_us": 4821.02,
+            "tail_nmse": null
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 2061.6,
+            "join_us": 1599.71,
+            "worker_us": 3579.69,
+            "tail_nmse": null
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 1606.33,
+            "join_us": 3327.92,
+            "worker_us": 4884.98,
+            "tail_nmse": null
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 1615.76,
+            "join_us": 3308.13,
+            "worker_us": 4795.86,
+            "tail_nmse": null
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 1600.55,
+            "join_us": 3269.17,
+            "worker_us": 4763.72,
+            "tail_nmse": null
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 2106.96,
+            "join_us": 1400.02,
+            "worker_us": 3395.99,
+            "tail_nmse": null
+          },
+          {
+            "layer": 16,
+            "cpu_window_us": 1023.35,
+            "join_us": 5276.08,
+            "worker_us": 6208.17,
+            "tail_nmse": null
+          },
+          {
+            "layer": 17,
+            "cpu_window_us": 1615.86,
+            "join_us": 4792.94,
+            "worker_us": 6309.06,
+            "tail_nmse": null
+          },
+          {
+            "layer": 18,
+            "cpu_window_us": 1414.14,
+            "join_us": 3512.09,
+            "worker_us": 4823.62,
+            "tail_nmse": null
+          },
+          {
+            "layer": 19,
+            "cpu_window_us": 2113.11,
+            "join_us": 1411.22,
+            "worker_us": 3428.23,
+            "tail_nmse": null
+          },
+          {
+            "layer": 20,
+            "cpu_window_us": 1191.53,
+            "join_us": 5053.68,
+            "worker_us": 6145.67,
+            "tail_nmse": null
+          },
+          {
+            "layer": 21,
+            "cpu_window_us": 1613.88,
+            "join_us": 3307.4,
+            "worker_us": 4805.76,
+            "tail_nmse": null
+          },
+          {
+            "layer": 22,
+            "cpu_window_us": 1452.94,
+            "join_us": 4492.0,
+            "worker_us": 5839.78,
+            "tail_nmse": null
+          },
+          {
+            "layer": 23,
+            "cpu_window_us": 2119.05,
+            "join_us": 1439.4,
+            "worker_us": 3458.44,
+            "tail_nmse": null
+          },
+          {
+            "layer": 24,
+            "cpu_window_us": 1606.59,
+            "join_us": 4718.15,
+            "worker_us": 6227.08,
+            "tail_nmse": null
+          },
+          {
+            "layer": 25,
+            "cpu_window_us": 1515.49,
+            "join_us": 4313.92,
+            "worker_us": 5733.69,
+            "tail_nmse": null
+          },
+          {
+            "layer": 26,
+            "cpu_window_us": 1608.83,
+            "join_us": 3318.02,
+            "worker_us": 4817.63,
+            "tail_nmse": null
+          },
+          {
+            "layer": 27,
+            "cpu_window_us": 2125.35,
+            "join_us": 2232.07,
+            "worker_us": 4289.13,
+            "tail_nmse": null
+          },
+          {
+            "layer": 28,
+            "cpu_window_us": 1621.8,
+            "join_us": 4177.0,
+            "worker_us": 5689.57,
+            "tail_nmse": null
+          },
+          {
+            "layer": 29,
+            "cpu_window_us": 1052.62,
+            "join_us": 3915.17,
+            "worker_us": 4869.25,
+            "tail_nmse": null
+          },
+          {
+            "layer": 30,
+            "cpu_window_us": 1619.4,
+            "join_us": 4172.67,
+            "worker_us": 5664.57,
+            "tail_nmse": null
+          },
+          {
+            "layer": 31,
+            "cpu_window_us": 2121.96,
+            "join_us": 1417.89,
+            "worker_us": 3433.44,
+            "tail_nmse": null
+          },
+          {
+            "layer": 32,
+            "cpu_window_us": 1610.24,
+            "join_us": 5093.26,
+            "worker_us": 6596.1,
+            "tail_nmse": null
+          },
+          {
+            "layer": 33,
+            "cpu_window_us": 1528.93,
+            "join_us": 3368.55,
+            "worker_us": 4793.15,
+            "tail_nmse": null
+          },
+          {
+            "layer": 34,
+            "cpu_window_us": 1618.67,
+            "join_us": 4809.98,
+            "worker_us": 6330.78,
+            "tail_nmse": null
+          },
+          {
+            "layer": 35,
+            "cpu_window_us": 1469.97,
+            "join_us": 2016.23,
+            "worker_us": 3407.4,
+            "tail_nmse": null
+          },
+          {
+            "layer": 36,
+            "cpu_window_us": 1615.08,
+            "join_us": 4613.15,
+            "worker_us": 6130.0,
+            "tail_nmse": null
+          },
+          {
+            "layer": 37,
+            "cpu_window_us": 1605.76,
+            "join_us": 4242.36,
+            "worker_us": 5798.53,
+            "tail_nmse": null
+          },
+          {
+            "layer": 38,
+            "cpu_window_us": 1527.99,
+            "join_us": 3685.48,
+            "worker_us": 5178.63,
+            "tail_nmse": null
+          },
+          {
+            "layer": 39,
+            "cpu_window_us": 2115.71,
+            "join_us": 1365.96,
+            "worker_us": 3388.08,
+            "tail_nmse": null
+          }
+        ]
+      },
+      {
+        "cpu": {
+          "pp_ms": 595.54128,
+          "wall_ms": 1136.37875,
+          "length": 8
+        },
+        "hybrid": {
+          "pp_ms": 1200.86986,
+          "wall_ms": 2198.40716,
+          "length": 8
+        },
+        "exact": true,
+        "prefix": 8,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 1664.14,
+            "join_us": 1923.26,
+            "worker_us": 3399.07,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 1590.91,
+            "join_us": 2093.89,
+            "worker_us": 3509.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 1553.46,
+            "join_us": 1177.83,
+            "worker_us": 2669.84,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 2058.47,
+            "join_us": 1285.33,
+            "worker_us": 3222.87,
+            "tail_nmse": null
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 1585.76,
+            "join_us": 1972.59,
+            "worker_us": 3498.18,
+            "tail_nmse": null
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 1585.13,
+            "join_us": 1973.99,
+            "worker_us": 3502.61,
+            "tail_nmse": null
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 1919.56,
+            "join_us": 1100.59,
+            "worker_us": 2839.47,
+            "tail_nmse": null
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 2691.71,
+            "join_us": 978.61,
+            "worker_us": 3485.37,
+            "tail_nmse": null
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 1892.06,
+            "join_us": 1509.3,
+            "worker_us": 3294.27,
+            "tail_nmse": null
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 797.15,
+            "join_us": 2690.2,
+            "worker_us": 3370.26,
+            "tail_nmse": null
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 2488.79,
+            "join_us": 42.08,
+            "worker_us": 1841.7,
+            "tail_nmse": null
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 2481.65,
+            "join_us": 738.4,
+            "worker_us": 3103.96,
+            "tail_nmse": null
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 2266.39,
+            "join_us": 954.81,
+            "worker_us": 3095.31,
+            "tail_nmse": null
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 1808.52,
+            "join_us": 975.74,
+            "worker_us": 2717.96,
+            "tail_nmse": null
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 1592.32,
+            "join_us": 1526.12,
+            "worker_us": 3064.58,
+            "tail_nmse": null
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 1537.01,
+            "join_us": 18.44,
+            "worker_us": 796.58,
+            "tail_nmse": null
+          },
+          {
+            "layer": 16,
+            "cpu_window_us": 1597.01,
+            "join_us": 2029.3,
+            "worker_us": 3510.16,
+            "tail_nmse": null
+          },
+          {
+            "layer": 17,
+            "cpu_window_us": 1543.26,
+            "join_us": 35.83,
+            "worker_us": 847.41,
+            "tail_nmse": null
+          },
+          {
+            "layer": 18,
+            "cpu_window_us": 1586.12,
+            "join_us": 2043.78,
+            "worker_us": 3570.06,
+            "tail_nmse": null
+          },
+          {
+            "layer": 19,
+            "cpu_window_us": 2346.91,
+            "join_us": 1133.82,
+            "worker_us": 3347.35,
+            "tail_nmse": null
+          },
+          {
+            "layer": 20,
+            "cpu_window_us": 1592.89,
+            "join_us": 2012.58,
+            "worker_us": 3546.26,
+            "tail_nmse": null
+          },
+          {
+            "layer": 21,
+            "cpu_window_us": 1585.65,
+            "join_us": 31.98,
+            "worker_us": 438.39,
+            "tail_nmse": null
+          },
+          {
+            "layer": 22,
+            "cpu_window_us": 1585.39,
+            "join_us": 1800.91,
+            "worker_us": 3205.05,
+            "tail_nmse": null
+          },
+          {
+            "layer": 23,
+            "cpu_window_us": 1682.74,
+            "join_us": 1087.15,
+            "worker_us": 2717.75,
+            "tail_nmse": null
+          },
+          {
+            "layer": 24,
+            "cpu_window_us": 1583.67,
+            "join_us": 1639.82,
+            "worker_us": 3111.41,
+            "tail_nmse": null
+          },
+          {
+            "layer": 25,
+            "cpu_window_us": 1584.77,
+            "join_us": 1748.36,
+            "worker_us": 3213.33,
+            "tail_nmse": null
+          },
+          {
+            "layer": 26,
+            "cpu_window_us": 1588.88,
+            "join_us": 1548.1,
+            "worker_us": 3081.56,
+            "tail_nmse": null
+          },
+          {
+            "layer": 27,
+            "cpu_window_us": 2313.89,
+            "join_us": 1043.51,
+            "worker_us": 3248.39,
+            "tail_nmse": null
+          },
+          {
+            "layer": 28,
+            "cpu_window_us": 854.39,
+            "join_us": 2340.82,
+            "worker_us": 3097.76,
+            "tail_nmse": null
+          },
+          {
+            "layer": 29,
+            "cpu_window_us": 1512.26,
+            "join_us": 35.47,
+            "worker_us": 686.73,
+            "tail_nmse": null
+          },
+          {
+            "layer": 30,
+            "cpu_window_us": 1584.71,
+            "join_us": 1305.02,
+            "worker_us": 2834.16,
+            "tail_nmse": null
+          },
+          {
+            "layer": 31,
+            "cpu_window_us": 1955.76,
+            "join_us": 698.09,
+            "worker_us": 2600.93,
+            "tail_nmse": null
+          },
+          {
+            "layer": 32,
+            "cpu_window_us": 1590.13,
+            "join_us": 1337.36,
+            "worker_us": 2868.69,
+            "tail_nmse": null
+          },
+          {
+            "layer": 33,
+            "cpu_window_us": 1789.3,
+            "join_us": 1158.51,
+            "worker_us": 2768.9,
+            "tail_nmse": null
+          },
+          {
+            "layer": 34,
+            "cpu_window_us": 983.87,
+            "join_us": 2180.19,
+            "worker_us": 3039.27,
+            "tail_nmse": null
+          },
+          {
+            "layer": 35,
+            "cpu_window_us": 2681.29,
+            "join_us": 591.0,
+            "worker_us": 3084.53,
+            "tail_nmse": null
+          },
+          {
+            "layer": 36,
+            "cpu_window_us": 2023.16,
+            "join_us": 861.47,
+            "worker_us": 2759.78,
+            "tail_nmse": null
+          },
+          {
+            "layer": 37,
+            "cpu_window_us": 2039.41,
+            "join_us": 43.91,
+            "worker_us": 698.14,
+            "tail_nmse": null
+          },
+          {
+            "layer": 38,
+            "cpu_window_us": 2033.31,
+            "join_us": 1023.71,
+            "worker_us": 2928.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 39,
+            "cpu_window_us": 2355.3,
+            "join_us": 1034.24,
+            "worker_us": 3327.24,
+            "tail_nmse": null
+          }
+        ]
+      },
+      {
+        "cpu": {
+          "pp_ms": 1693.81727,
+          "wall_ms": 4689.97204,
+          "length": 8
+        },
+        "hybrid": {
+          "pp_ms": 572.14538,
+          "wall_ms": 1119.67498,
+          "length": 8
+        },
+        "exact": true,
+        "prefix": 8,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 1607.53,
+            "join_us": 1430.96,
+            "worker_us": 2830.15,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 1599.92,
+            "join_us": 1599.92,
+            "worker_us": 2963.02,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 1587.79,
+            "join_us": 36.82,
+            "worker_us": 544.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 2098.89,
+            "join_us": 24.22,
+            "worker_us": 659.33,
+            "tail_nmse": null
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 1596.43,
+            "join_us": 1489.97,
+            "worker_us": 2978.02,
+            "tail_nmse": null
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 1589.77,
+            "join_us": 35.1,
+            "worker_us": 462.82,
+            "tail_nmse": null
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 1596.8,
+            "join_us": 31.35,
+            "worker_us": 527.09,
+            "tail_nmse": null
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 1959.04,
+            "join_us": 23.7,
+            "worker_us": 644.23,
+            "tail_nmse": null
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 1595.7,
+            "join_us": 1464.04,
+            "worker_us": 2963.85,
+            "tail_nmse": null
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 1605.44,
+            "join_us": 33.28,
+            "worker_us": 519.17,
+            "tail_nmse": null
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 1209.97,
+            "join_us": 15.83,
+            "worker_us": 451.31,
+            "tail_nmse": null
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 2100.29,
+            "join_us": 23.75,
+            "worker_us": 405.58,
+            "tail_nmse": null
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 1590.39,
+            "join_us": 1391.95,
+            "worker_us": 2810.51,
+            "tail_nmse": null
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 1269.24,
+            "join_us": 34.58,
+            "worker_us": 495.74,
+            "tail_nmse": null
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 1600.13,
+            "join_us": 30.11,
+            "worker_us": 488.29,
+            "tail_nmse": null
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 2107.9,
+            "join_us": 27.45,
+            "worker_us": 493.45,
+            "tail_nmse": null
+          },
+          {
+            "layer": 16,
+            "cpu_window_us": 680.64,
+            "join_us": 2672.65,
+            "worker_us": 3256.2,
+            "tail_nmse": null
+          },
+          {
+            "layer": 17,
+            "cpu_window_us": 1597.01,
+            "join_us": 33.07,
+            "worker_us": 511.26,
+            "tail_nmse": null
+          },
+          {
+            "layer": 18,
+            "cpu_window_us": 1581.33,
+            "join_us": 30.68,
+            "worker_us": 622.25,
+            "tail_nmse": null
+          },
+          {
+            "layer": 19,
+            "cpu_window_us": 1734.04,
+            "join_us": 26.3,
+            "worker_us": 368.6,
+            "tail_nmse": null
+          },
+          {
+            "layer": 20,
+            "cpu_window_us": 1584.76,
+            "join_us": 1994.51,
+            "worker_us": 3469.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 21,
+            "cpu_window_us": 1590.13,
+            "join_us": 32.81,
+            "worker_us": 532.04,
+            "tail_nmse": null
+          },
+          {
+            "layer": 22,
+            "cpu_window_us": 1570.86,
+            "join_us": 30.16,
+            "worker_us": 487.98,
+            "tail_nmse": null
+          },
+          {
+            "layer": 23,
+            "cpu_window_us": 2101.75,
+            "join_us": 1174.97,
+            "worker_us": 3188.75,
+            "tail_nmse": null
+          },
+          {
+            "layer": 24,
+            "cpu_window_us": 690.38,
+            "join_us": 2677.44,
+            "worker_us": 3215.99,
+            "tail_nmse": null
+          },
+          {
+            "layer": 25,
+            "cpu_window_us": 1587.84,
+            "join_us": 33.59,
+            "worker_us": 508.76,
+            "tail_nmse": null
+          },
+          {
+            "layer": 26,
+            "cpu_window_us": 1578.83,
+            "join_us": 1801.75,
+            "worker_us": 3289.74,
+            "tail_nmse": null
+          },
+          {
+            "layer": 27,
+            "cpu_window_us": 1770.86,
+            "join_us": 14.95,
+            "worker_us": 569.23,
+            "tail_nmse": null
+          },
+          {
+            "layer": 28,
+            "cpu_window_us": 1580.08,
+            "join_us": 1773.36,
+            "worker_us": 3240.99,
+            "tail_nmse": null
+          },
+          {
+            "layer": 29,
+            "cpu_window_us": 1220.96,
+            "join_us": 2244.88,
+            "worker_us": 3368.03,
+            "tail_nmse": null
+          },
+          {
+            "layer": 30,
+            "cpu_window_us": 1587.89,
+            "join_us": 32.03,
+            "worker_us": 606.99,
+            "tail_nmse": null
+          },
+          {
+            "layer": 31,
+            "cpu_window_us": 2112.38,
+            "join_us": 437.87,
+            "worker_us": 2460.25,
+            "tail_nmse": null
+          },
+          {
+            "layer": 32,
+            "cpu_window_us": 1584.66,
+            "join_us": 1782.16,
+            "worker_us": 3201.56,
+            "tail_nmse": null
+          },
+          {
+            "layer": 33,
+            "cpu_window_us": 1597.89,
+            "join_us": 1983.52,
+            "worker_us": 3478.91,
+            "tail_nmse": null
+          },
+          {
+            "layer": 34,
+            "cpu_window_us": 1065.33,
+            "join_us": 16.61,
+            "worker_us": 684.75,
+            "tail_nmse": null
+          },
+          {
+            "layer": 35,
+            "cpu_window_us": 2112.43,
+            "join_us": 23.7,
+            "worker_us": 431.52,
+            "tail_nmse": null
+          },
+          {
+            "layer": 36,
+            "cpu_window_us": 1587.47,
+            "join_us": 1848.78,
+            "worker_us": 3317.5,
+            "tail_nmse": null
+          },
+          {
+            "layer": 37,
+            "cpu_window_us": 979.86,
+            "join_us": 33.49,
+            "worker_us": 479.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 38,
+            "cpu_window_us": 1577.99,
+            "join_us": 30.42,
+            "worker_us": 446.99,
+            "tail_nmse": null
+          },
+          {
+            "layer": 39,
+            "cpu_window_us": 2094.67,
+            "join_us": 1214.08,
+            "worker_us": 3204.32,
+            "tail_nmse": null
+          }
+        ]
+      },
+      {
+        "cpu": {
+          "pp_ms": 597.5480799999999,
+          "wall_ms": 1109.90597,
+          "length": 8
+        },
+        "hybrid": {
+          "pp_ms": 824.31936,
+          "wall_ms": 1437.1305,
+          "length": 8
+        },
+        "exact": true,
+        "prefix": 8,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 1579.14,
+            "join_us": 1311.48,
+            "worker_us": 2768.22,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 2509.99,
+            "join_us": 981.27,
+            "worker_us": 3375.32,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 3406.93,
+            "join_us": 36.67,
+            "worker_us": 2905.67,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 1501.8,
+            "join_us": 1253.82,
+            "worker_us": 2642.18,
+            "tail_nmse": null
+          },
+          {
+            "layer": 4,
+            "cpu_window_us": 892.88,
+            "join_us": 30.36,
+            "worker_us": 553.45,
+            "tail_nmse": null
+          },
+          {
+            "layer": 5,
+            "cpu_window_us": 822.1,
+            "join_us": 2522.64,
+            "worker_us": 3295.0,
+            "tail_nmse": null
+          },
+          {
+            "layer": 6,
+            "cpu_window_us": 674.18,
+            "join_us": 2591.76,
+            "worker_us": 3158.07,
+            "tail_nmse": null
+          },
+          {
+            "layer": 7,
+            "cpu_window_us": 2049.56,
+            "join_us": 1208.72,
+            "worker_us": 3144.27,
+            "tail_nmse": null
+          },
+          {
+            "layer": 8,
+            "cpu_window_us": 1054.7,
+            "join_us": 1938.05,
+            "worker_us": 2877.24,
+            "tail_nmse": null
+          },
+          {
+            "layer": 9,
+            "cpu_window_us": 1110.96,
+            "join_us": 1200.85,
+            "worker_us": 2260.4,
+            "tail_nmse": null
+          },
+          {
+            "layer": 10,
+            "cpu_window_us": 1107.21,
+            "join_us": 1861.07,
+            "worker_us": 2939.53,
+            "tail_nmse": null
+          },
+          {
+            "layer": 11,
+            "cpu_window_us": 1625.81,
+            "join_us": 1024.23,
+            "worker_us": 2612.96,
+            "tail_nmse": null
+          },
+          {
+            "layer": 12,
+            "cpu_window_us": 1589.97,
+            "join_us": 1435.13,
+            "worker_us": 2917.5,
+            "tail_nmse": null
+          },
+          {
+            "layer": 13,
+            "cpu_window_us": 1597.84,
+            "join_us": 154.79,
+            "worker_us": 1699.35,
+            "tail_nmse": null
+          },
+          {
+            "layer": 14,
+            "cpu_window_us": 1587.0,
+            "join_us": 30.21,
+            "worker_us": 433.18,
+            "tail_nmse": null
+          },
+          {
+            "layer": 15,
+            "cpu_window_us": 2413.74,
+            "join_us": 905.8,
+            "worker_us": 3269.59,
+            "tail_nmse": null
+          },
+          {
+            "layer": 16,
+            "cpu_window_us": 1585.65,
+            "join_us": 1650.91,
+            "worker_us": 3069.37,
+            "tail_nmse": null
+          },
+          {
+            "layer": 17,
+            "cpu_window_us": 1616.38,
+            "join_us": 1547.58,
+            "worker_us": 3112.19,
+            "tail_nmse": null
+          },
+          {
+            "layer": 18,
+            "cpu_window_us": 1600.44,
+            "join_us": 1973.99,
+            "worker_us": 3461.72,
+            "tail_nmse": null
+          },
+          {
+            "layer": 19,
+            "cpu_window_us": 2073.37,
+            "join_us": 957.98,
+            "worker_us": 2927.03,
+            "tail_nmse": null
+          },
+          {
+            "layer": 20,
+            "cpu_window_us": 1589.92,
+            "join_us": 1749.14,
+            "worker_us": 3231.36,
+            "tail_nmse": null
+          },
+          {
+            "layer": 21,
+            "cpu_window_us": 1590.49,
+            "join_us": 465.58,
+            "worker_us": 2002.06,
+            "tail_nmse": null
+          },
+          {
+            "layer": 22,
+            "cpu_window_us": 1576.8,
+            "join_us": 1683.05,
+            "worker_us": 3205.57,
+            "tail_nmse": null
+          },
+          {
+            "layer": 23,
+            "cpu_window_us": 2086.34,
+            "join_us": 23.54,
+            "worker_us": 342.61,
+            "tail_nmse": null
+          },
+          {
+            "layer": 24,
+            "cpu_window_us": 1585.91,
+            "join_us": 30.37,
+            "worker_us": 622.14,
+            "tail_nmse": null
+          },
+          {
+            "layer": 25,
+            "cpu_window_us": 1579.66,
+            "join_us": 1440.81,
+            "worker_us": 2968.38,
+            "tail_nmse": null
+          },
+          {
+            "layer": 26,
+            "cpu_window_us": 1590.96,
+            "join_us": 1149.24,
+            "worker_us": 2682.44,
+            "tail_nmse": null
+          },
+          {
+            "layer": 27,
+            "cpu_window_us": 2107.48,
+            "join_us": 24.22,
+            "worker_us": 503.08,
+            "tail_nmse": null
+          },
+          {
+            "layer": 28,
+            "cpu_window_us": 1601.22,
+            "join_us": 1404.24,
+            "worker_us": 2899.42,
+            "tail_nmse": null
+          },
+          {
+            "layer": 29,
+            "cpu_window_us": 1585.44,
+            "join_us": 1928.94,
+            "worker_us": 3390.63,
+            "tail_nmse": null
+          },
+          {
+            "layer": 30,
+            "cpu_window_us": 1588.93,
+            "join_us": 1273.98,
+            "worker_us": 2752.65,
+            "tail_nmse": null
+          },
+          {
+            "layer": 31,
+            "cpu_window_us": 2090.29,
+            "join_us": 1027.1,
+            "worker_us": 3008.17,
+            "tail_nmse": null
+          },
+          {
+            "layer": 32,
+            "cpu_window_us": 1594.3,
+            "join_us": 1998.47,
+            "worker_us": 3486.46,
+            "tail_nmse": null
+          },
+          {
+            "layer": 33,
+            "cpu_window_us": 1576.74,
+            "join_us": 1131.68,
+            "worker_us": 2595.36,
+            "tail_nmse": null
+          },
+          {
+            "layer": 34,
+            "cpu_window_us": 1591.02,
+            "join_us": 1359.81,
+            "worker_us": 2844.79,
+            "tail_nmse": null
+          },
+          {
+            "layer": 35,
+            "cpu_window_us": 2118.16,
+            "join_us": 721.0,
+            "worker_us": 2737.44,
+            "tail_nmse": null
+          },
+          {
+            "layer": 36,
+            "cpu_window_us": 1587.73,
+            "join_us": 1418.98,
+            "worker_us": 2848.95,
+            "tail_nmse": null
+          },
+          {
+            "layer": 37,
+            "cpu_window_us": 1591.74,
+            "join_us": 1504.82,
+            "worker_us": 3041.51,
+            "tail_nmse": null
+          },
+          {
+            "layer": 38,
+            "cpu_window_us": 1584.71,
+            "join_us": 1550.03,
+            "worker_us": 2980.1,
+            "tail_nmse": null
+          },
+          {
+            "layer": 39,
+            "cpu_window_us": 2071.6,
+            "join_us": 848.19,
+            "worker_us": 2871.04,
+            "tail_nmse": null
+          }
+        ]
+      }
+    ]
+  },
+  "adaptive-paired-4-1-8": {
+    "peak_c": 52.9,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 577.96313,
+          "wall_ms": 1154.14112,
+          "length": 8
+        },
+        "hybrid": {
+          "pp_ms": 614.06445,
+          "wall_ms": 1156.6522,
+          "length": 8
+        },
+        "exact": true,
+        "prefix": 8,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 1857.32,
+            "join_us": 4504.14,
+            "worker_us": 6065.0,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 1675.24,
+            "join_us": 4658.57,
+            "worker_us": 6015.26,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 2067.74,
+            "join_us": 0.0,
+            "worker_us": 0.0,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 2065.61,
+            "join_us": 3083.59,
+            "worker_us": 4965.91,
+            "tail_nmse": null
+          }
+        ]
+      }
+    ]
+  },
+  "adaptive-paired-long-4-1-128": {
+    "peak_c": 56.3,
+    "samples": [
+      {
+        "cpu": {
+          "pp_ms": 586.48905,
+          "wall_ms": 17549.48714,
+          "length": 128
+        },
+        "hybrid": {
+          "pp_ms": 654.76626,
+          "wall_ms": 10762.57107,
+          "length": 128
+        },
+        "exact": false,
+        "prefix": 56,
+        "projections": [
+          {
+            "layer": 0,
+            "cpu_window_us": 1962.53,
+            "join_us": 4277.99,
+            "worker_us": 5970.31,
+            "tail_nmse": null
+          },
+          {
+            "layer": 1,
+            "cpu_window_us": 1909.88,
+            "join_us": 4729.56,
+            "worker_us": 6422.92,
+            "tail_nmse": null
+          },
+          {
+            "layer": 2,
+            "cpu_window_us": 2054.51,
+            "join_us": 0.0,
+            "worker_us": 0.0,
+            "tail_nmse": null
+          },
+          {
+            "layer": 3,
+            "cpu_window_us": 2110.03,
+            "join_us": 2952.65,
+            "worker_us": 4947.27,
+            "tail_nmse": null
+          }
+        ]
+      }
+    ],
+    "input_ids": [
+      2427,
+      494,
+      799,
+      310,
+      1330,
+      7493,
+      303,
+      8240,
+      25,
+      220,
+      16,
+      11,
+      220,
+      17,
+      11,
+      220
+    ]
+  }
+}

@@ -38,10 +38,17 @@ int main(int argc,char **argv) {
     ggml_backend_load_all_from_path(std::getenv("LAB_LIB"));
     auto dev=ggml_backend_dev_by_name("HTP0");
     check(dev,"HTP0");
+    ggml_backend_dev_props props{};
+    ggml_backend_dev_get_props(dev,&props);
+    std::fprintf(stderr,"transfer staged host_import_capable=%d\n", int(props.caps.buffer_from_host_ptr));
     auto backend=ggml_backend_dev_init(dev,nullptr);
     check(backend,"init");
     auto reg=ggml_backend_dev_backend_reg(dev);
     int ticket=0;
+    const bool trace=std::getenv("X2_TRACE_QUEUE");
+    struct Timing { int ticket; Clock::time_point receive,upload,dispatch,ready,download; };
+    std::vector<Timing> timings;
+    if(trace) timings.reserve(samples*depth);
     {
         Job jobs[40];
         for(int i=0;i<depth;i++) jobs[i].prepare(backend,argv[1],i,4);
@@ -55,14 +62,24 @@ int main(int argc,char **argv) {
             check(channel(&seq,1,false),"ticket");
             if(seq==-2-ticket && std::getenv("X2_ADAPT")) continue;
             check(seq==ticket,"sequence");
+            auto received=trace?Clock::now():Clock::time_point{};
             ggml_backend_tensor_set(job.x,slot.input,0,ggml_nbytes(job.x));
             auto start=Clock::now();
             check(ggml_backend_graph_compute_async(backend,job.graph)==GGML_STATUS_SUCCESS,"dispatch");
+            auto dispatched=trace?Clock::now():Clock::time_point{};
             ggml_backend_synchronize(backend);
+            auto ready_time=trace?Clock::now():Clock::time_point{};
             ggml_backend_tensor_get(job.y,slot.output,0,ggml_nbytes(job.y));
-            slot.elapsed=us(start,Clock::now());
+            auto downloaded=Clock::now();
+            slot.elapsed=us(start,downloaded);
+            if(trace) timings.push_back({ticket,received,start,dispatched,ready_time,downloaded});
             check(channel(&seq,1,true),"ack");
         }
+    }
+    for(const auto &t:timings){
+        auto epoch=Clock::time_point{};
+        std::fprintf(stderr,"worker_ticket %d %.3f %.3f %.3f %.3f %.3f\n",t.ticket,
+            us(epoch,t.receive),us(epoch,t.upload),us(epoch,t.dispatch),us(epoch,t.ready),us(epoch,t.download));
     }
     ggml_backend_free(backend);
     release_worker_registry(reg);

@@ -1,0 +1,50 @@
+{
+  "samples": [
+    {
+      "case": 0,
+      "common_prefix": 1,
+      "cpu_ms": 877.37899,
+      "split_ms": 889.74575,
+      "cpu_pp_ms": 580.70527,
+      "split_pp_ms": 599.56114
+    },
+    {
+      "case": 1,
+      "common_prefix": 5,
+      "cpu_ms": 869.68456,
+      "split_ms": 876.0461700000001,
+      "cpu_pp_ms": 580.55751,
+      "split_pp_ms": 585.8934300000001
+    },
+    {
+      "case": 2,
+      "common_prefix": 2,
+      "cpu_ms": 894.21178,
+      "split_ms": 876.6489300000001,
+      "cpu_pp_ms": 597.70232,
+      "split_pp_ms": 583.45367
+    },
+    {
+      "case": 3,
+      "common_prefix": 1,
+      "cpu_ms": 873.65324,
+      "split_ms": 895.7583000000001,
+      "cpu_pp_ms": 583.91097,
+      "split_pp_ms": 595.7740799999999
+    }
+  ],
+  "median_us": {
+    "stage_us": 2.031,
+    "send_us": 12.239,
+    "receive_from_copy_us": 89.87,
+    "upload_us": 5.547,
+    "submit_us": 16.302,
+    "wait_device_us": 1081.284,
+    "download_us": 9.166,
+    "cpu_interval_us": 1581.079,
+    "exposed_wait_us": 1442.069,
+    "install_us": 7.317,
+    "wall_us": 3059.893
+  },
+  "median_delta_ms": 9.36418500000002
+}

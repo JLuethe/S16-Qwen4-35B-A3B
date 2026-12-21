@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 env=os.environ
-root=Path(env['H'])/'local/multi'
+root=Path(env.get('X2_MULTI_DIR',Path(env['H'])/'local/multi'))
 depth,count,steps=map(int,sys.argv[1:])
 assert 1<=depth<=40 and 1<=count<=4 and 1<=steps<=128
 fd=os.memfd_create('x2-activation')

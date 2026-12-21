@@ -30,7 +30,8 @@ struct Sample {
     Slot *slots;
     int depth,l=0,ticket=0;
     bool hybrid=false,pending=false,enabled=false;
-    double sent=0;
+    double sent=0, copied=0, queued=0;
+    bool trace=std::getenv("X2_TRACE_QUEUE");
     bool adaptive=std::getenv("X2_ADAPT"), offload=false;
     int issued=0,observed[2]={0,0};
     double margin[2]={0,0};
@@ -57,8 +58,10 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque) {
         if(s.offload) {
             ++s.issued;
             ggml_backend_tensor_get(t,slot.input,12*2048*4,sizeof(slot.input));
+            if(s.trace) s.copied=now();
             float tag=s.ticket;
             require(channel(&tag,1,true));
+            if(s.trace) s.queued=now();
             active=l;
         }
         s.pending=true;
@@ -75,10 +78,13 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque) {
             require(!std::memcmp(slot.input,static_cast<float*>(t->src[1]->data)+12*2048,sizeof(slot.input)));
             float tag=-1;
             require(channel(&tag,1,false) && tag==s.ticket);
+            double acknowledged=s.trace?now():0;
             ++s.ticket;
             std::memcpy(p,slot.output,n*sizeof(float));
             double joined=now(),err=0,power=0;
             int kind=l%4==3;
+            if(s.trace) std::printf("host_us %d %d %.3f %.3f %.3f %.3f %.3f %.3f\n",
+                s.ticket-1,l,s.sent,s.copied,s.queued,cpu,acknowledged,joined);
             // Model the extra quarter as a third of the measured CPU prefix time.
             s.margin[kind]+=(cpu-s.sent)/3-(joined-cpu);
             ++s.observed[kind];

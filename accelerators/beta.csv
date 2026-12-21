@@ -1,0 +1,5 @@
+mode,first_difference,matched_nodes,total_nodes,equal_logit_arrays,arrays
+fingerprint,op MUL_MAT beta_alpha-0 4096,1106,4458,0,40
+beta,op MUL_MAT beta_alpha-1 4096,1120,4458,0,0
+beta2,none,4458,4458,40,40
+rows,none,4458,4458,40,40

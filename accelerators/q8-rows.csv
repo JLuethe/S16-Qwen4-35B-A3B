@@ -1,0 +1,3 @@
+scale,outputs,different,max_diff,max_one_error,max_two_error,one_closer,two_closer
+fixed,1024,0,0,0,0,0,0
+varying,1024,875,8.58306885e-06,3.38594651e-06,8.13166662e-06,442,433

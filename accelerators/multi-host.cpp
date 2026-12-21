@@ -37,6 +37,18 @@ struct Sample {
     double margin[2]={0,0};
     std::vector<std::vector<float>> ref;
 };
+// Diagnostic only. Never request device reads or use these timings for speed.
+static bool fingerprint(ggml_tensor *t,bool ask,void *) {
+    if(ask) return t->op!=GGML_OP_NONE && (t->type==GGML_TYPE_F32 ||
+        t->type==GGML_TYPE_F16 || t->type==GGML_TYPE_I32) && ggml_is_contiguous(t);
+    require(t->buffer && ggml_backend_buffer_is_host(t->buffer));
+    const auto *bytes=static_cast<const unsigned char *>(t->data);
+    const size_t n=ggml_nbytes(t);
+    unsigned long long sum=14695981039346656037ULL;
+    for(size_t i=0;i<n;i++) sum=(sum^bytes[i])*1099511628211ULL;
+    std::printf("op %s %s %zu %016llx\n",ggml_op_name(t->op),t->name,n,sum);
+    return true;
+}
 static bool observe(ggml_tensor *t,bool ask,void *opaque) {
     auto &s=*static_cast<Sample*>(opaque);
     int l=s.l;
@@ -126,12 +138,22 @@ int main(int argc,char **argv) {
     p.n_threads=p.n_threads_batch=timed?6:2;
     p.n_ctx=p.n_batch=p.n_ubatch=256;
     p.op_offload=p.offload_kqv=false;
-    Sample s{transfer_slots(),std::stoi(std::getenv("DEPTH"))};
+    const bool control=std::getenv("X2_OBSERVER_CONTROL");
+    if(control) {
+        if(std::getenv("X2_TWO_DECODE")) p.n_threads=2;
+        if(std::getenv("X2_TWO_BATCH")) p.n_threads_batch=2;
+    }
+    require(!control || (timed && !std::getenv("Q4_LIVE_FD")));
+    static Slot scratch[2];
+    Sample s{control?scratch:transfer_slots(),std::stoi(std::getenv("DEPTH"))};
     require(s.depth>=1 && s.depth<=40); s.ref.resize(s.depth);
-    float ready=0; require(channel(&ready,1,false) && ready==-1);
+    if(!control) {
+        float ready=0; require(channel(&ready,1,false) && ready==-1);
+    } else std::puts("control cpu_observer");
     auto plain=timed?llama_init_from_model(model,p):nullptr;
     require(!timed || plain);
-    p.cb_eval=observe;
+    const bool inspect=control && std::getenv("X2_FINGERPRINT");
+    p.cb_eval=inspect?fingerprint:observe;
     p.cb_eval_user_data=&s;
     auto hybrid=llama_init_from_model(model,p); auto ctx=hybrid;
     require(ctx);
@@ -162,9 +184,16 @@ int main(int argc,char **argv) {
         double totals[2],prefills[2];
         for(int pass=(timed && !i)?-1:0;pass<2;pass++) {
             const int h=pass<0?0:(pass^(timed?(i&1):0));
-            ctx=timed && !h?plain:hybrid;
-            b=timed && !h?baseline:projected;
-            s.l=0; s.issued=0; calls=0; s.hybrid=h;
+            if(control && std::getenv("X2_COMPARE_ROWS")){
+                if(h) setenv("X2_SINGLE_ROW","1",1);
+                else unsetenv("X2_SINGLE_ROW");
+                ctx=plain;
+                b=baseline;
+            } else {
+                ctx=timed && !h?plain:hybrid;
+                b=timed && !h?baseline:projected;
+            }
+            s.l=0; s.issued=0; calls=0; s.hybrid=h && !control;
             llama_memory_clear(llama_get_memory(ctx),true);
             int pos=0,token=-1;
             double start=now(),prefill=0;
@@ -178,10 +207,17 @@ int main(int argc,char **argv) {
                     require(r>=0 && llama_batch_ext_set_pos(b,r,&pos) && llama_batch_ext_set_output_logits(b,r,j==count-1));
                 }
                 require(!llama_process(ctx,LLAMA_PROCESS_TYPE_DECODE,b));
-                if(ctx==hybrid) require(s.l==s.depth && !s.pending);
+                if(ctx==hybrid && !inspect) require(s.l==s.depth && !s.pending);
                 auto scores=llama_get_logits_ith(ctx,count-1);
                 require(scores && std::all_of(scores,scores+width,[](float f){return std::isfinite(f);}));
                 token=int(std::max_element(scores,scores+width)-scores);
+                if(control && pass>=0 && std::getenv("X2_LOGIT_DIR")){
+                    std::string path=std::string(std::getenv("X2_LOGIT_DIR"))+"/"+
+                        std::to_string(i)+"-"+std::to_string(h)+"-"+std::to_string(step)+".f32";
+                    FILE *f=std::fopen(path.c_str(),"wbx");
+                    require(f && std::fwrite(scores,sizeof(float),width,f)==size_t(width));
+                    require(std::fclose(f)==0);
+                }
                 if(!step) prefill=now()-start;
                 seq.push_back(token);
                 if(pass<0) break;

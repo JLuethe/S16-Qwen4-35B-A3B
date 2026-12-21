@@ -4,6 +4,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+from queue_preflight import queue_runtime
 
 env=os.environ
 root=Path(env.get('X2_MULTI_DIR',Path(env['H'])/'local/multi'))
@@ -15,6 +16,7 @@ if 'X2_SHADOW_MASK' in env:
             or not env.get('X2_LOGIT_DIR') or not Path(env['X2_LOGIT_DIR']).is_dir()
             or any(Path(env['X2_LOGIT_DIR']).iterdir())):
         raise ValueError('shadow comparison requires depth four, paired mode, mask 0..15 and an empty logit directory')
+queue_runtime(env)
 fd=os.memfd_create('x2-activation')
 os.ftruncate(fd,512*1024)
 common=dict(env,Q4_MAP_FD=str(fd),DEPTH=str(depth),STEPS=str(steps))

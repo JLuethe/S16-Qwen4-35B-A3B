@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#include <sys/socket.h>
 static void require(bool ok) { if(!ok) std::abort(); }
 static double now() {
     return std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -176,6 +177,12 @@ int main(int argc,char **argv) {
     }
     if(!control) {
         float ready=0; require(channel(&ready,1,false) && ready==-1);
+        if(s.shadow>=0) {
+            // Bound each ticket read after startup. Do not retry a stalled projection.
+            const timeval limit{2,0};
+            require(!setsockopt(std::stoi(std::getenv("Q4_LIVE_FD")),SOL_SOCKET,
+                                SO_RCVTIMEO,&limit,sizeof(limit)));
+        }
     } else std::puts("control cpu_observer");
     auto plain=timed?llama_init_from_model(model,p):nullptr;
     require(!timed || plain);

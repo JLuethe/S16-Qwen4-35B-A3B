@@ -15,6 +15,9 @@ static void require(bool ok) { if(!ok) std::abort(); }
 static double now() {
     return std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
+#ifdef X2_PROFILE
+#include "decode-profile.h"
+#endif
 static std::atomic<int> active{-1},calls{0};
 extern "C" int x2_prefix_rows(const ggml_tensor *t,int ith) {
     int l=active.load();
@@ -232,7 +235,11 @@ int main(int argc,char **argv) {
     int width=llama_vocab_n_tokens(vocab);
     const char *noun[]={"number","answer","result","value"};
     const char *expr[]={"27 times 14","89 plus 45","62 minus 11","36 times 19"};
-    for(int i=0;i<cases;i++) {
+    for(int index=0;index<cases;index++) {
+        int i=index;
+#ifdef X2_PROFILE
+        if(std::getenv("X2_REVERSE")) i=cases-1-index;
+#endif
         std::string text=std::string("What is ")+expr[i]+"? Reply with the "+std::string(noun[i])+" only.";
         if(longform) text="Count from one to two hundred in sequence: 1, 2, 3, 4, 5, 6, 7, 8,";
         llama_token ids[64];
@@ -248,7 +255,7 @@ int main(int argc,char **argv) {
         require(n==16);
         std::vector<int> sequences[2];
         double totals[2],prefills[2];
-        for(int pass=(timed && !i)?-1:0;pass<2;pass++) {
+        for(int pass=(timed && !index)?-1:0;pass<2;pass++) {
             const int h=pass<0?0:(pass^(timed?(i&1):0));
             if(control && std::getenv("X2_COMPARE_ROWS")){
                 if(h) setenv("X2_SINGLE_ROW","1",1);
@@ -273,7 +280,22 @@ int main(int argc,char **argv) {
                     int r=llama_batch_ext_add_token(b,0,step?token:ids[j]);
                     require(r>=0 && llama_batch_ext_set_pos(b,r,&pos) && llama_batch_ext_set_output_logits(b,r,j==count-1));
                 }
+#ifdef X2_PROFILE
+                rusage before{},after{};
+                require(!getrusage(RUSAGE_SELF,&before));
+                used=0;
+                double begin=now();
+#endif
                 require(!llama_process(ctx,LLAMA_PROCESS_TYPE_DECODE,b));
+#ifdef X2_PROFILE
+                double wall=now()-begin;
+                require(!getrusage(RUSAGE_SELF,&after));
+                if(pass>=0 && !h && step) {
+                    std::printf("faults %d %d %ld %ld\n",i,step,after.ru_minflt-before.ru_minflt,
+                                after.ru_majflt-before.ru_majflt);
+                    dump_profile(i,step,wall);
+                }
+#endif
                 if(ctx==hybrid && !inspect) require(s.l==s.depth && !s.pending);
                 auto scores=llama_get_logits_ith(ctx,count-1);
                 require(scores && std::all_of(scores,scores+width,[](float f){return std::isfinite(f);}));

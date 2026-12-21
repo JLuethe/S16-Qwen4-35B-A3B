@@ -88,3 +88,37 @@ python split_timing.py "$ROOT" "$ARCHIVE"
 ```
 
 The scripts use combined-MASK, real-MASK, extended-MASK, route-10 and timed-1 through timed-3 under ROOT. ARCHIVE contains cpu-logits-6-6 and qt-paired. Raw scores, journals and runtime libraries remain local.
+
+## Operation-level CPU decode profile
+
+The [initial profile](decode-profile.csv) and [repeat profile](decode-repeat.csv) rank the ten most expensive individual matrices first within the matrix group. The family rows aggregate by weight suffix across blocks. Each sample covers one call to llama_process after prefill. The host checks every greedy ID and all 40 captured score arrays per process against the prior six-thread CPU control. All three processes passed. Four arithmetic prompts, four decode steps each, b12973, UD-Q4_K_XL, CPU cores 6–11 with utilization ceiling 380. Sampled peaks 57.7°C, 44.9°C and 44.6°C in execution order.
+
+| Median interval per decode step | Initial | Forward repeat |
+|---|---:|---:|
+| Graph call | 72.92 ms | 70.48 ms |
+| Routed matrices | 15.13 ms | 14.47 ms |
+| Shared matrices including gate | 2.30 ms | 2.26 ms |
+| Other matrices | 44.14 ms | 44.20 ms |
+
+In the repeat run, attention QKV gate projections together took 11.69 ms per step by median. The vocabulary output alone took 8.81 ms. These are larger targets than all shared-expert matrices. The shared group consumed 3.16% of summed graph time. Even perfect overlap of that entire group at zero cost would increase graph throughput by at most 3.27% on this fixture. A 15% gain needs at least 13.04% of total time removed. Investigate batching or reducing memory reads on larger projections before moving shared experts alone.
+
+### First-request slowdown
+
+[Initial](decode-steps.csv) prompt 0 routed matrices took 58.42–90.57 ms per step. [Reverse](decode-reverse.csv) order ran prompt 3 first, then 2, 1 and 0. Prompt 0 fell to 13.93–14.88 ms. In a [forward repeat](decode-forward.csv) prompt 0 ran first again at 14.29–14.74 ms. Neither repeat incurred a [major process page fault](decode-faults.csv) during these decode intervals. Faults were unavailable in the initial profile. Prompt identity and order alone did not reproduce the spike. These CPU-only traces cannot attribute the original CPU/NPU timing outlier.
+
+### Reproduction
+
+From accelerators, set H and V1 as for multi.sh. Use the existing first shard as MODEL, a private workspace ROOT and the existing CPU score capture as CONTROL. Each run creates a fresh directory and a private instrumented CPU library. Run one at a time.
+
+```bash
+set -e
+bash decode-profile.sh "$ROOT/forward" "$MODEL"
+X2_REVERSE=1 bash decode-profile.sh "$ROOT/reverse" "$MODEL"
+for run in forward reverse; do
+    d="$ROOT/$run"
+    bash "$H/scripts/isolated-run.sh" "$d/report" 2 1 30 taskset -c 0 "$V1/.venv/bin/python" decode_profile.py "$d" "$CONTROL"
+    bash "$H/scripts/isolated-run.sh" "$d/steps" 2 1 30 taskset -c 0 "$V1/.venv/bin/python" decode_profile.py "$d" "$CONTROL" --steps
+done
+```
+
+The private build clocks thread zero from fusion detection through the existing inter-node barrier. Fused sequences charge time to the first op. The final graph barrier lies outside the last node interval. Each timing record is buffered until return. Recording overhead, worker skew and scheduler time limit attribution. Node intervals covered 98.38% of aggregate repeat graph time. The plain CPU path is timed, while a second CPU context provides a paired correctness check. These measurements exclude sampling, prefill and file writing. Use independent uninstrumented timing for speed claims.

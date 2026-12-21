@@ -38,6 +38,21 @@ replacement=r"""
                     output.src[1] = &input;
                     ggml_compute_forward_mul_mat(params, &output);
                 }"""
+if sys.argv[2:]==['--profile']:
+    before="        const int n_fused = ggml_cpu_try_fuse_ops"
+    after="        if (node_n + 1 < cgraph->n_nodes) {\n            ggml_barrier(state->threadpool);\n        }"
+    if text.count(before)!=1 or text.count(after)!=1:
+        raise ValueError("unexpected graph loop")
+    text=text.replace(before, """        extern void x2_record(const struct ggml_tensor *,int,double);
+        struct timespec x2_start, x2_end;
+        if (!state->ith) clock_gettime(CLOCK_MONOTONIC,&x2_start);
+"""+before).replace(after,after+"""
+        if (!state->ith) {
+            clock_gettime(CLOCK_MONOTONIC,&x2_end);
+            x2_record(node,n_fused,1e6*(x2_end.tv_sec-x2_start.tv_sec)+(x2_end.tv_nsec-x2_start.tv_nsec)*.001);
+        }""")
+elif sys.argv[2:]:
+    raise ValueError("unexpected option")
 copy=out/'ggml-cpu.c'
 copy.write_text(text.replace(needle,replacement))
 cc=shlex.split(entry['command'])

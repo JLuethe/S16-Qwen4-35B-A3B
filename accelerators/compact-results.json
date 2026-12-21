@@ -1,0 +1,134 @@
+{
+  "cpu-1-4": {
+    "peak_c": 45.9,
+    "serial": {
+      "total_us": 2158.822,
+      "read_us": 4.584,
+      "wait_us": 0.052,
+      "upload_us": 1.25,
+      "cpu_us": 15.781,
+      "bytes": 229376
+    },
+    "compact_overlap": {
+      "total_us": 2158.43,
+      "read_us": 4.636,
+      "wait_us": 0.052,
+      "upload_us": 1.145,
+      "cpu_us": 16.094,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": -3.933,
+    "faster_pairs": 14,
+    "same_as_width_four": true
+  },
+  "cpu-1-8": {
+    "peak_c": 45.1,
+    "serial": {
+      "total_us": 4132.562,
+      "read_us": 9.713,
+      "wait_us": 0.052,
+      "upload_us": 2.213,
+      "cpu_us": 15.573,
+      "bytes": 458752
+    },
+    "compact_overlap": {
+      "total_us": 4126.938,
+      "read_us": 4.739,
+      "wait_us": 0.052,
+      "upload_us": 1.198,
+      "cpu_us": 16.094,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": 15.104,
+    "faster_pairs": 17,
+    "same_as_width_four": true
+  },
+  "cpu-1-16": {
+    "peak_c": 45.1,
+    "serial": {
+      "total_us": 8092.963,
+      "read_us": 21.432,
+      "wait_us": 0.0,
+      "upload_us": 3.802,
+      "cpu_us": 15.521,
+      "bytes": 917504
+    },
+    "compact_overlap": {
+      "total_us": 8066.4,
+      "read_us": 5.052,
+      "wait_us": 0.052,
+      "upload_us": 1.276,
+      "cpu_us": 15.573,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": 25.443,
+    "faster_pairs": 23,
+    "same_as_width_four": true
+  },
+  "htp-1-4": {
+    "peak_c": 54.0,
+    "serial": {
+      "total_us": 489.092,
+      "read_us": 5.208,
+      "wait_us": 465.916,
+      "upload_us": 0.833,
+      "cpu_us": 16.12,
+      "bytes": 229376
+    },
+    "compact_overlap": {
+      "total_us": 467.895,
+      "read_us": 5.209,
+      "wait_us": 444.874,
+      "upload_us": 0.782,
+      "cpu_us": 15.99,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": 18.203,
+    "faster_pairs": 21,
+    "same_as_width_four": true
+  },
+  "htp-1-8": {
+    "peak_c": 41.8,
+    "serial": {
+      "total_us": 505.994,
+      "read_us": 10.052,
+      "wait_us": 475.994,
+      "upload_us": 1.511,
+      "cpu_us": 16.068,
+      "bytes": 458752
+    },
+    "compact_overlap": {
+      "total_us": 491.645,
+      "read_us": 5.234,
+      "wait_us": 466.02,
+      "upload_us": 0.782,
+      "cpu_us": 16.094,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": 14.974,
+    "faster_pairs": 26,
+    "same_as_width_four": false
+  },
+  "htp-1-16": {
+    "peak_c": 50.5,
+    "serial": {
+      "total_us": 568.208,
+      "read_us": 19.557,
+      "wait_us": 529.302,
+      "upload_us": 2.917,
+      "cpu_us": 15.911,
+      "bytes": 917504
+    },
+    "compact_overlap": {
+      "total_us": 533.13,
+      "read_us": 5.13,
+      "wait_us": 510.057,
+      "upload_us": 0.807,
+      "cpu_us": 15.781,
+      "bytes": 229376
+    },
+    "paired_median_saved_us": 33.517,
+    "faster_pairs": 29,
+    "same_as_width_four": false
+  }
+}

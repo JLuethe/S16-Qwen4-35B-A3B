@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
 #include <fstream>
 #include <memory>
@@ -104,13 +105,25 @@ static void run(int argc,char **argv) {
               in.peek()==std::char_traits<char>::eof(),"capture size");
         check(std::all_of(input.begin(),input.end(),[](float f){return std::isfinite(f);}),"capture values");
     }
+    // The graph keeps its padded shape. Only the first four contiguous rows
+    // have consumers. Seed the entire input once before the paired warmup.
+    const bool compact=std::getenv("Q4_COMPACT_AB")!=nullptr;
+    if (compact) {
+        check(ggml_is_contiguous(x) && ggml_is_contiguous(y),"layout");
+        ggml_backend_tensor_set(x,input.data(),0,ggml_nbytes(x));
+        ggml_backend_synchronize(backend.get());
+    }
     std::printf("device,async_cap,shape,width,round,overlap,input_bytes,output_bytes,upload_us,submit_us,cpu_us,wait_us,read_us,total_us,checksum\n");
     for (int i=-1;i<reps;++i) {
         for (int pass=0;pass<2;++pass) {
             const bool overlap=pass!=(i&1);
+            const bool partial=compact && overlap;
+            const size_t written=partial ? 4*x->nb[1] : ggml_nbytes(x);
+            const size_t read=partial ? 4*y->nb[1] : ggml_nbytes(y);
             independent[0]=float(i);
+            if (compact) std::fill(output.begin(),output.begin()+4*shape.n,NAN);
             const auto start=Clock::now();
-            ggml_backend_tensor_set(x,input.data(),0,ggml_nbytes(x));
+            ggml_backend_tensor_set(x,input.data(),0,written);
             auto uploaded=Clock::now();
             auto rc=ggml_backend_graph_compute_async(backend.get(),graph);
             check(rc==GGML_STATUS_SUCCESS,"graph submission");
@@ -122,14 +135,15 @@ static void run(int argc,char **argv) {
             auto finished=Clock::now();
             if (!overlap) value=normalize(independent,shape.k);
             auto computed=Clock::now();
-            ggml_backend_tensor_get(y,output.data(),0,ggml_nbytes(y));
+            ggml_backend_tensor_get(y,output.data(),0,read);
             auto end=Clock::now();
             check(std::all_of(output.begin(),output.end(),[](float v){return std::isfinite(v);}),"nonfinite");
-            if (first.empty()) first=output;
-            check(output==first,"unstable response");
+            const size_t valid=compact ? 4*shape.n : output.size();
+            if (first.empty()) first.assign(output.begin(),output.begin()+valid);
+            check(std::memcmp(first.data(),output.data(),valid*sizeof(float))==0,"unstable response");
             if (i>=0) std::printf("%s,%d,%d,%d,%d,%d,%zu,%zu,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.8f\n",
                 ggml_backend_dev_name(device),int(props.caps.async),index,m,i,int(overlap),
-                ggml_nbytes(x),ggml_nbytes(y),us(start,uploaded),us(uploaded,submitted),
+                written,read,us(start,uploaded),us(uploaded,submitted),
                 overlap?us(submitted,ready):us(finished,computed),us(ready,finished),
                 us(computed,end),us(start,end),value);
         }

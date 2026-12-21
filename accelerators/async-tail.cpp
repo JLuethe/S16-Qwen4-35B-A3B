@@ -1,5 +1,6 @@
 // b12973. Single in-flight Q8 projection, four valid rows, optional zero padding.
 #include "ggml.h"
+#include "live-channel.h"
 #include "ggml-backend.h"
 #include "ggml-alloc.h"
 #include "ggml-cpu.h"
@@ -94,6 +95,22 @@ static void run(int argc,char **argv) {
     ggml_backend_tensor_set(w,bytes.data(),0,bytes.size());
     ggml_backend_synchronize(backend.get());
     std::vector<float> input(shape.k*m), output(shape.n*m), independent(shape.k*4), first;
+    if (std::getenv("Q4_LIVE_FD")) {
+        check(index==1 && m==4 && !cpu && props.caps.async,"live configuration");
+        for (int i=0;i<reps;++i) {
+            check(channel(input.data(),input.size(),false),"live input");
+            ggml_backend_tensor_set(x,input.data(),0,ggml_nbytes(x));
+            auto start=Clock::now();
+            check(ggml_backend_graph_compute_async(backend.get(),graph)==GGML_STATUS_SUCCESS,"submit");
+            ggml_backend_synchronize(backend.get());
+            auto end=Clock::now();
+            ggml_backend_tensor_get(y,output.data(),0,ggml_nbytes(y));
+            check(std::all_of(output.begin(),output.end(),[](float v){return std::isfinite(v);}),"live output");
+            check(channel(output.data(),output.size(),true),"write output");
+            std::fprintf(stderr,"worker_us %.3f %.3f\n",us(Clock::time_point{},start),us(Clock::time_point{},end));
+        }
+        return;
+    }
     for (int j=0;j<shape.k*4;++j) {
         input[j]=std::sin(j*0.0031f)+0.6f*std::cos(j*0.073f);
         independent[j]=std::cos(j*0.0161f);

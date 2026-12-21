@@ -9,6 +9,12 @@ env=os.environ
 root=Path(env.get('X2_MULTI_DIR',Path(env['H'])/'local/multi'))
 depth,count,steps=map(int,sys.argv[1:])
 assert 1<=depth<=40 and 1<=count<=4 and 1<=steps<=128
+if 'X2_SHADOW_MASK' in env:
+    if (env['X2_SHADOW_MASK'] not in {str(i) for i in range(16)} or depth != 4
+            or 'X2_PAIRED' not in env or 'X2_ADAPT' in env or 'X2_OBSERVER_CONTROL' in env
+            or not env.get('X2_LOGIT_DIR') or not Path(env['X2_LOGIT_DIR']).is_dir()
+            or any(Path(env['X2_LOGIT_DIR']).iterdir())):
+        raise ValueError('shadow comparison requires depth four, paired mode, mask 0..15 and an empty logit directory')
 fd=os.memfd_create('x2-activation')
 os.ftruncate(fd,512*1024)
 common=dict(env,Q4_MAP_FD=str(fd),DEPTH=str(depth),STEPS=str(steps))

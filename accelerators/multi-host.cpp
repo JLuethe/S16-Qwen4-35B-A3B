@@ -31,6 +31,7 @@ struct Sample {
     int depth,l=0,ticket=0;
     bool hybrid=false,pending=false,enabled=false;
     double sent=0, copied=0, queued=0;
+    int shadow=-1; // 0 keeps CPU outputs, bits 0..3 inject individual HTP tails.
     bool trace=std::getenv("X2_TRACE_QUEUE");
     bool adaptive=std::getenv("X2_ADAPT"), offload=false;
     int issued=0,observed[2]={0,0};
@@ -74,7 +75,7 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque) {
             float tag=s.ticket;
             require(channel(&tag,1,true));
             if(s.trace) s.queued=now();
-            active=l;
+            if(s.shadow<0) active=l;
         }
         s.pending=true;
     } else {
@@ -85,14 +86,35 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque) {
         auto n=4*columns(l);
         auto p=static_cast<float*>(t->data)+3*n;
         if(s.offload) {
-            require(calls==s.issued && std::all_of(p,p+n,[](float x){return std::isnan(x);}));
+            if(s.shadow>=0) {
+                require(!calls && l<4 && t->ne[0]==columns(l) && t->ne[1]==16);
+                auto x=t->src[1];
+                require(x && x->type==GGML_TYPE_F32 && x->ne[0]==2048 && x->ne[1]==16 &&
+                        ggml_nelements(x)==16*2048 && t->src[0]->type==GGML_TYPE_Q8_0);
+            } else require(calls==s.issued && std::all_of(p,p+n,[](float x){return std::isnan(x);}));
             require(ggml_is_contiguous(t->src[1]) && ggml_backend_buffer_is_host(t->src[1]->buffer));
             require(!std::memcmp(slot.input,static_cast<float*>(t->src[1]->data)+12*2048,sizeof(slot.input)));
             float tag=-1;
             require(channel(&tag,1,false) && tag==s.ticket);
             double acknowledged=s.trace?now():0;
             ++s.ticket;
-            std::memcpy(p,slot.output,n*sizeof(float));
+            if(s.shadow>=0) {
+                double delta=0, energy=0, peak=0;
+                int changed=0;
+                for(int k=0;k<n;k++){
+                    double a=p[k], b=slot.output[k], d=a-b;
+                    require(std::isfinite(a) && std::isfinite(b));
+                    changed+=a!=b;
+                    peak=std::max(peak,std::abs(d));
+                    delta+=d*d;
+                    energy+=a*a;
+                }
+                require(energy>0);
+                bool inject=s.shadow & (1<<l);
+                std::printf("shadow %d %d %d %d %d %.12g %.12g\n",
+                    s.ticket-1,l,inject,n,changed,delta/energy,peak);
+                if(inject) std::memcpy(p,slot.output,n*sizeof(float));
+            } else std::memcpy(p,slot.output,n*sizeof(float));
             double joined=now(),err=0,power=0;
             int kind=l%4==3;
             if(s.trace) std::printf("host_us %d %d %.3f %.3f %.3f %.3f %.3f %.3f\n",
@@ -147,6 +169,11 @@ int main(int argc,char **argv) {
     static Slot scratch[2];
     Sample s{control?scratch:transfer_slots(),std::stoi(std::getenv("DEPTH"))};
     require(s.depth>=1 && s.depth<=40); s.ref.resize(s.depth);
+    if(const char *mask=std::getenv("X2_SHADOW_MASK")){
+        require(timed && !control && !s.adaptive && s.depth==4 && std::getenv("X2_LOGIT_DIR"));
+        s.shadow=std::stoi(mask);
+        require(s.shadow>=0 && s.shadow<=15 && std::to_string(s.shadow)==mask);
+    }
     if(!control) {
         float ready=0; require(channel(&ready,1,false) && ready==-1);
     } else std::puts("control cpu_observer");
@@ -238,4 +265,5 @@ int main(int argc,char **argv) {
     llama_free(hybrid);
     llama_model_free(model);
     llama_backend_free();
+    return 0;
 }
